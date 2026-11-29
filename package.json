@@ -27,6 +27,7 @@
   "devDependencies": {
     "@eslint/js": "9.39.5",
     "@iconify/react": "6.0.4",
+    "@playwright/test": "1.65.1",
     "@types/argv": "0.0.8",
     "@types/bytes": "3.1.7",
     "@types/node": "26.6.11",
