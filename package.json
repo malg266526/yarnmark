@@ -23,7 +23,8 @@
     "compare-stats": "node ./workflow-helpers/compareMetadata.mjs",
     "create-github-table": "node ./workflow-helpers/createGithubTable.mjs",
     "check:unused": "npx knip",
-    "prepare": "husky"
+    "prepare": "husky",
+    "codegen": "yarn playwright codegen localhost:8090/info-for-vendors"
   },
   "author": "JM & MT",
   "license": "ISC",
