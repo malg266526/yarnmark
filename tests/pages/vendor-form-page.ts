@@ -12,7 +12,7 @@ export class VendorFormPage {
   }
 
   async goto() {
-    await this.page.goto('http://localhost:8090/vendor/apply');
+    await this.page.goto('/vendor/apply');
   }
 
   answer(question: string, answer: string) {
