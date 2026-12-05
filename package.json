@@ -24,7 +24,8 @@
     "create-github-table": "node ./workflow-helpers/createGithubTable.mjs",
     "check:unused": "npx knip",
     "prepare": "husky",
-    "codegen": "yarn playwright codegen localhost:8090/info-for-vendors"
+    "codegen": "yarn playwright codegen localhost:8090/info-for-vendors",
+    "trace": "yarn e2e vendor-form --project=chromium --trace on"
   },
   "author": "JM & MT",
   "license": "ISC",
