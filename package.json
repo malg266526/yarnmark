@@ -11,7 +11,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "node --test --experimental-transform-types src/**/*.test.ts",
-    "e2e": "playwright test --project=chromium --project=firefox",
+    "e2e": "playwright test",
     "e2e-ui": "playwright test --ui",
     "raport-ui": "playwright show-report",
     "start": "vite",

@@ -45,9 +45,10 @@ export default defineConfig({
     },
 
     {
-      name: 'webkit',
-      use: { ...devices['Desktop Safari'] }
-    }
+      name: 'mobile',
+      use: { ...devices['Pixel 7'] }
+    },
+    ...(process.env.CI ? [{ name: 'webkit', use: { ...devices['Desktop Safari'] } }] : [])
 
     /* Test against mobile viewports. */
     // {
