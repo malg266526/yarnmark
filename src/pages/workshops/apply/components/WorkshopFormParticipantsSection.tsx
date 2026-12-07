@@ -34,7 +34,7 @@ export const WorkshopFormParticipantsSection = ({
     <>
       <FormSection>
         <Fieldset>
-          <Typography size="xl">{t('workshopsFormPage.steps.participants.title')}</Typography>
+          <Typography $size="xl">{t('workshopsFormPage.steps.participants.title')}</Typography>
           <FormField
             htmlFor="min_participants"
             label={t('workshopsFormPage.steps.participants.minLabel')}

@@ -87,7 +87,7 @@ export const Hall = ({ multiplier }: HallType) => {
               <HallStandVendor vendor={standConfiguration.vendor} vendorLogoUrl={standConfiguration.vendorLogoUrl} />
               {standConfiguration.description && (
                 <div>
-                  <Typography size={isPhone ? 'xxs' : 'xs'}>{standConfiguration.description}</Typography>
+                  <Typography $size={isPhone ? 'xxs' : 'xs'}>{standConfiguration.description}</Typography>
                 </div>
               )}
             </StandElement>

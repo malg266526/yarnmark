@@ -9,3 +9,16 @@ test('shows bus and car access', async ({ page, isMobile }) => {
 
   await expect(page.getByText('Accessible by car')).toBeVisible();
 });
+
+test('checks location card texts', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'LocationBand is not rendered on phones');
+  test.skip(!!process.env.CI, 'fedora vs ubuntu differences');
+
+  await page.goto('/home');
+
+  const toggle = page.getByRole('button', { name: 'How to get to us?' });
+  await toggle.click();
+
+  await expect(toggle).toHaveScreenshot('location-toggle.png');
+  await expect(page.getByText('Accessible by car', { exact: true })).toHaveScreenshot('location-car-title.png');
+});

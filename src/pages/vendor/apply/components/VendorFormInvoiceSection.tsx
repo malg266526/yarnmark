@@ -34,7 +34,7 @@ export const VendorFormInvoiceSection = ({ formActions, formBindings, formStatus
   return (
     <FormSection>
       <Fieldset>
-        <Typography size="xl">{t('vendorsFormPage.steps.invoice.title')}</Typography>
+        <Typography $size="xl">{t('vendorsFormPage.steps.invoice.title')}</Typography>
         <FormField
           htmlFor="invoice_details"
           label={t('vendorsFormPage.steps.invoice.detailsLabel')}

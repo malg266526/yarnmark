@@ -34,12 +34,12 @@ export const NavigationBand = () => {
   return (
     <Band.NarrowColumn id="mainInfoButtons" size="sm" gap="md" padding="lg" color={BackgroundColors.navigationBand}>
       <InfoSectionWrapper>
-        <Typography size="xl">{t('navigationBand.anotherEdition')}</Typography>
+        <Typography $size="xl">{t('navigationBand.anotherEdition')}</Typography>
 
-        <Typography size="md" weight="regular">
+        <Typography $size="md" $weight="regular">
           {t('navigationBand.knittingSaturday')}
         </Typography>
-        <Typography size="md" weight="regular">
+        <Typography $size="md" $weight="regular">
           {t('navigationBand.linksBelow')}
         </Typography>
       </InfoSectionWrapper>
@@ -52,19 +52,19 @@ export const NavigationBand = () => {
           style={{ cursor: 'not-allowed' }}
         >
           <Icon $size="xl" $zIndex={0} src={blueTicketsIconUrl} />
-          <Typography size="sm">{t('tickets.yarnmarkTicket')}</Typography>
+          <Typography $size="sm">{t('tickets.yarnmarkTicket')}</Typography>
         </IconButton>
 
         {BandsToggles.vendorsEnabled && (
           <IconButton onClick={() => (window.location.href = '/home#vendors')} aria-label="go to vendors">
             <Icon $size="xl" $zIndex={0} src={storeIconUrl} />
-            <Typography size="sm">{t('vendors')}</Typography>
+            <Typography $size="sm">{t('vendors')}</Typography>
           </IconButton>
         )}
 
         <IconButton onClick={() => (window.location.href = '/home#location')} aria-label="go to location">
           <Icon $size="xl" $zIndex={0} src={redMapMarkerIconUrl} />
-          <Typography size="sm">{t('location.whereToFindUs')}</Typography>
+          <Typography $size="sm">{t('location.whereToFindUs')}</Typography>
         </IconButton>
 
         {/*<IconButton onClick={() => (window.location.href = '/home#cruise')}>*/}
@@ -75,14 +75,14 @@ export const NavigationBand = () => {
         {BandsToggles.hallMapEnabled && (
           <IconButton onClick={() => window.open('/hall')}>
             <Icon $size="xl" $zIndex={0} src={mapIcon} />
-            <Typography size="sm">{t('hallMap.title')}</Typography>
+            <Typography $size="sm">{t('hallMap.title')}</Typography>
           </IconButton>
         )}
 
         {BandsToggles.foodEnabled && (
           <IconButton onClick={() => (window.location.href = '/home#food')}>
             <IconifyIcon icon="fxemoji:hamburger" width={sizeToIconWidth['xl']}></IconifyIcon>
-            <Typography size="sm">{t('whereToEat')}</Typography>
+            <Typography $size="sm">{t('whereToEat')}</Typography>
           </IconButton>
         )}
       </RowLayout>

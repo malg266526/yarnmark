@@ -33,7 +33,7 @@ export const WorkshopFormPricingSection = ({ formActions, formBindings }: Worksh
     <>
       <FormSection>
         <Fieldset>
-          <Typography size="xl">{t('workshopsFormPage.steps.pricing.title')}</Typography>
+          <Typography $size="xl">{t('workshopsFormPage.steps.pricing.title')}</Typography>
           <FormField
             htmlFor="gross_price_per_participant"
             label={t('workshopsFormPage.steps.pricing.grossPricePerParticipantLabel')}

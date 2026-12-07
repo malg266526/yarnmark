@@ -82,18 +82,18 @@ export const VendorStatutePage = () => {
           <UtilityPageHeader kicker={t('vendorsStatue.kicker')} title={t('menu.statuteForVendors')} />
 
           <IntroBadge>
-            <Typography size="xs">{t('vendorsStatue.badge')}</Typography>
+            <Typography $size="xs">{t('vendorsStatue.badge')}</Typography>
           </IntroBadge>
 
           <SectionCard>
             <SectionHeading>
-              <Typography size="xl" weight="bold">
+              <Typography $size="xl" $weight="bold">
                 {t('vendorsStatue.title')}
               </Typography>
             </SectionHeading>
 
             <StatuteContent>
-              <Typography size="md">{t('vendorsStatue.intro')}</Typography>
+              <Typography $size="md">{t('vendorsStatue.intro')}</Typography>
               <p>{t('vendorsStatue.explanationIntro')}</p>
               <ol>
                 <li>

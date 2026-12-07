@@ -62,15 +62,15 @@ const EventLocationCard = () => {
 
   return (
     <SlantedCornersBox width="500px" padding="md" gap="sm">
-      <Typography size="xl" weight="bold">
+      <Typography $size="xl" $weight="bold">
         {t('spotBand.title')}
       </Typography>
 
-      <Typography size="sm">{t('spotBand.address')}</Typography>
-      <Typography size="sm">{t('spotBand.description')}</Typography>
+      <Typography $size="sm">{t('spotBand.address')}</Typography>
+      <Typography $size="sm">{t('spotBand.description')}</Typography>
 
       <SecondaryButton onClick={toggle} name="">
-        <Typography size="lg" weight="bold">
+        <Typography $size="lg" $weight="bold">
           {t('spotBand.howToGetToUs')}
         </Typography>
         <ChevronIcon $size="xs" $zIndex={0} src={chevronDownIcon} className={isSpotOpened ? `active` : ''} />
@@ -78,19 +78,19 @@ const EventLocationCard = () => {
 
       {isSpotOpened && (
         <BusesSection $isOpen={isSpotOpened} aria-label="buses-section">
-          <Typography size="sm">{t('spotBand.publicTransport')}</Typography>
-          <Typography size="sm">{t('spotBand.list')}</Typography>
-          <Typography size="sm">
+          <Typography $size="sm">{t('spotBand.publicTransport')}</Typography>
+          <Typography $size="sm">{t('spotBand.list')}</Typography>
+          <Typography $size="sm">
             <Trans i18nKey="spotBand.option1" />
           </Typography>
-          <Typography size="sm">
+          <Typography $size="sm">
             <Trans i18nKey="spotBand.option2" />
           </Typography>
 
-          <Typography size="md" weight="bold">
+          <Typography $size="md" $weight="bold">
             {t('spotBand.accessibleByCar')}
           </Typography>
-          <Typography size="sm">{t('spotBand.byCar')}</Typography>
+          <Typography $size="sm">{t('spotBand.byCar')}</Typography>
 
           <p>
             fot: <a href="https://halacracovii.pl/">https://halacracovii.pl/</a>{' '}

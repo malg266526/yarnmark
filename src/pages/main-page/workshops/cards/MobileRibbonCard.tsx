@@ -100,13 +100,13 @@ export const MobileRibbonCard = ({ workshop }: RibbonCardProps) => {
 
       {isExpanded ? (
         <Ribbon color={BackgroundColors.mobileRibbon}>
-          <Typography size="sm">{workshop.time}</Typography>
-          <Typography size="sm">{t(`workshops.room.${workshop.room}`)}</Typography>
+          <Typography $size="sm">{workshop.time}</Typography>
+          <Typography $size="sm">{t(`workshops.room.${workshop.room}`)}</Typography>
         </Ribbon>
       ) : (
         <VerticalRibbonIcon $src={verticalRibbonIcon}>
           <VerticalRibbonTextWrapper>
-            <Typography size="sm">{workshop.time}</Typography>
+            <Typography $size="sm">{workshop.time}</Typography>
           </VerticalRibbonTextWrapper>
         </VerticalRibbonIcon>
       )}
@@ -125,30 +125,30 @@ export const MobileRibbonCard = ({ workshop }: RibbonCardProps) => {
       <InfoSection id="info-section" $isExpanded={isExpanded}>
         {isExpanded ? (
           <FlexColumnLayout padding="none" width="100%" gap="sm">
-            <Expandable title={<WorkshopSectionTitle size="md">Czego się nauczysz?</WorkshopSectionTitle>}>
-              <Typography size="sm">
+            <Expandable title={<WorkshopSectionTitle $size="md">Czego się nauczysz?</WorkshopSectionTitle>}>
+              <Typography $size="sm">
                 <TextToListFormatter text={workshop.description ? t(workshop.description) : 'Todo'} />
               </Typography>
             </Expandable>
 
             {workshop.materials && (
-              <Expandable title={<WorkshopSectionTitle size="md">Co przynieść?</WorkshopSectionTitle>}>
-                <Typography size="sm">
+              <Expandable title={<WorkshopSectionTitle $size="md">Co przynieść?</WorkshopSectionTitle>}>
+                <Typography $size="sm">
                   <TextToListFormatter text={t(workshop.materials)} />
                 </Typography>
               </Expandable>
             )}
 
             {workshop.aboutMe && (
-              <Expandable title={<WorkshopSectionTitle size="md">O prowadzącej:</WorkshopSectionTitle>}>
-                <Typography size="sm">
+              <Expandable title={<WorkshopSectionTitle $size="md">O prowadzącej:</WorkshopSectionTitle>}>
+                <Typography $size="sm">
                   <TextToListFormatter text={t(workshop.aboutMe)} />
                 </Typography>
               </Expandable>
             )}
           </FlexColumnLayout>
         ) : (
-          <Typography size="sm">{t(workshop.topicKey)}</Typography>
+          <Typography $size="sm">{t(workshop.topicKey)}</Typography>
         )}
 
         <WorkshopPrice workshop={workshop} />

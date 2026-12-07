@@ -9,7 +9,7 @@ interface FormFieldHeadingProps {
 
 export const FormFieldHeading = ({ title, requirement }: FormFieldHeadingProps) => (
   <FieldHeading>
-    <Typography size="xl">
+    <Typography $size="xl">
       {title} <FieldRequirement requirement={requirement} />
     </Typography>
   </FieldHeading>

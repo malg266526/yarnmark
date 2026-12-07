@@ -60,12 +60,12 @@ export const CruiseBand = ({ id }: CruiseBandType) => {
           </Carouselge.ItemBackground>
 
           <FlexColumnLayout gap="sm" padding="none" align="flex-start">
-            <Typography size={sectionTitleSize} weight="bold">
+            <Typography $size={sectionTitleSize} $weight="bold">
               {t('cashmereTicketsBand.beautifulCruise')}
             </Typography>
 
-            <Typography size="sm">{t('cashmereTicketsBand.invitation')}</Typography>
-            <Typography size="sm">{t('cashmereTicketsBand.ship')}</Typography>
+            <Typography $size="sm">{t('cashmereTicketsBand.invitation')}</Typography>
+            <Typography $size="sm">{t('cashmereTicketsBand.ship')}</Typography>
           </FlexColumnLayout>
         </Carouselge.Item>
 
@@ -80,12 +80,12 @@ export const CruiseBand = ({ id }: CruiseBandType) => {
           </Carouselge.ItemBackground>
 
           <FlexColumnLayout gap="sm" padding="none" align="flex-start">
-            <Typography size={sectionTitleSize} weight="bold">
+            <Typography $size={sectionTitleSize} $weight="bold">
               {t('cashmereTicketsBand.prosecco.title')}
             </Typography>
 
-            <Typography size="sm">{t('cashmereTicketsBand.prosecco.intro')}</Typography>
-            <Typography size="sm">{t('cashmereTicketsBand.prosecco.description')}</Typography>
+            <Typography $size="sm">{t('cashmereTicketsBand.prosecco.intro')}</Typography>
+            <Typography $size="sm">{t('cashmereTicketsBand.prosecco.description')}</Typography>
           </FlexColumnLayout>
         </Carouselge.Item>
 
@@ -100,7 +100,7 @@ export const CruiseBand = ({ id }: CruiseBandType) => {
           </Carouselge.ItemBackground>
 
           <FlexColumnLayout gap="sm" padding="none" align="flex-start">
-            <Typography size={sectionTitleSize} weight="bold">
+            <Typography $size={sectionTitleSize} $weight="bold">
               {t('cashmereTicketsBand.tickets')}
             </Typography>
 
@@ -114,14 +114,14 @@ export const CruiseBand = ({ id }: CruiseBandType) => {
             </LinkWrapper>
 
             <FlexColumnLayout gap="sm" padding="none" align="flex-start">
-              <Typography size={sectionTitleSize} weight="bold">
+              <Typography $size={sectionTitleSize} $weight="bold">
                 {t('cashmereTicketsBand.map.price')}:
               </Typography>
-              <Typography size="sm">130 zł </Typography>
-              <Typography size="sm">
+              <Typography $size="sm">130 zł </Typography>
+              <Typography $size="sm">
                 <Trans i18nKey="cashmereTicketsBand.map.priceIncludesYarnmarkTicket" />
               </Typography>
-              <Typography size="sm">
+              <Typography $size="sm">
                 <Trans i18nKey="cashmereTicketsBand.pleaseBeEarly" />
               </Typography>
             </FlexColumnLayout>

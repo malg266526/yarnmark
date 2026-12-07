@@ -25,7 +25,7 @@ export const VendorFormBusinessDescriptionSection = ({
   return (
     <FormSection>
       <Fieldset>
-        <Typography size="xl">{t('vendorsFormPage.steps.businessDescription.title')}</Typography>
+        <Typography $size="xl">{t('vendorsFormPage.steps.businessDescription.title')}</Typography>
         <FormField
           htmlFor="business_description"
           label={t('vendorsFormPage.steps.businessDescription.label')}

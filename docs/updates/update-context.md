@@ -100,9 +100,9 @@ Aktualizacje zależności izolowane (jedna biblioteka / jedna grupa na PR), wers
 - Podział tłumaczeń na namespace'y.
 - [ ] 🟡 Migracja na transient props `$prop` i usunięcie łatki `shouldForwardProp` (prywatne styled-components i
       komponenty bandu wzorów już zrobione):
-  - [ ] Współdzielone/eksportowane (`Icon` już zrobiony: `$size`, `$zIndex`): `Typography`, `FlexColumnLayout`,
-        `RowLayout`, `BandRootLayout`, `Card`, `CtaButton`, `Curtain`, `CardLayout` (+ `MobileCardLayout`), `Ribbon`,
-        `LeftBackgroundImage`, `HeaderCell`/`BodyCell`, `Carouselge.ItemBackground`.
+  - [ ] Współdzielone/eksportowane (już zrobione: `Icon` — `$size`, `$zIndex`; `Typography` — `$size`, `$weight`):
+        `FlexColumnLayout`, `RowLayout`, `BandRootLayout`, `Card`, `CtaButton`, `Curtain`, `CardLayout`
+        (+ `MobileCardLayout`), `Ribbon`, `LeftBackgroundImage`, `HeaderCell`/`BodyCell`, `Carouselge.ItemBackground`.
   - [ ] Na końcu: usunięcie `StyleSheetManager shouldForwardProp` z `src/index.tsx` i `@emotion/is-prop-valid`.
 
 ### Krok 6. Testy komponentów — ⬜ do zrobienia

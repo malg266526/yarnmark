@@ -36,7 +36,7 @@ export const NewsletterSection = () => {
       <Band.BeamTitle>{t('infoForVendorsPage.newsletter.title')}</Band.BeamTitle>
 
       <PlainInfo>
-        <Typography size="md">{t('infoForVendorsPage.newsletter.description')}</Typography>
+        <Typography $size="md">{t('infoForVendorsPage.newsletter.description')}</Typography>
 
         <NewsletterForm onSubmit={onSubmit} noValidate>
           <NewsletterField>

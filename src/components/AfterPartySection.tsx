@@ -21,14 +21,14 @@ export const AfterPartySection = () => {
 
   return (
     <FlexColumnLayout gap="sm" padding="none" align="flex-start">
-      <Typography size={sectionTitleSize} weight="bold">
+      <Typography $size={sectionTitleSize} $weight="bold">
         {t('after.schedule')}
       </Typography>
 
       {/* Lista punktów programu */}
       <FlexColumnLayout gap="sm" padding="none" align="flex-start">
         {scheduleKeys.map((key) => (
-          <Typography key={key} size="sm">
+          <Typography key={key} $size="sm">
             <Trans i18nKey={`after.scheduleItems.${key}`} />
           </Typography>
         ))}

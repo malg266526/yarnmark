@@ -103,7 +103,7 @@ export const VendorFormStandPreferencesSection = ({
             </HallMapColumn>
             <HallSideColumn>
               <LegendCard aria-label={t('vendorsFormPage.steps.preferredStands.legendTitle')}>
-                <Typography size="sm" weight="bold">
+                <Typography $size="sm" $weight="bold">
                   {t('vendorsFormPage.steps.preferredStands.legendTitle')}
                 </Typography>
                 <LegendRow>

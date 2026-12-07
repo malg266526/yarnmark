@@ -39,7 +39,7 @@ interface UtilityPageHeaderProps {
   description?: ReactNode;
   kicker?: ReactNode;
   actions?: ReactNode;
-  titleSize?: ComponentProps<typeof Typography>['size'];
+  titleSize?: ComponentProps<typeof Typography>['$size'];
 }
 
 export const UtilityPageHeader = ({
@@ -54,7 +54,7 @@ export const UtilityPageHeader = ({
       <TopRow>
         {kicker ? (
           <Kicker>
-            <Typography size="xs">{kicker}</Typography>
+            <Typography $size="xs">{kicker}</Typography>
           </Kicker>
         ) : null}
 
@@ -62,10 +62,10 @@ export const UtilityPageHeader = ({
       </TopRow>
     ) : null}
 
-    <Typography size={titleSize} weight="bold" as="h1">
+    <Typography $size={titleSize} $weight="bold" as="h1">
       {title}
     </Typography>
 
-    {description ? <Description size="md">{description}</Description> : null}
+    {description ? <Description $size="md">{description}</Description> : null}
   </HeaderRoot>
 );

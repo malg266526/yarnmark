@@ -77,13 +77,13 @@ export const StatutesPage = () => {
 
           <IntroRow>
             <IntroBadge>
-              <Typography size="xs">{t('statutesPage.badge')}</Typography>
+              <Typography $size="xs">{t('statutesPage.badge')}</Typography>
             </IntroBadge>
           </IntroRow>
 
           <SectionCard>
             <SectionHeading>
-              <Typography size="xl" weight="bold">
+              <Typography $size="xl" $weight="bold">
                 {t('statutesPage.heading')}
               </Typography>
             </SectionHeading>
@@ -195,7 +195,7 @@ export const StatutesPage = () => {
 
           <SectionCard>
             <SectionHeading>
-              <Typography size="xl" weight="bold">
+              <Typography $size="xl" $weight="bold">
                 Regulamin Warsztatów
               </Typography>
             </SectionHeading>

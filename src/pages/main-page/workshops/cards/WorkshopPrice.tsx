@@ -21,12 +21,12 @@ export const WorkshopPrice = ({ workshop, size }: WorkshopPriceProps) => {
 
   return workshop.isSoldOut ? (
     <PriceInfo>
-      <Typography size={fontSize}>{t('workshops.soldOut')}</Typography>
+      <Typography $size={fontSize}>{t('workshops.soldOut')}</Typography>
     </PriceInfo>
   ) : (
     <>
       <PriceInfo>
-        <Typography size={fontSize}>
+        <Typography $size={fontSize}>
           {t('workshops.price')}: {workshop.price}zł
         </Typography>
       </PriceInfo>

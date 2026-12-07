@@ -42,7 +42,7 @@ export const LastEditionBand = () => {
             <Picture picture={yarnmarkLogoPictureConfig} alt="yarnmark_logo" width={45} height={60} />
 
             <FlexColumnLayout padding="none" gap="xxs" align="flex-start">
-              <Typography size="md" weight="bold">
+              <Typography $size="md" $weight="bold">
                 {t('previousEdition.yarnmarkShop')}
               </Typography>
               <SecondaryLink
@@ -50,14 +50,14 @@ export const LastEditionBand = () => {
                 target="_blank"
                 rel="noreferrer"
               >
-                <Typography size="sm">{t('previousEdition.yarnmarkBag')}</Typography>
+                <Typography $size="sm">{t('previousEdition.yarnmarkBag')}</Typography>
               </SecondaryLink>
               <SecondaryLink
                 to="https://wloczykijki.pl/pl/p/Butelka-Krakoski-Yarnmark-Welny-2025/3577"
                 target="_blank"
                 rel="noreferrer"
               >
-                <Typography size="sm">{t('previousEdition.bottle')}</Typography>
+                <Typography $size="sm">{t('previousEdition.bottle')}</Typography>
               </SecondaryLink>
             </FlexColumnLayout>
           </LogoSection>
@@ -66,7 +66,7 @@ export const LastEditionBand = () => {
             <Picture picture={yarnmarkLogoPictureConfig} alt="yarnmark_logo" width={45} height={60} />
 
             <FlexColumnLayout padding="none" gap="xxs" align="flex-start">
-              <Typography size="md" weight="bold">
+              <Typography $size="md" $weight="bold">
                 {t('previousEdition.yarnmarkGallery')}
               </Typography>
               <SecondaryLink
@@ -74,7 +74,7 @@ export const LastEditionBand = () => {
                 target="_blank"
                 rel="noreferrer"
               >
-                <Typography size="sm">{t('previousEdition.photosBy')} @czarnagrafka</Typography>
+                <Typography $size="sm">{t('previousEdition.photosBy')} @czarnagrafka</Typography>
               </SecondaryLink>
 
               <SecondaryLink
@@ -82,11 +82,11 @@ export const LastEditionBand = () => {
                 target="_blank"
                 rel="noreferrer"
               >
-                <Typography size="sm">{t('previousEdition.photosBy')} @labolens.photo</Typography>
+                <Typography $size="sm">{t('previousEdition.photosBy')} @labolens.photo</Typography>
               </SecondaryLink>
 
               <SecondaryLink to="https://www.instagram.com/ataman_lenswork/" target="_blank" rel="noreferrer">
-                <Typography size="sm">
+                <Typography $size="sm">
                   {t('previousEdition.photosBy')} @ataman_lenswork {t('previousEdition.savedStories')}
                 </Typography>
               </SecondaryLink>

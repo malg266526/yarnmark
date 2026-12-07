@@ -19,14 +19,14 @@ export const BandTitle = ({ children }: BandTitleProps) => {
 
   if (isPhone) {
     return (
-      <CenteredTypography size="lg" weight="bold">
+      <CenteredTypography $size="lg" $weight="bold">
         {children}
       </CenteredTypography>
     );
   }
 
   return (
-    <Typography size="xl" weight="bold">
+    <Typography $size="xl" $weight="bold">
       {children}
     </Typography>
   );
@@ -49,7 +49,7 @@ const SecondaryTitleWrapper = styled.div`
 
 export const SecondaryBandTitle = ({ children }: BandTitleProps) => (
   <SecondaryTitleWrapper>
-    <SecondaryTitle size="xl" weight="bold">
+    <SecondaryTitle $size="xl" $weight="bold">
       {children}
     </SecondaryTitle>
   </SecondaryTitleWrapper>
@@ -69,6 +69,6 @@ const BeamTypography = styled(Typography)`
 
 export const BeamTitle = ({ children }: BandTitleProps) => (
   <Beam>
-    <BeamTypography size="xxl">{children}</BeamTypography>
+    <BeamTypography $size="xxl">{children}</BeamTypography>
   </Beam>
 );

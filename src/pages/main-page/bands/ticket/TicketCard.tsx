@@ -118,11 +118,11 @@ export const TicketCard = () => {
   return (
     <TicketCardLayout>
       <TitleWrapper>
-        <Typography size="xl">{t('tickets.entrance')}</Typography>
+        <Typography $size="xl">{t('tickets.entrance')}</Typography>
       </TitleWrapper>
 
       <FlexColumnLayout padding="none" gap="md">
-        <TicketTitle size="lg">Yarnmark</TicketTitle>
+        <TicketTitle $size="lg">Yarnmark</TicketTitle>
 
         <BuyTicketLink
           onClick={onBuyTicketClicked}
@@ -133,17 +133,17 @@ export const TicketCard = () => {
           {t('tickets.buyTicket')}
         </BuyTicketLink>
 
-        <Typography size="sm">
+        <Typography $size="sm">
           {t('tickets.eventDateProvisional', { date: FairEdition.upcomingEditionDate })}
         </Typography>
 
-        <Typography size="sm">Hala 100-lecia KS Cracovia</Typography>
+        <Typography $size="sm">Hala 100-lecia KS Cracovia</Typography>
         {TicketsToggles.enabled && (
           <PriceWrapper>
             {/*<OldPrice size="sm">32 zł</OldPrice>*/}
 
             {/* Nowa cena - wyróżniona Twoim kolorem accent */}
-            <TicketPrice size="lg">32 zł</TicketPrice>
+            <TicketPrice $size="lg">32 zł</TicketPrice>
 
             {/*<PromoInfo size="xs">{t('tickets.promoPrice')}</PromoInfo>*/}
           </PriceWrapper>

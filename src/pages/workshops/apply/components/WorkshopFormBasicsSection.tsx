@@ -20,7 +20,7 @@ export const WorkshopFormBasicsSection = ({ formBindings }: WorkshopFormBasicsSe
   return (
     <FormSection $isFirst>
       <Fieldset>
-        <Typography size="xl">{t('workshopsFormPage.steps.basics.title')}</Typography>
+        <Typography $size="xl">{t('workshopsFormPage.steps.basics.title')}</Typography>
 
         <FormField
           htmlFor="tutor_name"

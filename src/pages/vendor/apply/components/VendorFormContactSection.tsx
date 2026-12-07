@@ -20,7 +20,7 @@ export const VendorFormContactSection = ({ formBindings }: VendorFormContactSect
   return (
     <FormSection>
       <Fieldset>
-        <Typography size="xl">{t('vendorsFormPage.steps.contact.title')}</Typography>
+        <Typography $size="xl">{t('vendorsFormPage.steps.contact.title')}</Typography>
         <FormField
           htmlFor="phone_number"
           label={t('vendorsFormPage.steps.contact.phoneLabel')}

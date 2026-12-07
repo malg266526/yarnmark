@@ -35,13 +35,13 @@ export const CoreInfoBand = ({ id }: CoreInfoBandProps) => {
       <InfoColumn align="center" padding="none" gap="lg">
         <FlexColumnLayout gap="xs" padding="none">
           <Icon $size="lg" $zIndex={0} src={calendarIconUrl} />
-          <Typography size="sm">{t('navigationBand.when', { date: FairEdition.upcomingEditionDate })}</Typography>
+          <Typography $size="sm">{t('navigationBand.when', { date: FairEdition.upcomingEditionDate })}</Typography>
         </FlexColumnLayout>
 
         <FlexColumnLayout gap="xs" padding="none">
           <Icon $size="lg" $zIndex={0} src={redMapMarkerIconUrl} />
-          <Typography size="sm">Hala 100-lecia KS Cracovia</Typography>
-          <Typography size="sm">
+          <Typography $size="sm">Hala 100-lecia KS Cracovia</Typography>
+          <Typography $size="sm">
             <Trans
               i18nKey="location.findUsOnMaps"
               components={[
@@ -58,7 +58,7 @@ export const CoreInfoBand = ({ id }: CoreInfoBandProps) => {
 
         <FlexColumnLayout gap="xs" padding="none">
           <Icon $size="lg" $zIndex={0} src={blueTicketsIconUrl} />
-          <Typography size="sm">
+          <Typography $size="sm">
             <Trans
               i18nKey="tickets.buyTicketsAndWorkshops"
               components={[
@@ -78,7 +78,7 @@ export const CoreInfoBand = ({ id }: CoreInfoBandProps) => {
           <FlexColumnLayout gap="xs" padding="none">
             <Icon $size="lg" $zIndex={0} src={mapIcon} />
             <Link href="/hall">
-              <Typography size="sm">{t('hallMap.title')}</Typography>
+              <Typography $size="sm">{t('hallMap.title')}</Typography>
             </Link>
           </FlexColumnLayout>
         )}

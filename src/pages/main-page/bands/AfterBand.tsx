@@ -78,11 +78,11 @@ export const AfterBand = ({ id }: CruiseBandType) => {
           </Carouselge.ItemBackground>
 
           <ScrollableContent gap="sm" padding="none" align="flex-start">
-            <Typography size={sectionTitleSize} weight="bold">
+            <Typography $size={sectionTitleSize} $weight="bold">
               {t('after.title')}
             </Typography>
 
-            <Typography size="sm">
+            <Typography $size="sm">
               <Trans>{t('after.invitation')}</Trans>
             </Typography>
           </ScrollableContent>
@@ -99,20 +99,20 @@ export const AfterBand = ({ id }: CruiseBandType) => {
           </Carouselge.ItemBackground>
 
           <ScrollableContent gap="sm" padding="none" align="flex-start">
-            <Typography size={sectionTitleSize} weight="bold">
+            <Typography $size={sectionTitleSize} $weight="bold">
               {t('after.location')}
             </Typography>
 
-            <Typography size="sm">{t('after.addressFull')}</Typography>
+            <Typography $size="sm">{t('after.addressFull')}</Typography>
 
-            <Typography size="sm">{t('after.hob')}</Typography>
-            <Typography size="sm">{t('after.closeToMainStation')}</Typography>
+            <Typography $size="sm">{t('after.hob')}</Typography>
+            <Typography $size="sm">{t('after.closeToMainStation')}</Typography>
 
-            <Typography size={sectionTitleSize} weight="bold">
+            <Typography $size={sectionTitleSize} $weight="bold">
               {t('after.startTime')}
             </Typography>
 
-            <Typography size="sm">{t('after.timeDetails')}</Typography>
+            <Typography $size="sm">{t('after.timeDetails')}</Typography>
           </ScrollableContent>
         </Carouselge.Item>
 
@@ -127,7 +127,7 @@ export const AfterBand = ({ id }: CruiseBandType) => {
           </Carouselge.ItemBackground>
 
           <ScrollableContent gap="sm" padding="none" align="flex-start">
-            <Typography size={sectionTitleSize} weight="bold">
+            <Typography $size={sectionTitleSize} $weight="bold">
               {t('cashmereTicketsBand.tickets')}
             </Typography>
 
@@ -142,19 +142,19 @@ export const AfterBand = ({ id }: CruiseBandType) => {
             </StyledLinkWrapper>
 
             <FlexColumnLayout gap="sm" padding="none" align="flex-start">
-              <Typography size={sectionTitleSize} weight="bold">
+              <Typography $size={sectionTitleSize} $weight="bold">
                 {t('cashmereTicketsBand.map.price')}:
               </Typography>
-              <Typography size="md" weight="bold">
+              <Typography $size="md" $weight="bold">
                 80 zł
               </Typography>
-              <Typography size="sm">
+              <Typography $size="sm">
                 <Trans i18nKey="after.priceIncluded" />
               </Typography>
-              <Typography size="sm">
+              <Typography $size="sm">
                 <Trans i18nKey="after.token" />
               </Typography>
-              <Typography size="sm" weight="bold">
+              <Typography $size="sm" $weight="bold">
                 {t('after.onlyAdults')}
               </Typography>
             </FlexColumnLayout>

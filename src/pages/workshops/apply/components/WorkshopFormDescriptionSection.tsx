@@ -28,7 +28,7 @@ export const WorkshopFormDescriptionSection = ({ formActions, formBindings }: Wo
   return (
     <FormSection>
       <Fieldset>
-        <Typography size="xl">{t('workshopsFormPage.steps.description.title')}</Typography>
+        <Typography $size="xl">{t('workshopsFormPage.steps.description.title')}</Typography>
         <FormField
           htmlFor="workshop_description"
           label={t('workshopsFormPage.steps.description.label')}

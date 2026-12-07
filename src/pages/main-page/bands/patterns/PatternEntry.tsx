@@ -14,7 +14,7 @@ export const PatternEntry = ({ pattern, isPhone }: PatternEntryProps) => {
 
   return (
     <FlexColumnLayout padding="none" gap="xxs">
-      <Typography size={isPhone ? 'md' : 'lg'} weight="bold">
+      <Typography $size={isPhone ? 'md' : 'lg'} $weight="bold">
         {t(pattern.titleKey)}
       </Typography>
 
@@ -24,7 +24,7 @@ export const PatternEntry = ({ pattern, isPhone }: PatternEntryProps) => {
         </Link>
       )}
 
-      <Typography size="md">
+      <Typography $size="md">
         {t(pattern.author.labelKey)}
         {pattern.author.instagram && (
           <>
