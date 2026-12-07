@@ -19,8 +19,8 @@ export class ApplicationPage {
     this.storeName = page.getByLabel('Store name');
     this.standsCounter = page.getByText('of 3 selected');
 
-    // this.successDialog = page.getByRole('dialog')
-    this.successDialog = page.getByRole('group', { name: 'Your application has been submitted. Thank you!' });
+    this.successDialog = page.getByRole('dialog');
+    // this.successDialog = page.getByRole('group', { name: 'Your application has been submitted. Thank you!' });
 
     this.submitButton = page.getByRole('button', {
       name: 'Submit application'
