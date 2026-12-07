@@ -1,18 +1,14 @@
 import { expect, test } from './fixtures.ts';
 
-test('starts application', async ({ application }) => {
+test('form starts empty', async ({ application }) => {
   await expect(application.storeName).toHaveValue('');
   await expect(application.standsCounter).toHaveText('0 of 3 selected');
 });
 
-test('shows error for empty form', async ({ application, submitted }) => {
+test('shows errors for an empty form', async ({ application, submitted }) => {
   await application.submit();
 
-  const storeNameField = application.page
-    .getByRole('group')
-    .filter({ hasText: 'What is the name of your brand or store?' });
-
-  await expect(storeNameField).toContainText('Enter the store name');
+  await expect(application.page.getByText('Enter the store name.')).toBeVisible();
   await expect(application.page.getByText('Choose one of the answers.')).toHaveCount(2);
   await expect(application.successDialog).not.toBeVisible();
 
@@ -24,10 +20,19 @@ test('allows at most 3 stands', async ({ application }) => {
   await application.selectStand('M2');
   await application.selectStand('M3');
 
-  await expect(application.standsCounter).toContainText('3 of 3');
+  await expect(application.standsCounter).toHaveText('3 of 3 selected');
 
   await application.selectStand('M4');
-  await expect(application.standsCounter).toContainText('3 of 3');
+  await expect(application.standsCounter).toHaveText('3 of 3 selected');
+});
+
+test('shows an error for a store name with only spaces', async ({ application, submitted }) => {
+  await application.storeName.fill('   ');
+  await application.submit();
+
+  await expect(application.page.getByText('Enter the store name.')).toBeVisible();
+
+  expect(submitted).toHaveLength(0);
 });
 
 test('submits the application', async ({ application, submitted }) => {

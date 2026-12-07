@@ -10,6 +10,7 @@ import { Button } from '@/components/Button';
 import { BackgroundColors } from '@/styles/theme';
 import { ScreenSize } from '@/styles/screeen-size';
 import { usePhone } from '@/hooks/usePhone';
+import { LANGUAGE_STORAGE_KEY } from '@/translations/languageUtils';
 
 const Root = styled.div`
   display: flex;
@@ -84,7 +85,7 @@ export const LanguageSwitcher = ({ isOpen }: LanguageSwitcherProps) => {
 
   const onChangeLanguageClicked = (language: LanguageOption) => {
     changeLanguage(language);
-    localStorage.setItem('language', language);
+    localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
     closeSwitch();
   };
 
