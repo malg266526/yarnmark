@@ -31,7 +31,7 @@ import partyIcon from '@/assets/iconify/party-icon.svg';
 import usersIcon from '@/assets/iconify/users.svg';
 import { BandsToggles, TicketsToggles } from '@/toggles';
 
-const RootLayout = styled.div<{ $isOpen?: boolean; $isVisible?: boolean }>`
+const RootLayout = styled.nav<{ $isOpen?: boolean; $isVisible?: boolean }>`
   display: flex;
   flex-direction: column;
   width: ${({ $isOpen, $isVisible }) => ($isVisible ? ($isOpen ? '240px' : '76px') : 0)};
