@@ -22,37 +22,37 @@ export const HallLegend = () => {
 
   return (
     <LegendRoot>
-      <RowLayout gap="xs">
+      <RowLayout $gap="xs">
         <ColorSample $color="premium" />
         <p>{t('hallMap.premiumStand')}</p>
       </RowLayout>
 
-      <RowLayout gap="xs">
+      <RowLayout $gap="xs">
         <ColorSample $color="normal1" />
         <p>{t('hallMap.standardStand')}</p>
       </RowLayout>
 
-      <RowLayout gap="xs">
+      <RowLayout $gap="xs">
         <ColorSample $color="normal2" />
         <p>{t('hallMap.standardStand')}</p>
       </RowLayout>
 
-      <RowLayout gap="xs">
+      <RowLayout $gap="xs">
         <ColorSample $color="standC" />
         <p>{t('hallMap.cStand')}</p>
       </RowLayout>
 
-      <RowLayout gap="xs">
+      <RowLayout $gap="xs">
         <ColorSample $color="small1" />
         <p>{t('hallMap.miniStand')}</p>
       </RowLayout>
 
-      <RowLayout gap="xs">
+      <RowLayout $gap="xs">
         <ColorSample $color="small2" />
         <p>{t('hallMap.miniStand')}</p>
       </RowLayout>
 
-      <RowLayout gap="xs">
+      <RowLayout $gap="xs">
         <ColorSample $color="taken" />
         <p>{t('hallMap.taken')}</p>
       </RowLayout>

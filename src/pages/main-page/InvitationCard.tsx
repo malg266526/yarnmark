@@ -64,7 +64,7 @@ export const InvitationCard = () => {
           <Typography $size="sm">{t('welcomeBand.haveFun')}</Typography>
         </MiddleSection>
 
-        <BottomSection justify="space-between" gap="none">
+        <BottomSection $justify="space-between" $gap="none">
           <SignatureSection $align="flex-start" $gap="sm" $padding="none">
             <Typography $size="sm">{t('welcomeBand.seeYou')}</Typography>
             <Typography $size="sm">

@@ -87,7 +87,7 @@ export const MobileRibbonCard = ({ workshop }: RibbonCardProps) => {
   return (
     <MobileCardLayout onClick={openOnClick} isExpanded={isExpanded}>
       {isExpanded && (
-        <GoBackButtons wide justify="space-between">
+        <GoBackButtons $wide $justify="space-between">
           <Button onClick={close}>
             <Icon $size="28px" $zIndex={0} src={backIcon} />
           </Button>

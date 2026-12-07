@@ -236,7 +236,7 @@ export const FoodBand = ({ id }: FoodBandType) => {
             <LogoColumn>
               {activeButtonToImage[activeButton].image}
 
-              <RowLayout align="flex-start">
+              <RowLayout $align="flex-start">
                 {activeButtonToImage[activeButton].menuUrl && (
                   <a href={activeButtonToImage[activeButton].menuUrl} target="_blank" rel="noreferrer">
                     <IconifyIcon color="black" icon="hugeicons:menu-restaurant" width="40" height="40" />

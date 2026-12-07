@@ -78,7 +78,7 @@ export const ForVendorsPage = () => {
             <Trans i18nKey="infoForVendorsPage.registration.extraInfoByMail" />
           </Typography>
 
-          <RowLayout justify="flex-start">
+          <RowLayout $justify="flex-start">
             <Typography $size="md">{t('infoForVendorsPage.seeStatue')}</Typography>
             <Link to="/vendor/statute">
               <Typography $size="md">{t('infoForVendorsPage.here')}</Typography>

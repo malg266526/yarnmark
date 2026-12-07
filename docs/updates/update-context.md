@@ -101,8 +101,9 @@ Aktualizacje zależności izolowane (jedna biblioteka / jedna grupa na PR), wers
 - [ ] 🟡 Migracja na transient props `$prop` i usunięcie łatki `shouldForwardProp` (prywatne styled-components i
       komponenty bandu wzorów już zrobione):
   - [ ] Współdzielone/eksportowane (już zrobione: `Icon` — `$size`, `$zIndex`; `Typography` — `$size`, `$weight`;
-        `FlexColumnLayout` — `$fullHeight`, `$justifyContent`, `$gap`, `$padding`, `$align`, `$width`):
-        `RowLayout`, `BandRootLayout`, `Card`, `CtaButton`, `Curtain`, `CardLayout` (+ `MobileCardLayout`), `Ribbon`,
+        `FlexColumnLayout` — `$fullHeight`, `$justifyContent`, `$gap`, `$padding`, `$align`, `$width`;
+        `RowLayout` — `$wide`, `$gap`, `$justify`, `$align`):
+        `BandRootLayout`, `Card`, `CtaButton`, `Curtain`, `CardLayout` (+ `MobileCardLayout`), `Ribbon`,
         `LeftBackgroundImage`, `HeaderCell`/`BodyCell`, `Carouselge.ItemBackground`.
   - [ ] Na końcu: usunięcie `StyleSheetManager shouldForwardProp` z `src/index.tsx` i `@emotion/is-prop-valid`.
 

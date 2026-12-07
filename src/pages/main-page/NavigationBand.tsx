@@ -44,7 +44,7 @@ export const NavigationBand = () => {
         </Typography>
       </InfoSectionWrapper>
 
-      <RowLayout wide justify="center" gap="xxxl">
+      <RowLayout $wide $justify="center" $gap="xxxl">
         <IconButton
           onClick={() => window.open('https://wloczykijki.pl/pl/c/Krakoski-Yarnmark-bilety/357', '_blank')}
           aria-label="go to tickets"

@@ -36,7 +36,7 @@ export const LastEditionBand = () => {
     <Root $align="flex-start" $padding="none" $gap="lg">
       <Band.Title>{t('previousEdition.thankYou')}</Band.Title>
 
-      <RowLayout wide justify="space-between">
+      <RowLayout $wide $justify="space-between">
         <FlexColumnLayout $padding="none" $align="flex-start" $gap="lg">
           <LogoSection>
             <Picture picture={yarnmarkLogoPictureConfig} alt="yarnmark_logo" width={45} height={60} />
