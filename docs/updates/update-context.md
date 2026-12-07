@@ -103,8 +103,8 @@ Aktualizacje zależności izolowane (jedna biblioteka / jedna grupa na PR), wers
   - [ ] Współdzielone/eksportowane (już zrobione: `Icon` — `$size`, `$zIndex`; `Typography` — `$size`, `$weight`;
         `FlexColumnLayout` — `$fullHeight`, `$justifyContent`, `$gap`, `$padding`, `$align`, `$width`;
         `RowLayout` — `$wide`, `$gap`, `$justify`, `$align`; `BandRootLayout` — wszystkie propsy z `$`, publiczne
-        API `Band.*` bez zmian, mapowanie w `SolidBackgroundBand` i `BackgroundImageBand`; `Card` — `$flexDirection`,
-        `$width`, `$height`):
+        API `Band.*` bez zmian, mapowanie w `SolidBackgroundBand` i `BackgroundImageBand`; `Card` — nieużywane
+        propsy usunięte):
         `CtaButton`, `Curtain`, `CardLayout` (+ `MobileCardLayout`), `Ribbon`, `LeftBackgroundImage`,
         `HeaderCell`/`BodyCell`, `Carouselge.ItemBackground`.
   - [ ] Na końcu: usunięcie `StyleSheetManager shouldForwardProp` z `src/index.tsx` i `@emotion/is-prop-valid`.
