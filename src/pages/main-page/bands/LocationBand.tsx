@@ -73,7 +73,7 @@ const EventLocationCard = () => {
         <Typography size="lg" weight="bold">
           {t('spotBand.howToGetToUs')}
         </Typography>
-        <ChevronIcon size="xs" zIndex={0} src={chevronDownIcon} className={isSpotOpened ? `active` : ''} />
+        <ChevronIcon $size="xs" $zIndex={0} src={chevronDownIcon} className={isSpotOpened ? `active` : ''} />
       </SecondaryButton>
 
       {isSpotOpened && (

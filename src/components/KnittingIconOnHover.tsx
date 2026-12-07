@@ -11,6 +11,6 @@ const KnittingIconWrapper = styled.div`
 
 export const KnittingIconOnHover = () => (
   <KnittingIconWrapper>
-    <Icon size="xl" src={knittingImageUrl} />
+    <Icon $size="xl" src={knittingImageUrl} />
   </KnittingIconWrapper>
 );

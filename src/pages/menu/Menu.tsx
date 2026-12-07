@@ -189,7 +189,7 @@ export const Menu = ({ isVisible, closeMenu }: UpgradedMenuProps) => {
       <Section $isOpen={isMenuExpanded}>
         {isPhone ? (
           <Button onClick={closeMenu}>
-            <Icon size="lg" src={closeMenuIcon} />
+            <Icon $size="lg" src={closeMenuIcon} />
           </Button>
         ) : (
           <Dots $isOpen={isMenuExpanded} />
@@ -200,25 +200,25 @@ export const Menu = ({ isVisible, closeMenu }: UpgradedMenuProps) => {
             <>
               <Picture picture={yarnmarkLogoPictureConfig} alt="yarnmark_logo" width={40} height={50} />
               <SwitchButton onClick={toggle} aria-label={t('menu.collapseMenu')}>
-                <Icon size="sm" zIndex={0} src={closeDrawerIcon} />
+                <Icon $size="sm" $zIndex={0} src={closeDrawerIcon} />
               </SwitchButton>
             </>
           ) : (
             <SwitchButton onClick={toggle} aria-label={t('menu.expandMenu')}>
-              <Icon size="sm" zIndex={0} src={openDrawerIcon} />
+              <Icon $size="sm" $zIndex={0} src={openDrawerIcon} />
             </SwitchButton>
           )}
         </SwitchRow>
 
         <MenuItem href="/home" $isOpen={isMenuExpanded} aria-label={t('menu.home')} onClick={closeMenu}>
-          <Icon size="sm" zIndex={0} src={homeIcon} />
+          <Icon $size="sm" $zIndex={0} src={homeIcon} />
           {isMenuExpanded && <Typography size="sm"> {t('menu.home')}</Typography>}
         </MenuItem>
       </Section>
 
       <Section $isOpen={isMenuExpanded} id="links_section">
         <MenuItem href="/home#mainInfoButtons" $isOpen={isMenuExpanded} aria-label={t('menu.whatAndWhere')}>
-          <Icon size="sm" zIndex={0} src={infoIcon} />
+          <Icon $size="sm" $zIndex={0} src={infoIcon} />
           {isMenuExpanded && <Typography size="sm"> {t('menu.whatAndWhere')}</Typography>}
         </MenuItem>
 
@@ -230,7 +230,7 @@ export const Menu = ({ isVisible, closeMenu }: UpgradedMenuProps) => {
             aria-label={t('menu.entranceTicket')}
             $disabled={!TicketsToggles.enabled}
           >
-            <Icon size="sm" zIndex={0} src={ticketIcon} />
+            <Icon $size="sm" $zIndex={0} src={ticketIcon} />
             {isMenuExpanded && <Typography size="sm">{t('menu.entranceTicket')}</Typography>}
           </MenuItem>
 
@@ -241,7 +241,7 @@ export const Menu = ({ isVisible, closeMenu }: UpgradedMenuProps) => {
             $disabled={!TicketsToggles.workshopTickets}
             aria-label={t('menu.workshopTickets')}
           >
-            <Icon size="sm" zIndex={0} src={ticketIcon} />
+            <Icon $size="sm" $zIndex={0} src={ticketIcon} />
             {isMenuExpanded && <Typography size="sm">{t('menu.workshopTickets')}</Typography>}
           </MenuItem>
         </TicketsSection>
@@ -253,27 +253,27 @@ export const Menu = ({ isVisible, closeMenu }: UpgradedMenuProps) => {
             aria-label={t('menu.workshops')}
             onClick={closeMenu}
           >
-            <Icon size="sm" zIndex={0} src={workshopIcons} />
+            <Icon $size="sm" $zIndex={0} src={workshopIcons} />
             {isMenuExpanded && <Typography size="sm">{t('menu.workshops')}</Typography>}
           </MenuItem>
         )}
 
         {BandsToggles.vendorsEnabled && (
           <MenuItem href="/home#vendors" $isOpen={isMenuExpanded} aria-label={t('menu.vendors')} onClick={closeMenu}>
-            <Icon size="sm" zIndex={0} src={shopIcon} />
+            <Icon $size="sm" $zIndex={0} src={shopIcon} />
             {isMenuExpanded && <Typography size="sm">{t('menu.vendors')}</Typography>}
           </MenuItem>
         )}
 
         {BandsToggles.afterEnabled && (
           <MenuItem href="/home#after" $isOpen={isMenuExpanded} aria-label={t('menu.after')} onClick={closeMenu}>
-            <Icon size="sm" zIndex={0} src={partyIcon} />
+            <Icon $size="sm" $zIndex={0} src={partyIcon} />
             {isMenuExpanded && <Typography size="sm">{t('menu.after')}</Typography>}
           </MenuItem>
         )}
 
         <MenuItem href="/home#patterns" $isOpen={isMenuExpanded} aria-label={t('menu.memories')} onClick={closeMenu}>
-          <Icon size="sm" zIndex={0} src={shirtIcon} />
+          <Icon $size="sm" $zIndex={0} src={shirtIcon} />
           {isMenuExpanded && <Typography size="sm">{t('menu.memories')}</Typography>}
         </MenuItem>
 
@@ -284,19 +284,19 @@ export const Menu = ({ isVisible, closeMenu }: UpgradedMenuProps) => {
             aria-label={t('menu.teamAndPartners')}
             onClick={closeMenu}
           >
-            <Icon size="sm" zIndex={0} src={usersIcon} />
+            <Icon $size="sm" $zIndex={0} src={usersIcon} />
             {isMenuExpanded && <Typography size="sm">{t('menu.teamAndPartners')}</Typography>}
           </MenuItem>
         )}
 
         <MenuItem href="/home#lastEdition" $isOpen={isMenuExpanded} aria-label={t('menu.memories')} onClick={closeMenu}>
-          <Icon size="sm" zIndex={0} src={paintingIcon} />
+          <Icon $size="sm" $zIndex={0} src={paintingIcon} />
           {isMenuExpanded && <Typography size="sm">{t('menu.memories')}</Typography>}
         </MenuItem>
 
         {BandsToggles.foodEnabled && (
           <MenuItem href="/home#food" $isOpen={isMenuExpanded} aria-label={t('menu.food')} onClick={closeMenu}>
-            <Icon size="sm" src={burgerImageUrl} />
+            <Icon $size="sm" src={burgerImageUrl} />
             {isMenuExpanded && <Typography size="sm">{t('menu.food')}</Typography>}
           </MenuItem>
         )}
@@ -309,24 +309,24 @@ export const Menu = ({ isVisible, closeMenu }: UpgradedMenuProps) => {
           aria-label={t('menu.infoForVendors')}
           onClick={closeMenu}
         >
-          <Icon size="sm" zIndex={0} src={handshakeIcon} />
+          <Icon $size="sm" $zIndex={0} src={handshakeIcon} />
           {isMenuExpanded && <Typography size="sm">{t('menu.infoForVendors')}</Typography>}
         </MenuItem>
 
         {BandsToggles.hallMapEnabled && (
           <MenuItem href="/hall" $isOpen={isMenuExpanded} aria-label={t('menu.hallMap')}>
-            <Icon size="sm" zIndex={0} src={pinEllipseIcon} />
+            <Icon $size="sm" $zIndex={0} src={pinEllipseIcon} />
             {isMenuExpanded && <Typography size="sm">{t('menu.hallMap')}</Typography>}
           </MenuItem>
         )}
 
         <MenuItem href="/statutes" $isOpen={isMenuExpanded} aria-label={t('menu.statutes')} onClick={closeMenu}>
-          <Icon size="sm" zIndex={0} src={contractIcon} />
+          <Icon $size="sm" $zIndex={0} src={contractIcon} />
           {isMenuExpanded && <Typography size="sm">{t('menu.statutes')}</Typography>}
         </MenuItem>
 
         <MenuItem href="#footer" $isOpen={isMenuExpanded} aria-label={t('menu.contact')} onClick={closeMenu}>
-          <Icon size="sm" zIndex={0} src={contactIcon} />
+          <Icon $size="sm" $zIndex={0} src={contactIcon} />
           {isMenuExpanded && <Typography size="sm">{t('menu.contact')}</Typography>}
         </MenuItem>
       </LastSection>

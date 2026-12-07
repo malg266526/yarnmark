@@ -96,12 +96,12 @@ export const WorkshopModal = ({ isOpen, workshop, close }: WorkshopModalProps) =
       <ModalContent>
         <RowLayout wide justify="space-between">
           <GhostButton onClick={close}>
-            <Icon size="md" zIndex={0} src={backIcon} />
+            <Icon $size="md" $zIndex={0} src={backIcon} />
             <Typography size="md">{t('goBack')}</Typography>
           </GhostButton>
 
           <Button onClick={close}>
-            <Icon size="lg" zIndex={0} src={closeStrokeIcon} />
+            <Icon $size="lg" $zIndex={0} src={closeStrokeIcon} />
           </Button>
         </RowLayout>
 
