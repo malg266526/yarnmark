@@ -23,7 +23,9 @@ export const pl = {
       statuteForVendors: 'Regulamin sprzedaży stoisk',
       yarnmarkPatterns: 'Wzory yarnmarkowe',
       after: 'After',
-      teamAndPartners: 'Zespół & Partnerzy'
+      teamAndPartners: 'Zespół & Partnerzy',
+      expandMenu: 'Rozwiń menu',
+      collapseMenu: 'Zwiń menu'
     },
     goldenPretzelBand: {
       title: 'Plebiscyt o Złotego Obwarzanka Yarnmarku 2026',

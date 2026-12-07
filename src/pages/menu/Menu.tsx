@@ -199,12 +199,12 @@ export const Menu = ({ isVisible, closeMenu }: UpgradedMenuProps) => {
           {isMenuExpanded ? (
             <>
               <Picture picture={yarnmarkLogoPictureConfig} alt="yarnmark_logo" width={40} height={50} />
-              <SwitchButton onClick={toggle} aria-label="expand_menu">
+              <SwitchButton onClick={toggle} aria-label={t('menu.collapseMenu')}>
                 <Icon size="sm" zIndex={0} src={closeDrawerIcon} />
               </SwitchButton>
             </>
           ) : (
-            <SwitchButton onClick={toggle} aria-label="collapse_menu">
+            <SwitchButton onClick={toggle} aria-label={t('menu.expandMenu')}>
               <Icon size="sm" zIndex={0} src={openDrawerIcon} />
             </SwitchButton>
           )}

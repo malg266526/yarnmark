@@ -23,3 +23,16 @@ test('checks collapsed menu', async ({ page, isMobile }) => {
 
   await expect(page.getByRole('navigation')).toHaveScreenshot('menu-collapsed.png');
 });
+
+test('checks expanded menu', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'the phone menu has a different layout');
+  test.skip(!!process.env.CI, 'fedora vs ubuntu differences');
+
+  await page.setViewportSize(TALL_DESKTOP_VIEWPORT);
+  await page.goto('/home');
+
+  await page.getByRole('button', { name: 'Expand menu' }).click();
+
+  await expect(page.getByRole('button', { name: 'Collapse menu' })).toBeVisible();
+  await expect(page.getByRole('navigation')).toHaveScreenshot('menu-expanded.png');
+});

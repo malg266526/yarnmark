@@ -23,7 +23,9 @@ export const en: TranslationsShape = {
       statuteForVendors: 'Terms and Conditions for the sale of stands',
       yarnmarkPatterns: 'Yarnmark patterns',
       after: 'After',
-      teamAndPartners: 'Team & Partners'
+      teamAndPartners: 'Team & Partners',
+      expandMenu: 'Expand menu',
+      collapseMenu: 'Collapse menu'
     },
     goldenPretzelBand: {
       title: 'Yarnmark 2026 Golden Pretzel Competition',
