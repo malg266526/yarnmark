@@ -7,7 +7,7 @@ test('opens the terms from the menu', async ({ page, isMobile }) => {
     await page.getByRole('button', { name: 'Menu' }).click();
   }
 
-  await page.getByRole('link', { name: 'statutes_menu_item' }).click();
+  await page.getByRole('link', { name: 'Statute' }).click();
 
   await expect(page.getByText('Krakoski Yarnmark regulations')).toBeVisible();
 });
@@ -17,7 +17,7 @@ test('shows bus and car access', async ({ page, isMobile }) => {
 
   await page.goto('/home');
 
-  await page.getByRole('button', { name: 'toggle-location-info' }).click();
+  await page.getByRole('button', { name: 'How to get to us?' }).click();
 
   await expect(page.getByText('Accessible by car')).toBeVisible();
 });

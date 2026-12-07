@@ -1,7 +1,15 @@
-import { test as base } from '@playwright/test';
+import { test as base, type BrowserContext, type Page } from '@playwright/test';
 import { ApplicationPage } from './application-page.ts';
 
-export const test = base.extend<{ submitted: unknown[]; application: ApplicationPage }>({
+const LANGUAGE_STORAGE_KEY = 'language';
+
+type OpenStatutes = (browserLanguage: string, savedLanguage?: string) => Promise<Page>;
+
+export const test = base.extend<{
+  submitted: unknown[];
+  application: ApplicationPage;
+  openStatutes: OpenStatutes;
+}>({
   submitted: async ({ page }, provide) => {
     const submitted: unknown[] = [];
 
@@ -25,6 +33,31 @@ export const test = base.extend<{ submitted: unknown[]; application: Application
     await application.goto();
 
     await provide(application);
+  },
+  openStatutes: async ({ browser }, provide) => {
+    const contexts: BrowserContext[] = [];
+
+    await provide(async (browserLanguage, savedLanguage) => {
+      const context = await browser.newContext({ locale: browserLanguage });
+      contexts.push(context);
+
+      const page = await context.newPage();
+
+      if (savedLanguage) {
+        await page.addInitScript(
+          ([key, value]) => localStorage.setItem(key, value),
+          [LANGUAGE_STORAGE_KEY, savedLanguage]
+        );
+      }
+
+      await page.goto('/statutes');
+
+      return page;
+    });
+
+    for (const context of contexts) {
+      await context.close();
+    }
   }
 });
 
