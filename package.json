@@ -11,6 +11,9 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "node --test --experimental-transform-types src/**/*.test.ts",
+    "e2e": "playwright test",
+    "e2e-ui": "playwright test --ui",
+    "raport-ui": "playwright show-report",
     "start": "vite",
     "bundle": "vite build",
     "preview": "vite preview --port 8090 --strictPort",
@@ -20,13 +23,16 @@
     "compare-stats": "node ./workflow-helpers/compareMetadata.mjs",
     "create-github-table": "node ./workflow-helpers/createGithubTable.mjs",
     "check:unused": "npx knip",
-    "prepare": "husky"
+    "prepare": "husky",
+    "codegen": "yarn playwright codegen localhost:8090/info-for-vendors",
+    "trace": "yarn e2e vendor-form --project=chromium --trace on"
   },
   "author": "JM & MT",
   "license": "ISC",
   "devDependencies": {
     "@eslint/js": "9.39.5",
     "@iconify/react": "6.0.4",
+    "@playwright/test": "1.65.1",
     "@types/argv": "0.0.8",
     "@types/bytes": "3.1.7",
     "@types/node": "26.6.11",

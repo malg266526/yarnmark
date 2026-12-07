@@ -69,7 +69,7 @@ const EventLocationCard = () => {
       <Typography size="sm">{t('spotBand.address')}</Typography>
       <Typography size="sm">{t('spotBand.description')}</Typography>
 
-      <SecondaryButton onClick={toggle} aria-label="toggle location info">
+      <SecondaryButton onClick={toggle} aria-label="toggle-location-info" name="">
         <Typography size="lg" weight="bold">
           {t('spotBand.howToGetToUs')}
         </Typography>
@@ -77,7 +77,7 @@ const EventLocationCard = () => {
       </SecondaryButton>
 
       {isSpotOpened && (
-        <BusesSection $isOpen={isSpotOpened}>
+        <BusesSection $isOpen={isSpotOpened} aria-label="buses-section">
           <Typography size="sm">{t('spotBand.publicTransport')}</Typography>
           <Typography size="sm">{t('spotBand.list')}</Typography>
           <Typography size="sm">
