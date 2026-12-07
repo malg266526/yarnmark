@@ -91,7 +91,7 @@ export const OrganizerDetailsCard = ({ name, title, description, instagram, imag
         <Picture picture={image} alt={name} width={200} height={200} />
       </DetailImageWrapper>
 
-      <Content gap="xs" padding="none">
+      <Content $gap="xs" $padding="none">
         <div>
           <Typography $size="lg" $weight="bold" color="#793b3b">
             {name}

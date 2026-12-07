@@ -40,7 +40,7 @@ export const TextToListFormatter = ({ text }: TextToListFormatterProps) => {
     const paragraphs = text.split('<br>').filter(Boolean);
     return (
       <Scrollable>
-        <FlexColumnLayout padding="none" align="flex-start" gap="xs">
+        <FlexColumnLayout $padding="none" $align="flex-start" $gap="xs">
           {paragraphs.map((line, index) => (
             <p key={`${index}_line`}>
               <Trans>{line}</Trans>
@@ -65,7 +65,7 @@ export const TextToListFormatter = ({ text }: TextToListFormatterProps) => {
     <Scrollable>
       {/* Render text before the list */}
       {beforeParagraphs.length > 0 && (
-        <FlexColumnLayout padding="none" align="flex-start" gap="xs">
+        <FlexColumnLayout $padding="none" $align="flex-start" $gap="xs">
           {beforeParagraphs.map((line, index) => (
             <p key={`before_${index}_line`}>
               <Trans>{line}</Trans>
@@ -85,7 +85,7 @@ export const TextToListFormatter = ({ text }: TextToListFormatterProps) => {
 
       {/* Render text after the list */}
       {afterParagraphs.length > 0 && (
-        <FlexColumnLayout padding="none" align="flex-start" gap="xs" style={{ paddingTop: RedesignSpacings.sm }}>
+        <FlexColumnLayout $padding="none" $align="flex-start" $gap="xs" style={{ paddingTop: RedesignSpacings.sm }}>
           {afterParagraphs.map((line, index) => (
             <p key={`after_${index}_line`}>
               <Trans>{line}</Trans>

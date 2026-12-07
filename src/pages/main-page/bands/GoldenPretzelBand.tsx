@@ -15,7 +15,7 @@ export const GoldenPretzelBand = ({ id }: GoldenPretzelBandType) => {
     <Band.CenteredColumn id={id} padding="md" gap="md" color="#FFF8E1" style={{ paddingBottom: '40px' }}>
       <IconifyIcon icon="noto:pretzel" width="80" height="80" />
       <Band.Title>{t('goldenPretzelBand.title')}</Band.Title>
-      <FlexColumnLayout padding="none" gap="sm" align="center">
+      <FlexColumnLayout $padding="none" $gap="sm" $align="center">
         <Typography $size="md" style={{ textAlign: 'center', maxWidth: '600px' }}>
           {t('goldenPretzelBand.paragraph1')}
         </Typography>

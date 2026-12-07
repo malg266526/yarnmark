@@ -13,7 +13,7 @@ export const PatternEntry = ({ pattern, isPhone }: PatternEntryProps) => {
   const t = useTypedTranslation();
 
   return (
-    <FlexColumnLayout padding="none" gap="xxs">
+    <FlexColumnLayout $padding="none" $gap="xxs">
       <Typography $size={isPhone ? 'md' : 'lg'} $weight="bold">
         {t(pattern.titleKey)}
       </Typography>

@@ -43,13 +43,13 @@ export const InvitationCard = () => {
 
   return (
     <SlantedCornersBox overflowSize="10px" width="400px" padding="none">
-      <Content gap="none">
+      <Content $gap="none">
         <Band.Title>Krakoski Yarnmark</Band.Title>
 
-        <MiddleSection gap="md">
+        <MiddleSection $gap="md">
           <Typography $size="sm">{t('welcomeBand.invitation')}</Typography>
 
-          <FlexColumnLayout gap="xs" padding="none">
+          <FlexColumnLayout $gap="xs" $padding="none">
             <Typography $size="sm" $weight="bold">
               {t('welcomeBand.when', { date: FairEdition.upcomingEditionDate })}
             </Typography>
@@ -65,7 +65,7 @@ export const InvitationCard = () => {
         </MiddleSection>
 
         <BottomSection justify="space-between" gap="none">
-          <SignatureSection align="flex-start" gap="sm" padding="none">
+          <SignatureSection $align="flex-start" $gap="sm" $padding="none">
             <Typography $size="sm">{t('welcomeBand.seeYou')}</Typography>
             <Typography $size="sm">
               DziergamyNaPolu <br /> & Włóczykijki

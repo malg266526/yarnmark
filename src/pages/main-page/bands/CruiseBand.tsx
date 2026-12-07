@@ -59,7 +59,7 @@ export const CruiseBand = ({ id }: CruiseBandType) => {
             <img src={waterJpgSrc} alt="water visible on the ship" />
           </Carouselge.ItemBackground>
 
-          <FlexColumnLayout gap="sm" padding="none" align="flex-start">
+          <FlexColumnLayout $gap="sm" $padding="none" $align="flex-start">
             <Typography $size={sectionTitleSize} $weight="bold">
               {t('cashmereTicketsBand.beautifulCruise')}
             </Typography>
@@ -79,7 +79,7 @@ export const CruiseBand = ({ id }: CruiseBandType) => {
             <img src={wineJpgSrc} alt="glass of wine" />
           </Carouselge.ItemBackground>
 
-          <FlexColumnLayout gap="sm" padding="none" align="flex-start">
+          <FlexColumnLayout $gap="sm" $padding="none" $align="flex-start">
             <Typography $size={sectionTitleSize} $weight="bold">
               {t('cashmereTicketsBand.prosecco.title')}
             </Typography>
@@ -99,7 +99,7 @@ export const CruiseBand = ({ id }: CruiseBandType) => {
             <img src={ticketJpgSrc} alt="ticket lying around" />
           </Carouselge.ItemBackground>
 
-          <FlexColumnLayout gap="sm" padding="none" align="flex-start">
+          <FlexColumnLayout $gap="sm" $padding="none" $align="flex-start">
             <Typography $size={sectionTitleSize} $weight="bold">
               {t('cashmereTicketsBand.tickets')}
             </Typography>
@@ -113,7 +113,7 @@ export const CruiseBand = ({ id }: CruiseBandType) => {
               </Link>
             </LinkWrapper>
 
-            <FlexColumnLayout gap="sm" padding="none" align="flex-start">
+            <FlexColumnLayout $gap="sm" $padding="none" $align="flex-start">
               <Typography $size={sectionTitleSize} $weight="bold">
                 {t('cashmereTicketsBand.map.price')}:
               </Typography>

@@ -124,7 +124,7 @@ export const MobileRibbonCard = ({ workshop }: RibbonCardProps) => {
 
       <InfoSection id="info-section" $isExpanded={isExpanded}>
         {isExpanded ? (
-          <FlexColumnLayout padding="none" width="100%" gap="sm">
+          <FlexColumnLayout $padding="none" $width="100%" $gap="sm">
             <Expandable title={<WorkshopSectionTitle $size="md">Czego się nauczysz?</WorkshopSectionTitle>}>
               <Typography $size="sm">
                 <TextToListFormatter text={workshop.description ? t(workshop.description) : 'Todo'} />

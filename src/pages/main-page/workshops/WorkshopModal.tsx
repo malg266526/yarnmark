@@ -105,7 +105,7 @@ export const WorkshopModal = ({ isOpen, workshop, close }: WorkshopModalProps) =
           </Button>
         </RowLayout>
 
-        <FlexColumnLayout padding="none" gap="lg" width="100%">
+        <FlexColumnLayout $padding="none" $gap="lg" $width="100%">
           <Beam>
             <Typography $size="lg">{time}</Typography>
             {weekDay && <Typography $size="lg">{t(`workshops.weekdays.${weekDay}`)}</Typography>}
@@ -129,7 +129,7 @@ export const WorkshopModal = ({ isOpen, workshop, close }: WorkshopModalProps) =
           </RowLayout>
 
           <WorkshopDescription>
-            <FlexColumnLayout padding="none" gap="sm" width={materials ? '50%' : '100%'}>
+            <FlexColumnLayout $padding="none" $gap="sm" $width={materials ? '50%' : '100%'}>
               <WorkshopSectionTitle $size="md">Czego się nauczysz?</WorkshopSectionTitle>
               <Typography $size="sm">
                 <TextToListFormatter text={description ? t(description) : '-'} />
@@ -137,7 +137,7 @@ export const WorkshopModal = ({ isOpen, workshop, close }: WorkshopModalProps) =
             </FlexColumnLayout>
 
             {materials && (
-              <FlexColumnLayout padding="none" gap="sm" width="50%">
+              <FlexColumnLayout $padding="none" $gap="sm" $width="50%">
                 <WorkshopSectionTitle $size="md">Co przynieść?</WorkshopSectionTitle>
                 <Typography $size="sm">
                   <TextToListFormatter text={t(materials)} />
@@ -148,7 +148,7 @@ export const WorkshopModal = ({ isOpen, workshop, close }: WorkshopModalProps) =
 
           {aboutMe && (
             <>
-              <FlexColumnLayout padding="none" gap="sm">
+              <FlexColumnLayout $padding="none" $gap="sm">
                 <WorkshopSectionTitle $size="md">O prowadzącej:</WorkshopSectionTitle>
                 <Typography $size="sm">
                   <Trans>{aboutMe ? t(aboutMe) : '-'}</Trans>

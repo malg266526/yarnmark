@@ -17,24 +17,24 @@ export const CruiseMap = () => {
   const sectionTitleSize = isPhone ? 'lg' : 'xl';
 
   return (
-    <FlexColumnLayout gap="sm" padding="none" align="flex-start">
+    <FlexColumnLayout $gap="sm" $padding="none" $align="flex-start">
       <Typography $size={sectionTitleSize} $weight="bold">
         {t('cashmereTicketsBand.map.startAndStop')}
       </Typography>
 
-      <FlexColumnLayout gap="sm" padding="none" align="flex-start">
+      <FlexColumnLayout $gap="sm" $padding="none" $align="flex-start">
         <Typography $size="sm">AQUA FUN </Typography>
         <Typography $size="sm">Bulwar Czerwieński </Typography>
       </FlexColumnLayout>
 
-      <FlexColumnLayout gap="sm" padding="none" align="flex-start">
+      <FlexColumnLayout $gap="sm" $padding="none" $align="flex-start">
         <Typography $size="lg" $weight="bold">
           {t('cashmereTicketsBand.map.time')}
         </Typography>
         <Typography $size="sm">17:15 – 19:15</Typography>
       </FlexColumnLayout>
 
-      <FlexColumnLayout gap="sm" padding="none" align="flex-start">
+      <FlexColumnLayout $gap="sm" $padding="none" $align="flex-start">
         <TextH2>{t('cashmereTicketsBand.map.route')}</TextH2>
         <a href="https://rejsy.krakow.pl/bielany-i-kazimierz/" target="_blank" rel="noreferrer">
           Bielany - Kazimierz

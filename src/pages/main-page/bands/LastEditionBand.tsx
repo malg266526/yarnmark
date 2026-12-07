@@ -33,15 +33,15 @@ export const LastEditionBand = () => {
   const isPhone = usePhone();
 
   return (
-    <Root align="flex-start" padding="none" gap="lg">
+    <Root $align="flex-start" $padding="none" $gap="lg">
       <Band.Title>{t('previousEdition.thankYou')}</Band.Title>
 
       <RowLayout wide justify="space-between">
-        <FlexColumnLayout padding="none" align="flex-start" gap="lg">
+        <FlexColumnLayout $padding="none" $align="flex-start" $gap="lg">
           <LogoSection>
             <Picture picture={yarnmarkLogoPictureConfig} alt="yarnmark_logo" width={45} height={60} />
 
-            <FlexColumnLayout padding="none" gap="xxs" align="flex-start">
+            <FlexColumnLayout $padding="none" $gap="xxs" $align="flex-start">
               <Typography $size="md" $weight="bold">
                 {t('previousEdition.yarnmarkShop')}
               </Typography>
@@ -65,7 +65,7 @@ export const LastEditionBand = () => {
           <LogoSection>
             <Picture picture={yarnmarkLogoPictureConfig} alt="yarnmark_logo" width={45} height={60} />
 
-            <FlexColumnLayout padding="none" gap="xxs" align="flex-start">
+            <FlexColumnLayout $padding="none" $gap="xxs" $align="flex-start">
               <Typography $size="md" $weight="bold">
                 {t('previousEdition.yarnmarkGallery')}
               </Typography>

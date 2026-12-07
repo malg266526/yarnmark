@@ -44,7 +44,7 @@ export const ForVendorsPage = () => {
       <Band.Wallpaper id="infoForVendorsIntro" picture={<WoolPicture />} size="lg" justify="flex-start">
         <InvitationBoxWrapper>
           <SlantedCornersBox overflowSize="10px" width="500px" padding="lg">
-            <FlexColumnLayout align="flex-start" padding="none" gap="sm">
+            <FlexColumnLayout $align="flex-start" $padding="none" $gap="sm">
               <BandTitle>{t('infoForVendorsPage.title')}</BandTitle>
 
               <Typography $size="sm">{t('infoForVendorsPage.invitation')}</Typography>

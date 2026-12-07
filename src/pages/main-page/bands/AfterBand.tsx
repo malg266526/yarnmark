@@ -77,7 +77,7 @@ export const AfterBand = ({ id }: CruiseBandType) => {
             <img src={hopJpgSrc} alt="hop" />
           </Carouselge.ItemBackground>
 
-          <ScrollableContent gap="sm" padding="none" align="flex-start">
+          <ScrollableContent $gap="sm" $padding="none" $align="flex-start">
             <Typography $size={sectionTitleSize} $weight="bold">
               {t('after.title')}
             </Typography>
@@ -98,7 +98,7 @@ export const AfterBand = ({ id }: CruiseBandType) => {
             <img src={krakowJpgSrc} alt="krakow" />
           </Carouselge.ItemBackground>
 
-          <ScrollableContent gap="sm" padding="none" align="flex-start">
+          <ScrollableContent $gap="sm" $padding="none" $align="flex-start">
             <Typography $size={sectionTitleSize} $weight="bold">
               {t('after.location')}
             </Typography>
@@ -126,7 +126,7 @@ export const AfterBand = ({ id }: CruiseBandType) => {
             <img src={ticketJpgSrc} alt="ticket" />
           </Carouselge.ItemBackground>
 
-          <ScrollableContent gap="sm" padding="none" align="flex-start">
+          <ScrollableContent $gap="sm" $padding="none" $align="flex-start">
             <Typography $size={sectionTitleSize} $weight="bold">
               {t('cashmereTicketsBand.tickets')}
             </Typography>
@@ -141,7 +141,7 @@ export const AfterBand = ({ id }: CruiseBandType) => {
               </Link>
             </StyledLinkWrapper>
 
-            <FlexColumnLayout gap="sm" padding="none" align="flex-start">
+            <FlexColumnLayout $gap="sm" $padding="none" $align="flex-start">
               <Typography $size={sectionTitleSize} $weight="bold">
                 {t('cashmereTicketsBand.map.price')}:
               </Typography>

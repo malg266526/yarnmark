@@ -226,7 +226,7 @@ export const FoodBand = ({ id }: FoodBandType) => {
 
         <FramedBox padding="sm" id="framedBox">
           <RestaurantContent id="restaurantContent">
-            <FlexColumnLayout padding={isPhone ? 'none' : 'md'} gap={isPhone ? 'sm' : 'md'}>
+            <FlexColumnLayout $padding={isPhone ? 'none' : 'md'} $gap={isPhone ? 'sm' : 'md'}>
               <Typography $size="lg">{activeButtonToImage[activeButton].title}</Typography>
 
               <Typography $size="sm">{activeButtonToImage[activeButton].description}</Typography>

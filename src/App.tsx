@@ -126,7 +126,7 @@ export const App = () => {
                   <Typography $size={textSize}>@yarnmark.krk</Typography>
                 </RowLayout>
               </FooterInstagramLink>
-              <FlexColumnLayout gap="sm" padding="none" align="flex-end">
+              <FlexColumnLayout $gap="sm" $padding="none" $align="flex-end">
                 <VanillaLink href="mailto:krakoski.yarnmark@gmail.com" target="_blank" rel="noreferrer">
                   <RowLayout>
                     <Icon $size={iconSize} src={emailIconUrl} />
@@ -135,7 +135,7 @@ export const App = () => {
                 </VanillaLink>
 
                 <VanillaLink href={`mailto:${t('contactPage.marketingEmail')}`} target="_blank" rel="noreferrer">
-                  <FlexColumnLayout gap="none" padding="none" align="flex-end">
+                  <FlexColumnLayout $gap="none" $padding="none" $align="flex-end">
                     <Typography $size="sm">{t('contactPage.marketingEmailLabel')}</Typography>
                     <RowLayout>
                       <Icon $size={iconSize} src={emailIconUrl} />
@@ -145,7 +145,7 @@ export const App = () => {
                 </VanillaLink>
 
                 <VanillaLink href={`mailto:${WORKSHOPS_CONTACT_EMAIL}`} target="_blank" rel="noreferrer">
-                  <FlexColumnLayout gap="none" padding="none" align="flex-end">
+                  <FlexColumnLayout $gap="none" $padding="none" $align="flex-end">
                     <Typography $size="sm">{t('contactPage.workshopsEmailLabel')}</Typography>
                     <RowLayout>
                       <Icon $size={iconSize} src={emailIconUrl} />

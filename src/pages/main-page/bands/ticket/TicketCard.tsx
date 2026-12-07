@@ -121,7 +121,7 @@ export const TicketCard = () => {
         <Typography $size="xl">{t('tickets.entrance')}</Typography>
       </TitleWrapper>
 
-      <FlexColumnLayout padding="none" gap="md">
+      <FlexColumnLayout $padding="none" $gap="md">
         <TicketTitle $size="lg">Yarnmark</TicketTitle>
 
         <BuyTicketLink
