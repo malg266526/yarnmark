@@ -13,9 +13,18 @@ interface BackgroundBand {
   direction?: 'column' | 'row';
 }
 
-export const BackgroundImageBand = ({ id, children, picture, direction, ...styles }: BackgroundBand) => {
+export const BackgroundImageBand = ({
+  id,
+  children,
+  picture,
+  padding,
+  size,
+  justify,
+  align,
+  direction
+}: BackgroundBand) => {
   return (
-    <BandRootLayout id={id} direction={direction} {...styles}>
+    <BandRootLayout id={id} $padding={padding} $size={size} $justify={justify} $align={align} $direction={direction}>
       {picture}
 
       {children}

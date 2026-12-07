@@ -102,9 +102,11 @@ Aktualizacje zależności izolowane (jedna biblioteka / jedna grupa na PR), wers
       komponenty bandu wzorów już zrobione):
   - [ ] Współdzielone/eksportowane (już zrobione: `Icon` — `$size`, `$zIndex`; `Typography` — `$size`, `$weight`;
         `FlexColumnLayout` — `$fullHeight`, `$justifyContent`, `$gap`, `$padding`, `$align`, `$width`;
-        `RowLayout` — `$wide`, `$gap`, `$justify`, `$align`):
-        `BandRootLayout`, `Card`, `CtaButton`, `Curtain`, `CardLayout` (+ `MobileCardLayout`), `Ribbon`,
-        `LeftBackgroundImage`, `HeaderCell`/`BodyCell`, `Carouselge.ItemBackground`.
+        `RowLayout` — `$wide`, `$gap`, `$justify`, `$align`; `BandRootLayout` — wszystkie propsy z `$`, publiczne
+        API `Band.*` bez zmian, mapowanie w `SolidBackgroundBand` i `BackgroundImageBand`; `Card` — `$flexDirection`,
+        `$width`, `$height`):
+        `CtaButton`, `Curtain`, `CardLayout` (+ `MobileCardLayout`), `Ribbon`, `LeftBackgroundImage`,
+        `HeaderCell`/`BodyCell`, `Carouselge.ItemBackground`.
   - [ ] Na końcu: usunięcie `StyleSheetManager shouldForwardProp` z `src/index.tsx` i `@emotion/is-prop-valid`.
 
 ### Krok 6. Testy komponentów — ⬜ do zrobienia

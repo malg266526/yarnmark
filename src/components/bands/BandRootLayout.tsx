@@ -16,44 +16,44 @@ const bandSizeToHeight: Record<BandSize, string> = {
 };
 
 export const BandRootLayout = styled.div<{
-  padding?: keyof typeof RedesignSpacings;
-  size?: BandSize;
-  justify?: Justify;
-  align?: Align;
-  direction?: 'column' | 'row';
-  maxWidth?: `${number}%` | `${number}px`;
-  gap?: keyof typeof RedesignSpacings;
-  overflow?: 'scroll' | 'auto';
+  $padding?: keyof typeof RedesignSpacings;
+  $size?: BandSize;
+  $justify?: Justify;
+  $align?: Align;
+  $direction?: 'column' | 'row';
+  $maxWidth?: `${number}%` | `${number}px`;
+  $gap?: keyof typeof RedesignSpacings;
+  $overflow?: 'scroll' | 'auto';
 }>`
   width: 100%;
   display: flex;
-  flex-direction: ${({ direction }) => direction || 'row'};
+  flex-direction: ${({ $direction }) => $direction || 'row'};
 
   position: relative;
 
-  justify-content: ${({ justify }) => justify || 'flex-start'};
-  align-items: ${({ align }) => align || 'flex-start'};
+  justify-content: ${({ $justify }) => $justify || 'flex-start'};
+  align-items: ${({ $align }) => $align || 'flex-start'};
 
-  overflow: ${({ overflow }) => overflow || 'unset'};
+  overflow: ${({ $overflow }) => $overflow || 'unset'};
 
-  gap: ${({ gap }) => (gap ? RedesignSpacings[gap] : 'unset')};
+  gap: ${({ $gap }) => ($gap ? RedesignSpacings[$gap] : 'unset')};
 
-  ${({ size }) =>
-    size &&
+  ${({ $size }) =>
+    $size &&
     css`
-      min-height: ${bandSizeToHeight[size]};
+      min-height: ${bandSizeToHeight[$size]};
 
       @media (max-width: ${ScreenSize.phone}) {
         min-height: initial;
       }
     `};
 
-  padding: ${({ padding }) => RedesignSpacings[padding || 'xl']};
+  padding: ${({ $padding }) => RedesignSpacings[$padding || 'xl']};
 
-  ${({ maxWidth }) =>
-    maxWidth &&
+  ${({ $maxWidth }) =>
+    $maxWidth &&
     css`
-      max-width: ${maxWidth};
+      max-width: ${$maxWidth};
       margin: auto;
     `};
 `;
