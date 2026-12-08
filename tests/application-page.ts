@@ -20,7 +20,6 @@ export class ApplicationPage {
     this.standsCounter = page.getByText('of 3 selected');
 
     this.successDialog = page.getByRole('dialog');
-    // this.successDialog = page.getByRole('group', { name: 'Your application has been submitted. Thank you!' });
 
     this.submitButton = page.getByRole('button', {
       name: 'Submit application'
@@ -40,8 +39,7 @@ export class ApplicationPage {
   }
 
   answer(question: string, answer: string) {
-    //  .getByRole('radio', { name: answer })
-    return this.page.getByRole('group').filter({ hasText: question }).getByText(answer);
+    return this.page.getByRole('group').filter({ hasText: question }).getByRole('radio', { name: answer });
   }
 
   stand(id: string) {

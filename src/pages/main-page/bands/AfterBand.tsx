@@ -33,7 +33,7 @@ type CruiseBandType = {
 };
 
 const TapsPicture = (
-  <BackgroundPicture filter="grayscale(0.1) brightness(1.3) contrast(0.8)" opacity={0.8} objectFit="cover">
+  <BackgroundPicture $filter="grayscale(0.1) brightness(1.3) contrast(0.8)" $opacity={0.8} $objectFit="cover">
     <source srcSet={tapsAvifSrc} type="image/avif" />
     <source srcSet={tapsWebpSrc} type="image/webp" />
     <img loading="lazy" src={tapsJpgSrc} alt="taps" />
@@ -69,20 +69,20 @@ export const AfterBand = ({ id }: CruiseBandType) => {
       >
         <Carouselge.Item>
           <Carouselge.ItemBackground
-            variant="bottom"
-            background="linear-gradient(0deg, transparent 0%, rgb(255, 255, 255) 95%)"
+            $variant="bottom"
+            $background="linear-gradient(0deg, transparent 0%, rgb(255, 255, 255) 95%)"
           >
             <source srcSet={hopAvifSrc} type="image/avif" />
             <source srcSet={hopWebpSrc} type="image/webp" />
             <img src={hopJpgSrc} alt="hop" />
           </Carouselge.ItemBackground>
 
-          <ScrollableContent gap="sm" padding="none" align="flex-start">
-            <Typography size={sectionTitleSize} weight="bold">
+          <ScrollableContent $gap="sm" $padding="none" $align="flex-start">
+            <Typography $size={sectionTitleSize} $weight="bold">
               {t('after.title')}
             </Typography>
 
-            <Typography size="sm">
+            <Typography $size="sm">
               <Trans>{t('after.invitation')}</Trans>
             </Typography>
           </ScrollableContent>
@@ -90,44 +90,44 @@ export const AfterBand = ({ id }: CruiseBandType) => {
 
         <Carouselge.Item>
           <Carouselge.ItemBackground
-            background="linear-gradient(0deg, transparent 0%, rgb(255, 255, 255) 80%)"
-            variant="bottom"
+            $background="linear-gradient(0deg, transparent 0%, rgb(255, 255, 255) 80%)"
+            $variant="bottom"
           >
             <source srcSet={krakowAvifSrc} type="image/avif" />
             <source srcSet={krakowWebpSrc} type="image/webp" />
             <img src={krakowJpgSrc} alt="krakow" />
           </Carouselge.ItemBackground>
 
-          <ScrollableContent gap="sm" padding="none" align="flex-start">
-            <Typography size={sectionTitleSize} weight="bold">
+          <ScrollableContent $gap="sm" $padding="none" $align="flex-start">
+            <Typography $size={sectionTitleSize} $weight="bold">
               {t('after.location')}
             </Typography>
 
-            <Typography size="sm">{t('after.addressFull')}</Typography>
+            <Typography $size="sm">{t('after.addressFull')}</Typography>
 
-            <Typography size="sm">{t('after.hob')}</Typography>
-            <Typography size="sm">{t('after.closeToMainStation')}</Typography>
+            <Typography $size="sm">{t('after.hob')}</Typography>
+            <Typography $size="sm">{t('after.closeToMainStation')}</Typography>
 
-            <Typography size={sectionTitleSize} weight="bold">
+            <Typography $size={sectionTitleSize} $weight="bold">
               {t('after.startTime')}
             </Typography>
 
-            <Typography size="sm">{t('after.timeDetails')}</Typography>
+            <Typography $size="sm">{t('after.timeDetails')}</Typography>
           </ScrollableContent>
         </Carouselge.Item>
 
         <Carouselge.Item>
           <Carouselge.ItemBackground
-            variant="bottom"
-            background="linear-gradient(0deg, transparent 0%, rgb(255, 255, 255) 80%)"
+            $variant="bottom"
+            $background="linear-gradient(0deg, transparent 0%, rgb(255, 255, 255) 80%)"
           >
             <source srcSet={ticketAvifSrc} type="image/avif" />
             <source srcSet={ticketWebpSrc} type="image/webp" />
             <img src={ticketJpgSrc} alt="ticket" />
           </Carouselge.ItemBackground>
 
-          <ScrollableContent gap="sm" padding="none" align="flex-start">
-            <Typography size={sectionTitleSize} weight="bold">
+          <ScrollableContent $gap="sm" $padding="none" $align="flex-start">
+            <Typography $size={sectionTitleSize} $weight="bold">
               {t('cashmereTicketsBand.tickets')}
             </Typography>
 
@@ -141,20 +141,20 @@ export const AfterBand = ({ id }: CruiseBandType) => {
               </Link>
             </StyledLinkWrapper>
 
-            <FlexColumnLayout gap="sm" padding="none" align="flex-start">
-              <Typography size={sectionTitleSize} weight="bold">
+            <FlexColumnLayout $gap="sm" $padding="none" $align="flex-start">
+              <Typography $size={sectionTitleSize} $weight="bold">
                 {t('cashmereTicketsBand.map.price')}:
               </Typography>
-              <Typography size="md" weight="bold">
+              <Typography $size="md" $weight="bold">
                 80 zł
               </Typography>
-              <Typography size="sm">
+              <Typography $size="sm">
                 <Trans i18nKey="after.priceIncluded" />
               </Typography>
-              <Typography size="sm">
+              <Typography $size="sm">
                 <Trans i18nKey="after.token" />
               </Typography>
-              <Typography size="sm" weight="bold">
+              <Typography $size="sm" $weight="bold">
                 {t('after.onlyAdults')}
               </Typography>
             </FlexColumnLayout>
@@ -163,8 +163,8 @@ export const AfterBand = ({ id }: CruiseBandType) => {
 
         <Carouselge.Item>
           <Carouselge.ItemBackground
-            variant="bottom"
-            background="linear-gradient(0deg, transparent 0%, rgb(255, 255, 255) 80%)"
+            $variant="bottom"
+            $background="linear-gradient(0deg, transparent 0%, rgb(255, 255, 255) 80%)"
           >
             <source srcSet={raveAvifSrc} type="image/avif" />
             <source srcSet={raveWebpSrc} type="image/webp" />

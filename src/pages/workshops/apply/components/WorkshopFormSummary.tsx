@@ -15,8 +15,8 @@ export const WorkshopFormSummary = ({ formBindings, formStatus }: WorkshopFormSu
 
   return (
     <Fieldset>
-      <Typography size="xl">{t('workshopsFormPage.summary.title')}</Typography>
-      <Typography size="md">{t('workshopsFormPage.summary.description')}</Typography>
+      <Typography $size="xl">{t('workshopsFormPage.summary.title')}</Typography>
+      <Typography $size="md">{t('workshopsFormPage.summary.description')}</Typography>
 
       <SummaryList>
         <dt>{t('workshopsFormPage.summary.tutorName')}</dt>

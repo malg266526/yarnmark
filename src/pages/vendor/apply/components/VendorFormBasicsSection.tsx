@@ -29,7 +29,7 @@ export const VendorFormBasicsSection = ({ formActions, formBindings }: VendorFor
     <>
       <FormSection $isFirst>
         <Fieldset>
-          <Typography size="xl">{t('vendorsFormPage.steps.storeName.title')}</Typography>
+          <Typography $size="xl">{t('vendorsFormPage.steps.storeName.title')}</Typography>
           <FormField
             htmlFor="store_name"
             label={t('vendorsFormPage.steps.storeName.label')}

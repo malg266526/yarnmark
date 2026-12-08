@@ -1,6 +1,6 @@
 import React, {
-  CSSProperties,
   createContext,
+  CSSProperties,
   useCallback,
   useContext,
   useEffect,
@@ -66,14 +66,14 @@ const ClickElement = styled.div<{ $side: 'left' | 'right'; $visible?: boolean }>
   transition: all 150ms ease-in-out;
 `;
 
-const ItemBackground = styled.picture<{ opacity?: number; background?: string; variant?: 'covering' | 'bottom' }>`
+const ItemBackground = styled.picture<{ $background?: string; $variant?: 'covering' | 'bottom' }>`
   z-index: -1;
   position: absolute;
   left: 0;
   width: 100%;
 
-  ${({ variant = 'covering' }) =>
-    variant === 'covering'
+  ${({ $variant = 'covering' }) =>
+    $variant === 'covering'
       ? css`
           height: 100%;
           top: 0;
@@ -83,8 +83,8 @@ const ItemBackground = styled.picture<{ opacity?: number; background?: string; v
           bottom: 0;
         `}
 
-  ${({ background }) =>
-    background &&
+  ${({ $background }) =>
+    $background &&
     css`
       &:after {
         content: '';
@@ -94,16 +94,11 @@ const ItemBackground = styled.picture<{ opacity?: number; background?: string; v
         width: 100%;
         height: calc(100% + 2px);
         position: absolute;
-        background: ${background};
+        background: ${$background};
       }
     `};
 
   > img {
-    ${({ opacity }) =>
-      Number.isFinite(opacity) &&
-      css`
-        opacity: ${opacity};
-      `}
     height: 100%;
     width: 100%;
     object-fit: cover;
@@ -216,21 +211,21 @@ const ChildrenWrapper = styled.div<{ $transition: number | 'none' }>`
   }
 `;
 
-const Root = styled.div<RootProps>`
+const Root = styled.div<{ $width?: RootProps['width']; $height?: RootProps['height'] }>`
   width: 100%;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
 
-  ${({ width }) =>
-    width &&
+  ${({ $width }) =>
+    $width &&
     css`
-      width: ${width};
+      width: ${$width};
     `};
 
-  ${({ height }) => css`
-    height: ${height || `${MIN_HEIGHT}px`};
+  ${({ $height }) => css`
+    height: ${$height || `${MIN_HEIGHT}px`};
   `};
 `;
 
@@ -311,7 +306,7 @@ const Item = (props: { children?: React.ReactNode }) => {
   }, [ref, setIndex]);
 
   useEffect(() => {
-    if (typeof index === 'number' && ref.current) {
+    if (ref.current) {
       const styles = getStyle(withinDisplayRange ? index : -1);
       if (styles) {
         ref.current.style.opacity = styles.opacity;
@@ -355,12 +350,12 @@ const getVisibleIndexes = (middleIndex: number, xDragPercentage: number) =>
         zIndex: `${xDragPercentage > Z_INDEX_CHANGE_ON_DRAG_PERCENTAGE ? 1 : 0}`
       },
       {
-        index: middleIndex - 0,
+        index: middleIndex,
         pointerEvents: 'initial',
         opacity: '1',
         translateXZ: [
-          0 + (xDragPercentage > 0 ? 100 * xDragPercentage : -100 * -xDragPercentage),
-          0 + (xDragPercentage > 0 ? -1500 * xDragPercentage : -1500 * -xDragPercentage)
+          xDragPercentage > 0 ? 100 * xDragPercentage : -100 * -xDragPercentage,
+          xDragPercentage > 0 ? -1500 * xDragPercentage : -1500 * -xDragPercentage
         ],
         zIndex: `${Math.abs(xDragPercentage) > Z_INDEX_CHANGE_ON_DRAG_PERCENTAGE ? 0 : 1}`
       },
@@ -391,7 +386,7 @@ const getVisibleIndexes = (middleIndex: number, xDragPercentage: number) =>
         opacity: '0',
         zIndex: '-1',
         translateXZ: [
-          0 + (xDragPercentage > 0 ? 100 * xDragPercentage : 0),
+          xDragPercentage > 0 ? 100 * xDragPercentage : 0,
           -6000 + (xDragPercentage > 0 ? 4500 * xDragPercentage : 0)
         ]
       }
@@ -417,7 +412,7 @@ const MINIMUM_MOUSE_MOVE_TO_TRIGGER_CHANGE = 100;
 // TODO add timer for automatic change
 // TODO add linked variant
 export const Carouselge = Object.assign(
-  styled(({ onChange, indicators, selectedIndex, children, ...rest }: CarouselgeProps) => {
+  styled(({ onChange, indicators, selectedIndex, children, width, height, ...rest }: CarouselgeProps) => {
     const childrenCount = useMemo(() => React.Children.count(children), [children]);
     const childrenWrapperRef = useRef<HTMLDivElement>(null);
     const sizeRef = useRef({ width: 0, height: 0, left: 0, top: 0 });
@@ -491,6 +486,8 @@ export const Carouselge = Object.assign(
     return (
       <Root
         {...rest}
+        $width={width}
+        $height={height}
         onMouseDown={(e) => {
           if (e.button === 0) {
             e.preventDefault();

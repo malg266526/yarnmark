@@ -28,7 +28,7 @@ type CruiseBandType = {
 };
 
 const ShipPicture = (
-  <BackgroundPicture filter="grayscale(0.2) brightness(1.3) contrast(0.8)" opacity={0.8} objectFit="cover">
+  <BackgroundPicture $filter="grayscale(0.2) brightness(1.3) contrast(0.8)" $opacity={0.8} $objectFit="cover">
     <source srcSet={shipAvifSrc} type="image/avif" />
     <img loading="lazy" src={shipJpgSrc} alt="sailing ship" />
   </BackgroundPicture>
@@ -52,55 +52,55 @@ export const CruiseBand = ({ id }: CruiseBandType) => {
       >
         <Carouselge.Item>
           <Carouselge.ItemBackground
-            variant="bottom"
-            background="linear-gradient(0deg, transparent 0%, rgb(255, 255, 255) 95%)"
+            $variant="bottom"
+            $background="linear-gradient(0deg, transparent 0%, rgb(255, 255, 255) 95%)"
           >
             <source srcSet={waterWebpSrc} type="image/webp" />
             <img src={waterJpgSrc} alt="water visible on the ship" />
           </Carouselge.ItemBackground>
 
-          <FlexColumnLayout gap="sm" padding="none" align="flex-start">
-            <Typography size={sectionTitleSize} weight="bold">
+          <FlexColumnLayout $gap="sm" $padding="none" $align="flex-start">
+            <Typography $size={sectionTitleSize} $weight="bold">
               {t('cashmereTicketsBand.beautifulCruise')}
             </Typography>
 
-            <Typography size="sm">{t('cashmereTicketsBand.invitation')}</Typography>
-            <Typography size="sm">{t('cashmereTicketsBand.ship')}</Typography>
+            <Typography $size="sm">{t('cashmereTicketsBand.invitation')}</Typography>
+            <Typography $size="sm">{t('cashmereTicketsBand.ship')}</Typography>
           </FlexColumnLayout>
         </Carouselge.Item>
 
         <Carouselge.Item>
           <Carouselge.ItemBackground
-            background="linear-gradient(0deg, transparent 0%, rgb(255, 255, 255) 80%)"
-            variant="bottom"
+            $background="linear-gradient(0deg, transparent 0%, rgb(255, 255, 255) 80%)"
+            $variant="bottom"
           >
             <source srcSet={wineAvifSrc} type="image/avif" />
             <source srcSet={wineWebpSrc} type="image/webp" />
             <img src={wineJpgSrc} alt="glass of wine" />
           </Carouselge.ItemBackground>
 
-          <FlexColumnLayout gap="sm" padding="none" align="flex-start">
-            <Typography size={sectionTitleSize} weight="bold">
+          <FlexColumnLayout $gap="sm" $padding="none" $align="flex-start">
+            <Typography $size={sectionTitleSize} $weight="bold">
               {t('cashmereTicketsBand.prosecco.title')}
             </Typography>
 
-            <Typography size="sm">{t('cashmereTicketsBand.prosecco.intro')}</Typography>
-            <Typography size="sm">{t('cashmereTicketsBand.prosecco.description')}</Typography>
+            <Typography $size="sm">{t('cashmereTicketsBand.prosecco.intro')}</Typography>
+            <Typography $size="sm">{t('cashmereTicketsBand.prosecco.description')}</Typography>
           </FlexColumnLayout>
         </Carouselge.Item>
 
         <Carouselge.Item>
           <Carouselge.ItemBackground
-            variant="bottom"
-            background="linear-gradient(0deg, transparent 0%, rgb(255, 255, 255) 80%)"
+            $variant="bottom"
+            $background="linear-gradient(0deg, transparent 0%, rgb(255, 255, 255) 80%)"
           >
             <source srcSet={ticketAvifSrc} type="image/avif" />
             <source srcSet={ticketWebpSrc} type="image/webp" />
             <img src={ticketJpgSrc} alt="ticket lying around" />
           </Carouselge.ItemBackground>
 
-          <FlexColumnLayout gap="sm" padding="none" align="flex-start">
-            <Typography size={sectionTitleSize} weight="bold">
+          <FlexColumnLayout $gap="sm" $padding="none" $align="flex-start">
+            <Typography $size={sectionTitleSize} $weight="bold">
               {t('cashmereTicketsBand.tickets')}
             </Typography>
 
@@ -113,15 +113,15 @@ export const CruiseBand = ({ id }: CruiseBandType) => {
               </Link>
             </LinkWrapper>
 
-            <FlexColumnLayout gap="sm" padding="none" align="flex-start">
-              <Typography size={sectionTitleSize} weight="bold">
+            <FlexColumnLayout $gap="sm" $padding="none" $align="flex-start">
+              <Typography $size={sectionTitleSize} $weight="bold">
                 {t('cashmereTicketsBand.map.price')}:
               </Typography>
-              <Typography size="sm">130 zł </Typography>
-              <Typography size="sm">
+              <Typography $size="sm">130 zł </Typography>
+              <Typography $size="sm">
                 <Trans i18nKey="cashmereTicketsBand.map.priceIncludesYarnmarkTicket" />
               </Typography>
-              <Typography size="sm">
+              <Typography $size="sm">
                 <Trans i18nKey="cashmereTicketsBand.pleaseBeEarly" />
               </Typography>
             </FlexColumnLayout>
@@ -130,8 +130,8 @@ export const CruiseBand = ({ id }: CruiseBandType) => {
 
         <Carouselge.Item>
           <Carouselge.ItemBackground
-            variant="bottom"
-            background="linear-gradient(0deg, transparent 0%, rgb(255, 255, 255) 80%)"
+            $variant="bottom"
+            $background="linear-gradient(0deg, transparent 0%, rgb(255, 255, 255) 80%)"
           >
             <source srcSet={mapWebpSrc} type="image/webp" />
             <img src={mapJpgSrc} alt="map" />

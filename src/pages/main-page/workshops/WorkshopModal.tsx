@@ -94,22 +94,22 @@ export const WorkshopModal = ({ isOpen, workshop, close }: WorkshopModalProps) =
       }}
     >
       <ModalContent>
-        <RowLayout wide justify="space-between">
+        <RowLayout $wide $justify="space-between">
           <GhostButton onClick={close}>
-            <Icon size="md" zIndex={0} src={backIcon} />
-            <Typography size="md">{t('goBack')}</Typography>
+            <Icon $size="md" $zIndex={0} $src={backIcon} />
+            <Typography $size="md">{t('goBack')}</Typography>
           </GhostButton>
 
           <Button onClick={close}>
-            <Icon size="lg" zIndex={0} src={closeStrokeIcon} />
+            <Icon $size="lg" $zIndex={0} $src={closeStrokeIcon} />
           </Button>
         </RowLayout>
 
-        <FlexColumnLayout padding="none" gap="lg" width="100%">
+        <FlexColumnLayout $padding="none" $gap="lg" $width="100%">
           <Beam>
-            <Typography size="lg">{time}</Typography>
-            {weekDay && <Typography size="lg">{t(`workshops.weekdays.${weekDay}`)}</Typography>}
-            <Typography size="lg">{t(`workshops.room.${room}`)}</Typography>
+            <Typography $size="lg">{time}</Typography>
+            {weekDay && <Typography $size="lg">{t(`workshops.weekdays.${weekDay}`)}</Typography>}
+            <Typography $size="lg">{t(`workshops.room.${room}`)}</Typography>
           </Beam>
 
           <Picture
@@ -124,22 +124,22 @@ export const WorkshopModal = ({ isOpen, workshop, close }: WorkshopModalProps) =
           />
 
           <RowLayout>
-            <WorkshopSectionTitle size="md">Prowadząca:</WorkshopSectionTitle>
-            <Typography size="md">{leading}</Typography>
+            <WorkshopSectionTitle $size="md">Prowadząca:</WorkshopSectionTitle>
+            <Typography $size="md">{leading}</Typography>
           </RowLayout>
 
           <WorkshopDescription>
-            <FlexColumnLayout padding="none" gap="sm" width={materials ? '50%' : '100%'}>
-              <WorkshopSectionTitle size="md">Czego się nauczysz?</WorkshopSectionTitle>
-              <Typography size="sm">
+            <FlexColumnLayout $padding="none" $gap="sm" $width={materials ? '50%' : '100%'}>
+              <WorkshopSectionTitle $size="md">Czego się nauczysz?</WorkshopSectionTitle>
+              <Typography $size="sm">
                 <TextToListFormatter text={description ? t(description) : '-'} />
               </Typography>
             </FlexColumnLayout>
 
             {materials && (
-              <FlexColumnLayout padding="none" gap="sm" width="50%">
-                <WorkshopSectionTitle size="md">Co przynieść?</WorkshopSectionTitle>
-                <Typography size="sm">
+              <FlexColumnLayout $padding="none" $gap="sm" $width="50%">
+                <WorkshopSectionTitle $size="md">Co przynieść?</WorkshopSectionTitle>
+                <Typography $size="sm">
                   <TextToListFormatter text={t(materials)} />
                 </Typography>
               </FlexColumnLayout>
@@ -148,9 +148,9 @@ export const WorkshopModal = ({ isOpen, workshop, close }: WorkshopModalProps) =
 
           {aboutMe && (
             <>
-              <FlexColumnLayout padding="none" gap="sm">
-                <WorkshopSectionTitle size="md">O prowadzącej:</WorkshopSectionTitle>
-                <Typography size="sm">
+              <FlexColumnLayout $padding="none" $gap="sm">
+                <WorkshopSectionTitle $size="md">O prowadzącej:</WorkshopSectionTitle>
+                <Typography $size="sm">
                   <Trans>{aboutMe ? t(aboutMe) : '-'}</Trans>
                 </Typography>
               </FlexColumnLayout>
@@ -158,7 +158,7 @@ export const WorkshopModal = ({ isOpen, workshop, close }: WorkshopModalProps) =
           )}
 
           <PriceInfo>
-            <Typography size="md">
+            <Typography $size="md">
               {t('workshops.price')}: {price}zł
             </Typography>
           </PriceInfo>

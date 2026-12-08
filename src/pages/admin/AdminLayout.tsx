@@ -85,9 +85,9 @@ export const AdminLayout = () => {
         <AdminSidebar>
           <AdminBrand>
             <Kicker>
-              <Typography size="xs">{t('adminLayout.kicker')}</Typography>
+              <Typography $size="xs">{t('adminLayout.kicker')}</Typography>
             </Kicker>
-            <Typography size="xl" weight="bold">
+            <Typography $size="xl" $weight="bold">
               Yarnmark
             </Typography>
           </AdminBrand>
@@ -95,13 +95,13 @@ export const AdminLayout = () => {
           <AdminNav aria-label={t('adminLayout.navigationLabel')}>
             {ADMIN_LINKS.filter((link) => hasAdminPermission(permissions, link.requiredPermission)).map((link) => (
               <AdminNavLink key={link.to} to={link.to}>
-                <Typography size="md">{t(`adminLayout.links.${link.id}` as const)}</Typography>
+                <Typography $size="md">{t(`adminLayout.links.${link.id}` as const)}</Typography>
               </AdminNavLink>
             ))}
           </AdminNav>
 
           <AdminLogoutButton type="button" onClick={logout}>
-            <Typography size="md">{t('adminLogin.logout')}</Typography>
+            <Typography $size="md">{t('adminLogin.logout')}</Typography>
           </AdminLogoutButton>
         </AdminSidebar>
 

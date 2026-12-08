@@ -201,14 +201,14 @@ export const FoodBand = ({ id }: FoodBandType) => {
           <ImageButton
             active={activeButton === 'foodtruckBezogrodek'}
             onClick={() => onRestaurantClick('foodtruckBezogrodek')}
-            icon={<Icon size="md" src={burgerImageUrl} />}
+            icon={<Icon $size="md" $src={burgerImageUrl} />}
           >
             Food Truck Park Bezogródek
           </ImageButton>
 
           <ImageButton
             active={activeButton === 'coffeehouse'}
-            icon={<Icon size="md" src={cupcakeImageUrl} />}
+            icon={<Icon $size="md" $src={cupcakeImageUrl} />}
             onClick={() => onRestaurantClick('coffeehouse')}
             ref={framedBoxRef}
           >
@@ -226,17 +226,17 @@ export const FoodBand = ({ id }: FoodBandType) => {
 
         <FramedBox padding="sm" id="framedBox">
           <RestaurantContent id="restaurantContent">
-            <FlexColumnLayout padding={isPhone ? 'none' : 'md'} gap={isPhone ? 'sm' : 'md'}>
-              <Typography size="lg">{activeButtonToImage[activeButton].title}</Typography>
+            <FlexColumnLayout $padding={isPhone ? 'none' : 'md'} $gap={isPhone ? 'sm' : 'md'}>
+              <Typography $size="lg">{activeButtonToImage[activeButton].title}</Typography>
 
-              <Typography size="sm">{activeButtonToImage[activeButton].description}</Typography>
-              <Typography size="sm">{activeButtonToImage[activeButton].discount}</Typography>
+              <Typography $size="sm">{activeButtonToImage[activeButton].description}</Typography>
+              <Typography $size="sm">{activeButtonToImage[activeButton].discount}</Typography>
             </FlexColumnLayout>
 
             <LogoColumn>
               {activeButtonToImage[activeButton].image}
 
-              <RowLayout align="flex-start">
+              <RowLayout $align="flex-start">
                 {activeButtonToImage[activeButton].menuUrl && (
                   <a href={activeButtonToImage[activeButton].menuUrl} target="_blank" rel="noreferrer">
                     <IconifyIcon color="black" icon="hugeicons:menu-restaurant" width="40" height="40" />

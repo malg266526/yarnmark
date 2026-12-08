@@ -139,11 +139,11 @@ export const SelectableHall = ({
   }, []);
 
   if (loadState.status === 'pending') {
-    return <Typography size="sm">Loading…</Typography>;
+    return <Typography $size="sm">Loading…</Typography>;
   }
 
   if (loadState.status === 'error') {
-    return <Typography size="sm">Failed to load hall layout.</Typography>;
+    return <Typography $size="sm">Failed to load hall layout.</Typography>;
   }
 
   const resolveColor = (stand: HallStand): string => {

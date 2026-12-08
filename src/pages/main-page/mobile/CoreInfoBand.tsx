@@ -32,16 +32,16 @@ export const CoreInfoBand = ({ id }: CoreInfoBandProps) => {
 
   return (
     <Band.NarrowColumn id={id} color={GrayScale[50]} size="lg">
-      <InfoColumn align="center" padding="none" gap="lg">
-        <FlexColumnLayout gap="xs" padding="none">
-          <Icon size="lg" zIndex={0} src={calendarIconUrl} />
-          <Typography size="sm">{t('navigationBand.when', { date: FairEdition.upcomingEditionDate })}</Typography>
+      <InfoColumn $align="center" $padding="none" $gap="lg">
+        <FlexColumnLayout $gap="xs" $padding="none">
+          <Icon $size="lg" $zIndex={0} $src={calendarIconUrl} />
+          <Typography $size="sm">{t('navigationBand.when', { date: FairEdition.upcomingEditionDate })}</Typography>
         </FlexColumnLayout>
 
-        <FlexColumnLayout gap="xs" padding="none">
-          <Icon size="lg" zIndex={0} src={redMapMarkerIconUrl} />
-          <Typography size="sm">Hala 100-lecia KS Cracovia</Typography>
-          <Typography size="sm">
+        <FlexColumnLayout $gap="xs" $padding="none">
+          <Icon $size="lg" $zIndex={0} $src={redMapMarkerIconUrl} />
+          <Typography $size="sm">Hala 100-lecia KS Cracovia</Typography>
+          <Typography $size="sm">
             <Trans
               i18nKey="location.findUsOnMaps"
               components={[
@@ -56,9 +56,9 @@ export const CoreInfoBand = ({ id }: CoreInfoBandProps) => {
           </Typography>
         </FlexColumnLayout>
 
-        <FlexColumnLayout gap="xs" padding="none">
-          <Icon size="lg" zIndex={0} src={blueTicketsIconUrl} />
-          <Typography size="sm">
+        <FlexColumnLayout $gap="xs" $padding="none">
+          <Icon $size="lg" $zIndex={0} $src={blueTicketsIconUrl} />
+          <Typography $size="sm">
             <Trans
               i18nKey="tickets.buyTicketsAndWorkshops"
               components={[
@@ -75,10 +75,10 @@ export const CoreInfoBand = ({ id }: CoreInfoBandProps) => {
         </FlexColumnLayout>
 
         {BandsToggles.hallMapEnabled && (
-          <FlexColumnLayout gap="xs" padding="none">
-            <Icon size="lg" zIndex={0} src={mapIcon} />
+          <FlexColumnLayout $gap="xs" $padding="none">
+            <Icon $size="lg" $zIndex={0} $src={mapIcon} />
             <Link href="/hall">
-              <Typography size="sm">{t('hallMap.title')}</Typography>
+              <Typography $size="sm">{t('hallMap.title')}</Typography>
             </Link>
           </FlexColumnLayout>
         )}

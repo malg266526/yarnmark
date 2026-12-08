@@ -1,15 +1,8 @@
 import styled from 'styled-components';
 
-export const Card = styled.div<{
-  flexDirection?: 'row' | 'column';
-  width?: `${number}%` | `${number}px`;
-  height?: `${number}%` | `${number}px`;
-}>`
-  width: ${({ width }) => width};
-  height: ${({ height }) => height};
-
+export const Card = styled.div`
   display: flex;
-  flex-direction: ${({ flexDirection: direction }) => direction || 'column'};
+  flex-direction: column;
 
   background-color: white;
   align-items: center;

@@ -138,7 +138,7 @@ export const MultiCarousel = ({ items, style = DefaultStyleConfig }: MultiCarous
     <Root id="carousel_container">
       <SlidesWithNavigation>
         <Button onClick={goBack} aria-label="go back">
-          <Icon size="lg" src={skeinIconSrc} />
+          <Icon $size="lg" $src={skeinIconSrc} />
         </Button>
 
         <SlidesWrapper id="slides_wrapper">
@@ -160,7 +160,7 @@ export const MultiCarousel = ({ items, style = DefaultStyleConfig }: MultiCarous
         </SlidesWrapper>
 
         <Button onClick={goNext} aria-label="go next">
-          <NextIcon size="lg" src={skeinIconSrc} />
+          <NextIcon $size="lg" $src={skeinIconSrc} />
         </Button>
       </SlidesWithNavigation>
 

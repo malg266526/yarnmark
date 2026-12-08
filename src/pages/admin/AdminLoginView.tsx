@@ -22,7 +22,7 @@ export const AdminLoginView = ({ authState, googleButtonRef }: AdminLoginViewPro
         {authState === 'pendingApproval' || authState === 'error' ? (
           <AdminLoginError>{t(`adminLogin.states.${authState}` as const)}</AdminLoginError>
         ) : (
-          <Typography size="sm">{t(`adminLogin.states.${authState}` as const)}</Typography>
+          <Typography $size="sm">{t(`adminLogin.states.${authState}` as const)}</Typography>
         )}
 
         {isWaiting ? null : <div ref={googleButtonRef} />}

@@ -53,15 +53,15 @@ export const Header = () => {
   if (isPhone) {
     return (
       <>
-        <Curtain onClick={toggleMenu} active={isMenuOpen} />
+        <Curtain onClick={toggleMenu} $active={isMenuOpen} />
 
         <MobileHeader>
-          <Typography size="lg">Yarnmark</Typography>
+          <Typography $size="lg">Yarnmark</Typography>
           <MenuRow id="menu_row">
             <LanguageSwitcher isOpen />
 
             <MenuButton onClick={toggleMenu}>
-              <Typography size="lg">Menu</Typography>
+              <Typography $size="lg">Menu</Typography>
               <VerticalDots />
             </MenuButton>
           </MenuRow>

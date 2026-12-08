@@ -43,31 +43,31 @@ export const InvitationCard = () => {
 
   return (
     <SlantedCornersBox overflowSize="10px" width="400px" padding="none">
-      <Content gap="none">
+      <Content $gap="none">
         <Band.Title>Krakoski Yarnmark</Band.Title>
 
-        <MiddleSection gap="md">
-          <Typography size="sm">{t('welcomeBand.invitation')}</Typography>
+        <MiddleSection $gap="md">
+          <Typography $size="sm">{t('welcomeBand.invitation')}</Typography>
 
-          <FlexColumnLayout gap="xs" padding="none">
-            <Typography size="sm" weight="bold">
+          <FlexColumnLayout $gap="xs" $padding="none">
+            <Typography $size="sm" $weight="bold">
               {t('welcomeBand.when', { date: FairEdition.upcomingEditionDate })}
             </Typography>
-            <Typography size="sm" weight="bold">
+            <Typography $size="sm" $weight="bold">
               {t('welcomeBand.where')}
             </Typography>
-            <Typography size="sm" weight="bold">
+            <Typography $size="sm" $weight="bold">
               Kraków
             </Typography>
           </FlexColumnLayout>
 
-          <Typography size="sm">{t('welcomeBand.haveFun')}</Typography>
+          <Typography $size="sm">{t('welcomeBand.haveFun')}</Typography>
         </MiddleSection>
 
-        <BottomSection justify="space-between" gap="none">
-          <SignatureSection align="flex-start" gap="sm" padding="none">
-            <Typography size="sm">{t('welcomeBand.seeYou')}</Typography>
-            <Typography size="sm">
+        <BottomSection $justify="space-between" $gap="none">
+          <SignatureSection $align="flex-start" $gap="sm" $padding="none">
+            <Typography $size="sm">{t('welcomeBand.seeYou')}</Typography>
+            <Typography $size="sm">
               DziergamyNaPolu <br /> & Włóczykijki
             </Typography>
           </SignatureSection>

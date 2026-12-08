@@ -117,39 +117,39 @@ export const App = () => {
           <TransparentText>Dziewiarskie targi welny krakow 2025</TransparentText>
 
           <MinimalistLayout>
-            <Typography size={isPhone ? 'xl' : 'xxl'}>{t('contactPage.title')}</Typography>
+            <Typography $size={isPhone ? 'xl' : 'xxl'}>{t('contactPage.title')}</Typography>
 
             <FooterContacts>
               <FooterInstagramLink href="https://www.instagram.com/yarnmark.krk/" target="_blank" rel="noreferrer">
                 <RowLayout>
-                  <Icon size={iconSize} src={instagramIconUrl} />
-                  <Typography size={textSize}>@yarnmark.krk</Typography>
+                  <Icon $size={iconSize} $src={instagramIconUrl} />
+                  <Typography $size={textSize}>@yarnmark.krk</Typography>
                 </RowLayout>
               </FooterInstagramLink>
-              <FlexColumnLayout gap="sm" padding="none" align="flex-end">
+              <FlexColumnLayout $gap="sm" $padding="none" $align="flex-end">
                 <VanillaLink href="mailto:krakoski.yarnmark@gmail.com" target="_blank" rel="noreferrer">
                   <RowLayout>
-                    <Icon size={iconSize} src={emailIconUrl} />
-                    <Typography size={textSize}>krakoski.yarnmark@gmail.com</Typography>
+                    <Icon $size={iconSize} $src={emailIconUrl} />
+                    <Typography $size={textSize}>krakoski.yarnmark@gmail.com</Typography>
                   </RowLayout>
                 </VanillaLink>
 
                 <VanillaLink href={`mailto:${t('contactPage.marketingEmail')}`} target="_blank" rel="noreferrer">
-                  <FlexColumnLayout gap="none" padding="none" align="flex-end">
-                    <Typography size="sm">{t('contactPage.marketingEmailLabel')}</Typography>
+                  <FlexColumnLayout $gap="none" $padding="none" $align="flex-end">
+                    <Typography $size="sm">{t('contactPage.marketingEmailLabel')}</Typography>
                     <RowLayout>
-                      <Icon size={iconSize} src={emailIconUrl} />
-                      <Typography size={textSize}>{t('contactPage.marketingEmail')}</Typography>
+                      <Icon $size={iconSize} $src={emailIconUrl} />
+                      <Typography $size={textSize}>{t('contactPage.marketingEmail')}</Typography>
                     </RowLayout>
                   </FlexColumnLayout>
                 </VanillaLink>
 
                 <VanillaLink href={`mailto:${WORKSHOPS_CONTACT_EMAIL}`} target="_blank" rel="noreferrer">
-                  <FlexColumnLayout gap="none" padding="none" align="flex-end">
-                    <Typography size="sm">{t('contactPage.workshopsEmailLabel')}</Typography>
+                  <FlexColumnLayout $gap="none" $padding="none" $align="flex-end">
+                    <Typography $size="sm">{t('contactPage.workshopsEmailLabel')}</Typography>
                     <RowLayout>
-                      <Icon size={iconSize} src={emailIconUrl} />
-                      <Typography size={textSize}>{WORKSHOPS_CONTACT_EMAIL}</Typography>
+                      <Icon $size={iconSize} $src={emailIconUrl} />
+                      <Typography $size={textSize}>{WORKSHOPS_CONTACT_EMAIL}</Typography>
                     </RowLayout>
                   </FlexColumnLayout>
                 </VanillaLink>

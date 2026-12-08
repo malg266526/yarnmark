@@ -23,7 +23,9 @@ export const pl = {
       statuteForVendors: 'Regulamin sprzedaży stoisk',
       yarnmarkPatterns: 'Wzory yarnmarkowe',
       after: 'After',
-      teamAndPartners: 'Zespół & Partnerzy'
+      teamAndPartners: 'Zespół & Partnerzy',
+      expandMenu: 'Rozwiń menu',
+      collapseMenu: 'Zwiń menu'
     },
     goldenPretzelBand: {
       title: 'Plebiscyt o Złotego Obwarzanka Yarnmarku 2026',
@@ -187,7 +189,7 @@ export const pl = {
         'Przy budynku znajduje się niewielki parking, który w dniu wydarzenia będzie bezpłatny dla odwiedzających nasze targi. Mała liczba miejsc parkingowych jest również wzdłuż alei Focha.',
       howToGetToUs: 'Jak do nas dojechać?',
       accessibleByCar: 'Dojazd samochodem',
-      googleMaps: 'Jak dotrzeć na targi z google maps'
+      googleMaps: 'Jak dotrzeć na targi z Google Maps'
     },
     after: {
       title: '#CHODŹŻENAAFTER',

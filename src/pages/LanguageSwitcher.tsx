@@ -10,6 +10,7 @@ import { Button } from '@/components/Button';
 import { BackgroundColors } from '@/styles/theme';
 import { ScreenSize } from '@/styles/screeen-size';
 import { usePhone } from '@/hooks/usePhone';
+import { LANGUAGE_STORAGE_KEY } from '@/translations/languageUtils';
 
 const Root = styled.div`
   display: flex;
@@ -84,7 +85,7 @@ export const LanguageSwitcher = ({ isOpen }: LanguageSwitcherProps) => {
 
   const onChangeLanguageClicked = (language: LanguageOption) => {
     changeLanguage(language);
-    localStorage.setItem('language', language);
+    localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
     closeSwitch();
   };
 
@@ -94,13 +95,13 @@ export const LanguageSwitcher = ({ isOpen }: LanguageSwitcherProps) => {
   return (
     <Root>
       <CurrentLanguageRow onClick={toggleLanguageSwitch} $justify={isOpen ? 'space-between' : 'center'}>
-        <Icon size={flagIconSize} zIndex={0} src={flagSrc} />
+        <Icon $size={flagIconSize} $zIndex={0} $src={flagSrc} />
 
         {isOpen && (
           <ChevronIcon
-            size={chevronIconSize}
-            zIndex={0}
-            src={chevronDownIcon}
+            $size={chevronIconSize}
+            $zIndex={0}
+            $src={chevronDownIcon}
             className={isLanguageSwitchOpen ? `active` : ''}
           />
         )}
@@ -108,10 +109,10 @@ export const LanguageSwitcher = ({ isOpen }: LanguageSwitcherProps) => {
 
       <Flags $isOpen={isLanguageSwitchOpen}>
         <Button onClick={() => onChangeLanguageClicked('pl')} aria-label="change_language_to_pl">
-          <Icon size={flagIconSize} src={polandIcon} />
+          <Icon $size={flagIconSize} $src={polandIcon} />
         </Button>
         <Button onClick={() => onChangeLanguageClicked('en')} aria-label="change_language_to_en">
-          <Icon size={flagIconSize} src={greatBritainIcon} />
+          <Icon $size={flagIconSize} $src={greatBritainIcon} />
         </Button>
       </Flags>
     </Root>

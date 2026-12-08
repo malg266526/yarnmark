@@ -20,7 +20,7 @@ export const WorkshopFormLogisticsSection = ({ formBindings }: WorkshopFormLogis
   return (
     <FormSection>
       <Fieldset>
-        <Typography size="xl">{t('workshopsFormPage.steps.logistics.title')}</Typography>
+        <Typography $size="xl">{t('workshopsFormPage.steps.logistics.title')}</Typography>
 
         <FormField
           htmlFor="duration"

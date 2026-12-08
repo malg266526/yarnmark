@@ -33,7 +33,7 @@ export const WorkshopFormLogoSection = ({ formActions, formBindings, formStatus 
   return (
     <FormSection>
       <Fieldset>
-        <Typography size="xl">{t('workshopsFormPage.steps.logo.title')}</Typography>
+        <Typography $size="xl">{t('workshopsFormPage.steps.logo.title')}</Typography>
         <FormField
           htmlFor="logo_file"
           label={t('workshopsFormPage.steps.logo.label')}

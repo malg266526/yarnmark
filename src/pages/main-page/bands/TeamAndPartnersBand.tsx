@@ -272,10 +272,10 @@ export const TeamAndPartnersBand = () => {
                 height={isPhone ? 100 : 150}
               />
               <NameGroup>
-                <Typography size="md" weight="bold">
+                <Typography $size="md" $weight="bold">
                   {t(`teamAndPartners.organizers.${slug}.name`)}
                 </Typography>
-                <Typography size="md" weight="regular" color={TextColors.secondary}>
+                <Typography $size="md" $weight="regular" $color={TextColors.secondary}>
                   {t(`teamAndPartners.organizers.${slug}.title`)}
                 </Typography>
               </NameGroup>
@@ -287,7 +287,7 @@ export const TeamAndPartnersBand = () => {
       <Separator />
 
       <PartnersSection>
-        <Typography size="lg" weight="bold" color={TextColors.secondary}>
+        <Typography $size="lg" $weight="bold" $color={TextColors.secondary}>
           {t('teamAndPartners.mediaPartners', EDITION_TITLE_OPTIONS)}
         </Typography>
         <PartnersLogos>
@@ -302,7 +302,7 @@ export const TeamAndPartnersBand = () => {
       <Separator />
 
       <PartnersSection>
-        <Typography size="lg" weight="bold" color={TextColors.secondary}>
+        <Typography $size="lg" $weight="bold" $color={TextColors.secondary}>
           {t('teamAndPartners.woolPatrons', EDITION_TITLE_OPTIONS)}
         </Typography>
         <PartnersLogos>

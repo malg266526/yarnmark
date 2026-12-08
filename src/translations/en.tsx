@@ -18,12 +18,14 @@ export const en: TranslationsShape = {
       workshopTickets: 'Workshops tickets',
       cruiseTickets: 'Cruise tickets',
       memories: 'Memories',
-      hallMap: 'Mapa hali',
+      hallMap: 'Hall map',
       food: 'Food',
       statuteForVendors: 'Terms and Conditions for the sale of stands',
       yarnmarkPatterns: 'Yarnmark patterns',
       after: 'After',
-      teamAndPartners: 'Team & Partners'
+      teamAndPartners: 'Team & Partners',
+      expandMenu: 'Expand menu',
+      collapseMenu: 'Collapse menu'
     },
     goldenPretzelBand: {
       title: 'Yarnmark 2026 Golden Pretzel Competition',
@@ -112,7 +114,7 @@ export const en: TranslationsShape = {
     },
     whereToEat: 'Where to eat?',
     hallMap: {
-      title: 'Hallenplan',
+      title: 'Hall map',
       premiumStand: 'Premium spot 3x5.5m',
       standardStand: 'Standard spot 3x3,5m',
       cStand: 'Square spot 3x3m',
@@ -188,7 +190,7 @@ export const en: TranslationsShape = {
         'Near the building there is a small parking lot, that on the day of the event will be free of charge for the fair participants. There is also a small number of parking spaces along Focha Avenue.',
       howToGetToUs: 'How to get to us?',
       accessibleByCar: 'Accessible by car',
-      googleMaps: 'How to get to the fair with google maps'
+      googleMaps: 'How to get to the fair with Google Maps'
     },
     after: {
       title: '#CHODŹŻENAAFTER',

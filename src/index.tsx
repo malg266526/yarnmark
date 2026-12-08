@@ -2,20 +2,12 @@ import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import { I18nextProvider } from 'react-i18next';
 import { BrowserRouter } from 'react-router';
-import { StyleSheetManager } from 'styled-components';
 import i18next from 'i18next';
-import isPropValid from '@emotion/is-prop-valid';
 import { en } from './translations/en';
 import { pl } from './translations/pl';
+import { LANGUAGE_STORAGE_KEY, resolveInitialLanguage } from './translations/languageUtils';
 
-const DEFAULT_PL_BROWSER_SETTINGS = 'pl-PL';
-
-const localStorageLanguage = localStorage.getItem('language');
-const browserDefaultLanguage = navigator.language;
-
-const browserLanguage = browserDefaultLanguage === DEFAULT_PL_BROWSER_SETTINGS ? 'pl' : 'en';
-
-const defaultLanguage = localStorageLanguage ? localStorageLanguage : browserLanguage;
+const defaultLanguage = resolveInitialLanguage(localStorage.getItem(LANGUAGE_STORAGE_KEY), navigator.language);
 
 i18next.init({
   interpolation: { escapeValue: false }, // React already does escaping
@@ -29,22 +21,10 @@ i18next.init({
 
 const root = createRoot(document.querySelector('#app')!);
 
-// This implements the default behavior from styled-components v5
-function shouldForwardProp(propName: string, target: unknown) {
-  if (typeof target === 'string') {
-    // For HTML elements, forward the prop if it is a valid HTML attribute
-    return isPropValid(propName);
-  }
-  // For other elements, forward all props
-  return true;
-}
-
 root.render(
-  <StyleSheetManager shouldForwardProp={shouldForwardProp}>
-    <I18nextProvider i18n={i18next}>
-      <BrowserRouter basename="/">
-        <App />
-      </BrowserRouter>
-    </I18nextProvider>
-  </StyleSheetManager>
+  <I18nextProvider i18n={i18next}>
+    <BrowserRouter basename="/">
+      <App />
+    </BrowserRouter>
+  </I18nextProvider>
 );

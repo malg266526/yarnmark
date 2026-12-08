@@ -1,6 +1,6 @@
 import styled, { css } from 'styled-components';
 
-export const Curtain = styled.div<{ active?: boolean }>`
+export const Curtain = styled.div<{ $active?: boolean }>`
   position: fixed;
   width: 100vw;
   height: 100vh;
@@ -10,8 +10,8 @@ export const Curtain = styled.div<{ active?: boolean }>`
   pointer-events: none;
   transition: opacity 250ms ease-in-out;
 
-  ${({ active }) =>
-    active &&
+  ${({ $active }) =>
+    $active &&
     css`
       pointer-events: auto;
       opacity: 1;

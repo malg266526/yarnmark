@@ -24,11 +24,11 @@ export const Expandable = ({ title, children }: ExpandableProps) => {
   const [isExpanded, toggle] = useToggle();
 
   return (
-    <FlexColumnLayout padding="none" width="100%">
+    <FlexColumnLayout $padding="none" $width="100%">
       <RowLayout>
         {title}
         <Button onClick={toggle}>
-          <ChevronIcon size="18px" zIndex={0} src={chevronDownIcon} className={isExpanded ? `active` : ''} />
+          <ChevronIcon $size="18px" $zIndex={0} $src={chevronDownIcon} className={isExpanded ? `active` : ''} />
         </Button>
       </RowLayout>
       {isExpanded && children}

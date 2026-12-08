@@ -38,17 +38,17 @@ export const ForVendorsPage = () => {
   const isPhone = usePhone();
 
   return (
-    <PageContent variant="wide" padding="none">
+    <PageContent $variant="wide" $padding="none">
       <Header />
 
       <Band.Wallpaper id="infoForVendorsIntro" picture={<WoolPicture />} size="lg" justify="flex-start">
         <InvitationBoxWrapper>
           <SlantedCornersBox overflowSize="10px" width="500px" padding="lg">
-            <FlexColumnLayout align="flex-start" padding="none" gap="sm">
+            <FlexColumnLayout $align="flex-start" $padding="none" $gap="sm">
               <BandTitle>{t('infoForVendorsPage.title')}</BandTitle>
 
-              <Typography size="sm">{t('infoForVendorsPage.invitation')}</Typography>
-              <Typography size="sm">{t('infoForVendorsPage.organisationInfo')}</Typography>
+              <Typography $size="sm">{t('infoForVendorsPage.invitation')}</Typography>
+              <Typography $size="sm">{t('infoForVendorsPage.organisationInfo')}</Typography>
             </FlexColumnLayout>
           </SlantedCornersBox>
         </InvitationBoxWrapper>
@@ -65,23 +65,23 @@ export const ForVendorsPage = () => {
         <Band.BeamTitle>{t('infoForVendorsPage.registration.title')}</Band.BeamTitle>
 
         <PlainInfo>
-          <Typography size="md">
+          <Typography $size="md">
             <Trans i18nKey="infoForVendorsPage.registration.wantToJoin" />
           </Typography>
-          <Typography size="md">
+          <Typography $size="md">
             <Trans
               i18nKey="infoForVendorsPage.registration.newForm"
               components={[<MdLink key="application_form_page" to="/vendor/apply" aria-label="applicationFormPage" />]}
             />
           </Typography>
-          <Typography size="md">
+          <Typography $size="md">
             <Trans i18nKey="infoForVendorsPage.registration.extraInfoByMail" />
           </Typography>
 
-          <RowLayout justify="flex-start">
-            <Typography size="md">{t('infoForVendorsPage.seeStatue')}</Typography>
+          <RowLayout $justify="flex-start">
+            <Typography $size="md">{t('infoForVendorsPage.seeStatue')}</Typography>
             <Link to="/vendor/statute">
-              <Typography size="md">{t('infoForVendorsPage.here')}</Typography>
+              <Typography $size="md">{t('infoForVendorsPage.here')}</Typography>
             </Link>
           </RowLayout>
         </PlainInfo>
@@ -104,42 +104,42 @@ export const ForVendorsPage = () => {
         <Band.BeamTitle>{t('infoForVendorsPage.hallInfo.title')}</Band.BeamTitle>
 
         <PlainInfo>
-          <Typography size="md">
+          <Typography $size="md">
             <Trans
               i18nKey="infoForVendorsPage.hallInfo.area"
               values={{ width: HALL_WIDTH_M, height: HALL_HEIGHT_M, area: HALL_AREA_M2 }}
             />
           </Typography>
-          <Typography size="md">{t('infoForVendorsPage.hallInfo.openHours')}</Typography>
-          <Typography size="md">{t('infoForVendorsPage.hallInfo.ramp')}</Typography>
-          <Typography size="md">{t('infoForVendorsPage.hallInfo.participants')}</Typography>
-          <Typography size="md">{t('infoForVendorsPage.hallInfo.stands')}</Typography>
+          <Typography $size="md">{t('infoForVendorsPage.hallInfo.openHours')}</Typography>
+          <Typography $size="md">{t('infoForVendorsPage.hallInfo.ramp')}</Typography>
+          <Typography $size="md">{t('infoForVendorsPage.hallInfo.participants')}</Typography>
+          <Typography $size="md">{t('infoForVendorsPage.hallInfo.stands')}</Typography>
           <ul>
             <li>
-              <Typography size="md">
+              <Typography $size="md">
                 <Trans i18nKey="infoForVendorsPage.hallInfo.standPremium" />
               </Typography>
             </li>
             <li>
-              <Typography size="md">
+              <Typography $size="md">
                 <Trans i18nKey="infoForVendorsPage.hallInfo.standardStand" />
               </Typography>
             </li>
             <li>
-              <Typography size="md">
+              <Typography $size="md">
                 <Trans i18nKey="infoForVendorsPage.hallInfo.standC" />
               </Typography>
             </li>
             <li>
-              <Typography size="md">
+              <Typography $size="md">
                 <Trans i18nKey="infoForVendorsPage.hallInfo.miniStand" />
               </Typography>
             </li>
           </ul>
 
-          <Typography size="md">{t('infoForVendorsPage.hallInfo.tables')}</Typography>
-          <Typography size="md">{t('infoForVendorsPage.hallInfo.extensionCords')}</Typography>
-          <Typography size="md">{t('infoForVendorsPage.hallInfo.socialRoom')}</Typography>
+          <Typography $size="md">{t('infoForVendorsPage.hallInfo.tables')}</Typography>
+          <Typography $size="md">{t('infoForVendorsPage.hallInfo.extensionCords')}</Typography>
+          <Typography $size="md">{t('infoForVendorsPage.hallInfo.socialRoom')}</Typography>
         </PlainInfo>
       </Band.NarrowColumn>
 
@@ -156,7 +156,7 @@ export const ForVendorsPage = () => {
         <Band.BeamTitle>{t('infoForVendorsPage.parking.title')}</Band.BeamTitle>
 
         <PlainInfo>
-          <Typography size="md">{t('infoForVendorsPage.parking.parkingSpace')}</Typography>
+          <Typography $size="md">{t('infoForVendorsPage.parking.parkingSpace')}</Typography>
         </PlainInfo>
       </Band.NarrowColumn>
 
@@ -173,7 +173,7 @@ export const ForVendorsPage = () => {
         <Band.BeamTitle>{t('infoForVendorsPage.stands.title')}</Band.BeamTitle>
 
         <PlainInfo>
-          <Typography size="md">
+          <Typography $size="md">
             <Trans i18nKey="infoForVendorsPage.stands.contact" />
           </Typography>
         </PlainInfo>

@@ -84,12 +84,12 @@ export const ConfirmModal = ({
       }}
     >
       {title && (
-        <Typography size="lg" weight="bold">
+        <Typography $size="lg" $weight="bold">
           {title}
         </Typography>
       )}
 
-      <ConfirmMessage size="md">{message}</ConfirmMessage>
+      <ConfirmMessage $size="md">{message}</ConfirmMessage>
 
       <Actions>
         <GhostButton onClick={onCancel}>{cancelLabel ?? t('confirmModal.cancel')}</GhostButton>

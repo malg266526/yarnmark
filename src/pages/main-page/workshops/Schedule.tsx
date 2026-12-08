@@ -112,11 +112,11 @@ export const Schedule = () => {
 
     return (
       <Cell key={workshop.topicKey + workshop.time} $background={color}>
-        <Typography size={leadingFontSize}>{workshop.leading}</Typography>
-        <WorkshopTitle size={titleFontSize} weight="bold">
+        <Typography $size={leadingFontSize}>{workshop.leading}</Typography>
+        <WorkshopTitle $size={titleFontSize} $weight="bold">
           {t(workshop.topicKey)}
         </WorkshopTitle>
-        <Typography size={fontSize}>{workshop.time}</Typography>
+        <Typography $size={fontSize}>{workshop.time}</Typography>
       </Cell>
     );
   };
@@ -139,7 +139,7 @@ export const Schedule = () => {
       <Table $columns={activeRooms.length}>
         {activeRooms.map((room) => (
           <Th key={room}>
-            <Typography size={fontSize} weight="bold">
+            <Typography $size={fontSize} $weight="bold">
               {t(`workshops.room.${room}`)}
             </Typography>
           </Th>
@@ -160,14 +160,14 @@ export const Schedule = () => {
 
   return (
     <TableContainer>
-      <Typography size="lg" weight="bold" style={{ alignSelf: 'center', position: 'sticky', left: 0 }}>
+      <Typography $size="lg" $weight="bold" style={{ alignSelf: 'center', position: 'sticky', left: 0 }}>
         {t('workshops.weekdays.saturday')}
       </Typography>
       {renderTable(saturdayWorkshops)}
 
       <Typography
-        size="lg"
-        weight="bold"
+        $size="lg"
+        $weight="bold"
         style={{ marginTop: RedesignSpacings.sm, alignSelf: 'center', position: 'sticky', left: 0 }}
       >
         {t('workshops.weekdays.sunday')}

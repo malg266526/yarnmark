@@ -32,7 +32,7 @@ export const VendorFormStandOptionsCard = ({
 
   return (
     <LegendCard aria-label={t('vendorsFormPage.steps.preferredStands.optionsTitle')}>
-      <Typography size="sm" weight="bold">
+      <Typography $size="sm" $weight="bold">
         {t('vendorsFormPage.steps.preferredStands.optionsTitle')}
       </Typography>
       {preferredStandGroups.length === 0 ? (

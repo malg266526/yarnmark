@@ -70,7 +70,7 @@ export const Accordion = ({ title, children, defaultOpen = false }: AccordionPro
   return (
     <AccordionContainer>
       <AccordionHeader id="accordion_header" onClick={() => setIsOpen(!isOpen)} aria-expanded={isOpen}>
-        <Typography size="lg" weight="bold">
+        <Typography $size="lg" $weight="bold">
           {title}
         </Typography>
         <ChevronIcon $isOpen={isOpen} viewBox="0 0 24 24">

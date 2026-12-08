@@ -32,7 +32,7 @@ export const RibbonCard = ({ workshop, onClick }: RibbonCardProps) => {
   return (
     <CardLayout onClick={() => onClick?.(workshop)}>
       <Ribbon>
-        <Typography size="lg">{workshop.time}</Typography>
+        <Typography $size="lg">{workshop.time}</Typography>
       </Ribbon>
 
       <Picture
@@ -55,7 +55,7 @@ export const RibbonCard = ({ workshop, onClick }: RibbonCardProps) => {
       </CtaButton>
 
       <InfoSection>
-        <Typography size="lg">{t(workshop.topicKey)}</Typography>
+        <Typography $size="lg">{t(workshop.topicKey)}</Typography>
 
         <WorkshopPrice workshop={workshop} size="md" />
       </InfoSection>

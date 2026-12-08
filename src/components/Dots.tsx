@@ -28,15 +28,15 @@ const DotsLayout = styled.div<{ $direction?: DotsProps['direction'] }>`
 export const Dots = ({ direction, onPrev, onNext }: DotsProps) => (
   <DotsLayout $direction={direction}>
     <Button onClick={onPrev} aria-label="prev button">
-      <Icon size="xxs" zIndex={0} src={ellipseStrong} />
+      <Icon $size="xxs" $zIndex={0} $src={ellipseStrong} />
     </Button>
 
     <MiddleIcon>
-      <Icon size="xxs" zIndex={0} src={ellipseMedium} />
+      <Icon $size="xxs" $zIndex={0} $src={ellipseMedium} />
     </MiddleIcon>
 
     <Button onClick={onNext} aria-label="next button">
-      <Icon size="xxs" zIndex={0} src={ellipseLight} />
+      <Icon $size="xxs" $zIndex={0} $src={ellipseLight} />
     </Button>
   </DotsLayout>
 );

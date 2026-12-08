@@ -91,22 +91,22 @@ export const OrganizerDetailsCard = ({ name, title, description, instagram, imag
         <Picture picture={image} alt={name} width={200} height={200} />
       </DetailImageWrapper>
 
-      <Content gap="xs" padding="none">
+      <Content $gap="xs" $padding="none">
         <div>
-          <Typography size="lg" weight="bold" color="#793b3b">
+          <Typography $size="lg" $weight="bold" $color="#793b3b">
             {name}
           </Typography>
           {title && (
-            <Typography size="md" weight="regular" color={TextColors.secondary}>
+            <Typography $size="md" $weight="regular" $color={TextColors.secondary}>
               {title}
             </Typography>
           )}
         </div>
 
-        <DescriptionText size="sm">{description}</DescriptionText>
+        <DescriptionText $size="sm">{description}</DescriptionText>
 
         <InstagramLink href={`https://www.instagram.com/${instagram}`} target="_blank" rel="noopener noreferrer">
-          <Typography size="sm" color="inherit" weight="bold">
+          <Typography $size="sm" $color="inherit" $weight="bold">
             @{instagram}
           </Typography>
         </InstagramLink>
