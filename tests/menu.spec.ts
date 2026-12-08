@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 const TALL_DESKTOP_VIEWPORT = { width: 1280, height: 1000 };
+const OPEN_PHONE_MENU_WIDTH = '240px';
 
 test('opens the terms from the menu', async ({ page, isMobile }) => {
   await page.goto('/home');
@@ -35,4 +36,23 @@ test('checks expanded menu', async ({ page, isMobile }) => {
 
   await expect(page.getByRole('button', { name: 'Collapse menu' })).toBeVisible();
   await expect(page.getByRole('navigation')).toHaveScreenshot('menu-expanded.png');
+});
+
+test('dims the page behind the open phone menu', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'the curtain is rendered on phones only');
+  test.skip(!!process.env.CI, 'fedora vs ubuntu differences');
+
+  await page.goto('/statutes');
+
+  await page.getByRole('button', { name: 'Menu' }).click();
+
+  const menu = page.getByRole('navigation');
+  await expect(menu).toHaveCSS('width', OPEN_PHONE_MENU_WIDTH);
+
+  const menuBox = await menu.boundingBox();
+  const viewport = page.viewportSize();
+
+  await expect(page).toHaveScreenshot('page-behind-phone-menu.png', {
+    clip: { x: 0, y: 0, width: menuBox!.x, height: viewport!.height }
+  });
 });

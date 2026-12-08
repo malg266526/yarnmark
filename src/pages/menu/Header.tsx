@@ -53,7 +53,7 @@ export const Header = () => {
   if (isPhone) {
     return (
       <>
-        <Curtain onClick={toggleMenu} active={isMenuOpen} />
+        <Curtain onClick={toggleMenu} $active={isMenuOpen} />
 
         <MobileHeader>
           <Typography $size="lg">Yarnmark</Typography>

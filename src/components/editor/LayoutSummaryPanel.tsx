@@ -18,12 +18,12 @@ interface LayoutSummaryCellsProps {
 const LayoutSummaryCells = ({ label, current, baseline, locale }: LayoutSummaryCellsProps) => (
   <>
     <BodyCell>{label}</BodyCell>
-    <BodyCell numeric>{current.count}</BodyCell>
-    <BodyCell numeric muted>
+    <BodyCell $numeric>{current.count}</BodyCell>
+    <BodyCell $numeric $muted>
       {formatSignedDifference(current.count - baseline.count, locale)}
     </BodyCell>
-    <BodyCell numeric>{formatDecimal(current.areaM2, locale)}</BodyCell>
-    <BodyCell numeric muted>
+    <BodyCell $numeric>{formatDecimal(current.areaM2, locale)}</BodyCell>
+    <BodyCell $numeric $muted>
       {formatSignedDifference(current.areaM2 - baseline.areaM2, locale)}
     </BodyCell>
   </>
@@ -41,10 +41,10 @@ export const LayoutSummaryPanel = () => {
         <thead>
           <tr>
             <HeaderCell>{t('editorPage.layoutSummary.columns.type')}</HeaderCell>
-            <HeaderCell numeric>{t('editorPage.layoutSummary.columns.count')}</HeaderCell>
-            <HeaderCell numeric>{t('editorPage.layoutSummary.columns.countDifference')}</HeaderCell>
-            <HeaderCell numeric>{t('editorPage.layoutSummary.columns.area')}</HeaderCell>
-            <HeaderCell numeric>{t('editorPage.layoutSummary.columns.areaDifference')}</HeaderCell>
+            <HeaderCell $numeric>{t('editorPage.layoutSummary.columns.count')}</HeaderCell>
+            <HeaderCell $numeric>{t('editorPage.layoutSummary.columns.countDifference')}</HeaderCell>
+            <HeaderCell $numeric>{t('editorPage.layoutSummary.columns.area')}</HeaderCell>
+            <HeaderCell $numeric>{t('editorPage.layoutSummary.columns.areaDifference')}</HeaderCell>
           </tr>
         </thead>
         <tbody>

@@ -30,17 +30,17 @@ export const LayoutFinancePanel = () => {
         <thead>
           <tr>
             <HeaderCell>{t('editorPage.finance.columns.type')}</HeaderCell>
-            <HeaderCell numeric>{t('editorPage.finance.columns.price')}</HeaderCell>
-            <HeaderCell numeric>{t('editorPage.finance.columns.count')}</HeaderCell>
-            <HeaderCell numeric>{t('editorPage.finance.columns.revenue')}</HeaderCell>
-            <HeaderCell numeric>{t('editorPage.finance.columns.revenueDifference')}</HeaderCell>
+            <HeaderCell $numeric>{t('editorPage.finance.columns.price')}</HeaderCell>
+            <HeaderCell $numeric>{t('editorPage.finance.columns.count')}</HeaderCell>
+            <HeaderCell $numeric>{t('editorPage.finance.columns.revenue')}</HeaderCell>
+            <HeaderCell $numeric>{t('editorPage.finance.columns.revenueDifference')}</HeaderCell>
           </tr>
         </thead>
         <tbody>
           {finances.rows.map(({ type, count, revenue, baselineRevenue }) => (
             <tr key={type}>
               <BodyCell>{typeLabel(type)}</BodyCell>
-              <BodyCell numeric>
+              <BodyCell $numeric>
                 <PriceInput
                   type="text"
                   inputMode="numeric"
@@ -49,9 +49,9 @@ export const LayoutFinancePanel = () => {
                   onChange={(event) => setPrice(type, event.target.value)}
                 />
               </BodyCell>
-              <BodyCell numeric>{count}</BodyCell>
-              <BodyCell numeric>{formatOptionalCurrency(revenue)}</BodyCell>
-              <BodyCell numeric muted>
+              <BodyCell $numeric>{count}</BodyCell>
+              <BodyCell $numeric>{formatOptionalCurrency(revenue)}</BodyCell>
+              <BodyCell $numeric $muted>
                 {revenue === null ? MISSING_VALUE : formatSignedCurrency(revenue - (baselineRevenue ?? 0), locale)}
               </BodyCell>
             </tr>
@@ -59,9 +59,9 @@ export const LayoutFinancePanel = () => {
           <TotalRow>
             <BodyCell>{t('editorPage.finance.total')}</BodyCell>
             <BodyCell />
-            <BodyCell numeric>{totalCount}</BodyCell>
-            <BodyCell numeric>{formatCurrency(finances.revenue, locale)}</BodyCell>
-            <BodyCell numeric muted>
+            <BodyCell $numeric>{totalCount}</BodyCell>
+            <BodyCell $numeric>{formatCurrency(finances.revenue, locale)}</BodyCell>
+            <BodyCell $numeric $muted>
               {formatSignedCurrency(finances.revenue - finances.baselineRevenue, locale)}
             </BodyCell>
           </TotalRow>
