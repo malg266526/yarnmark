@@ -1,4 +1,4 @@
-import { expect, test } from '@jest/globals';
+import { expect, test } from 'vitest';
 import { resolveInitialLanguage } from '../languageUtils.ts';
 
 test('resolveInitialLanguage returns the saved pl even when the browser is en-US', () => {
