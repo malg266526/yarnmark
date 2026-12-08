@@ -28,7 +28,7 @@ export const Expandable = ({ title, children }: ExpandableProps) => {
       <RowLayout>
         {title}
         <Button onClick={toggle}>
-          <ChevronIcon $size="18px" $zIndex={0} src={chevronDownIcon} className={isExpanded ? `active` : ''} />
+          <ChevronIcon $size="18px" $zIndex={0} $src={chevronDownIcon} className={isExpanded ? `active` : ''} />
         </Button>
       </RowLayout>
       {isExpanded && children}

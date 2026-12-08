@@ -95,13 +95,13 @@ export const LanguageSwitcher = ({ isOpen }: LanguageSwitcherProps) => {
   return (
     <Root>
       <CurrentLanguageRow onClick={toggleLanguageSwitch} $justify={isOpen ? 'space-between' : 'center'}>
-        <Icon $size={flagIconSize} $zIndex={0} src={flagSrc} />
+        <Icon $size={flagIconSize} $zIndex={0} $src={flagSrc} />
 
         {isOpen && (
           <ChevronIcon
             $size={chevronIconSize}
             $zIndex={0}
-            src={chevronDownIcon}
+            $src={chevronDownIcon}
             className={isLanguageSwitchOpen ? `active` : ''}
           />
         )}
@@ -109,10 +109,10 @@ export const LanguageSwitcher = ({ isOpen }: LanguageSwitcherProps) => {
 
       <Flags $isOpen={isLanguageSwitchOpen}>
         <Button onClick={() => onChangeLanguageClicked('pl')} aria-label="change_language_to_pl">
-          <Icon $size={flagIconSize} src={polandIcon} />
+          <Icon $size={flagIconSize} $src={polandIcon} />
         </Button>
         <Button onClick={() => onChangeLanguageClicked('en')} aria-label="change_language_to_en">
-          <Icon $size={flagIconSize} src={greatBritainIcon} />
+          <Icon $size={flagIconSize} $src={greatBritainIcon} />
         </Button>
       </Flags>
     </Root>

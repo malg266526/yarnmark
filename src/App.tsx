@@ -122,14 +122,14 @@ export const App = () => {
             <FooterContacts>
               <FooterInstagramLink href="https://www.instagram.com/yarnmark.krk/" target="_blank" rel="noreferrer">
                 <RowLayout>
-                  <Icon $size={iconSize} src={instagramIconUrl} />
+                  <Icon $size={iconSize} $src={instagramIconUrl} />
                   <Typography $size={textSize}>@yarnmark.krk</Typography>
                 </RowLayout>
               </FooterInstagramLink>
               <FlexColumnLayout $gap="sm" $padding="none" $align="flex-end">
                 <VanillaLink href="mailto:krakoski.yarnmark@gmail.com" target="_blank" rel="noreferrer">
                   <RowLayout>
-                    <Icon $size={iconSize} src={emailIconUrl} />
+                    <Icon $size={iconSize} $src={emailIconUrl} />
                     <Typography $size={textSize}>krakoski.yarnmark@gmail.com</Typography>
                   </RowLayout>
                 </VanillaLink>
@@ -138,7 +138,7 @@ export const App = () => {
                   <FlexColumnLayout $gap="none" $padding="none" $align="flex-end">
                     <Typography $size="sm">{t('contactPage.marketingEmailLabel')}</Typography>
                     <RowLayout>
-                      <Icon $size={iconSize} src={emailIconUrl} />
+                      <Icon $size={iconSize} $src={emailIconUrl} />
                       <Typography $size={textSize}>{t('contactPage.marketingEmail')}</Typography>
                     </RowLayout>
                   </FlexColumnLayout>
@@ -148,7 +148,7 @@ export const App = () => {
                   <FlexColumnLayout $gap="none" $padding="none" $align="flex-end">
                     <Typography $size="sm">{t('contactPage.workshopsEmailLabel')}</Typography>
                     <RowLayout>
-                      <Icon $size={iconSize} src={emailIconUrl} />
+                      <Icon $size={iconSize} $src={emailIconUrl} />
                       <Typography $size={textSize}>{WORKSHOPS_CONTACT_EMAIL}</Typography>
                     </RowLayout>
                   </FlexColumnLayout>

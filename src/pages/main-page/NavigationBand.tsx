@@ -51,19 +51,19 @@ export const NavigationBand = () => {
           disabled={!TicketsToggles.enabled}
           style={{ cursor: 'not-allowed' }}
         >
-          <Icon $size="xl" $zIndex={0} src={blueTicketsIconUrl} />
+          <Icon $size="xl" $zIndex={0} $src={blueTicketsIconUrl} />
           <Typography $size="sm">{t('tickets.yarnmarkTicket')}</Typography>
         </IconButton>
 
         {BandsToggles.vendorsEnabled && (
           <IconButton onClick={() => (window.location.href = '/home#vendors')} aria-label="go to vendors">
-            <Icon $size="xl" $zIndex={0} src={storeIconUrl} />
+            <Icon $size="xl" $zIndex={0} $src={storeIconUrl} />
             <Typography $size="sm">{t('vendors')}</Typography>
           </IconButton>
         )}
 
         <IconButton onClick={() => (window.location.href = '/home#location')} aria-label="go to location">
-          <Icon $size="xl" $zIndex={0} src={redMapMarkerIconUrl} />
+          <Icon $size="xl" $zIndex={0} $src={redMapMarkerIconUrl} />
           <Typography $size="sm">{t('location.whereToFindUs')}</Typography>
         </IconButton>
 
@@ -74,7 +74,7 @@ export const NavigationBand = () => {
 
         {BandsToggles.hallMapEnabled && (
           <IconButton onClick={() => window.open('/hall')}>
-            <Icon $size="xl" $zIndex={0} src={mapIcon} />
+            <Icon $size="xl" $zIndex={0} $src={mapIcon} />
             <Typography $size="sm">{t('hallMap.title')}</Typography>
           </IconButton>
         )}

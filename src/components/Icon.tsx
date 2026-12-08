@@ -14,7 +14,7 @@ type SizeKey = 'xxl' | 'xl' | 'lg' | 'md' | 'sm' | 'xs' | 'xxs';
 
 export interface IconProps {
   $size: SizeKey | `${number}${'px' | '%'}`;
-  src: string;
+  $src: string;
   $zIndex?: number;
 }
 
@@ -36,6 +36,6 @@ export const Icon = styled.span<IconProps>`
           height: ${sizeToIconWidth[$size]};
         `};
 
-  background: url(${({ src }) => src}) no-repeat center;
+  background: url(${({ $src }) => $src}) no-repeat center;
   background-size: contain;
 `;

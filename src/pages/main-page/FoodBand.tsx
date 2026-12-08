@@ -201,14 +201,14 @@ export const FoodBand = ({ id }: FoodBandType) => {
           <ImageButton
             active={activeButton === 'foodtruckBezogrodek'}
             onClick={() => onRestaurantClick('foodtruckBezogrodek')}
-            icon={<Icon $size="md" src={burgerImageUrl} />}
+            icon={<Icon $size="md" $src={burgerImageUrl} />}
           >
             Food Truck Park Bezogródek
           </ImageButton>
 
           <ImageButton
             active={activeButton === 'coffeehouse'}
-            icon={<Icon $size="md" src={cupcakeImageUrl} />}
+            icon={<Icon $size="md" $src={cupcakeImageUrl} />}
             onClick={() => onRestaurantClick('coffeehouse')}
             ref={framedBoxRef}
           >
