@@ -6,5 +6,7 @@ test('checks patterns band', async ({ page, isMobile }) => {
 
   await page.goto('/home');
 
-  await expect(page.locator('#patterns')).toHaveScreenshot('patterns-band.png');
+  await expect(page.locator('#patterns')).toHaveScreenshot('patterns-band.png', {
+    stylePath: 'tests/styles/hide-menu.css'
+  });
 });
