@@ -106,6 +106,8 @@ type LocationSectionType = {
 };
 
 export const LocationBand = ({ id }: LocationSectionType) => {
+  const t = useTypedTranslation();
+
   return (
     <Band.Solid id={id} justify="space-around" size="xl" gap="md" color={BackgroundColors.navigationBand}>
       <BackgroundPicture $size="70%" $filter="grayscale(0.2) brightness(1.3) contrast(0.8)">
@@ -120,7 +122,7 @@ export const LocationBand = ({ id }: LocationSectionType) => {
           src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d10246.191626486176!2d19.91077164422553!3d50.05729980000923!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1spl!2spl!4v1723487309028!5m2!1spl!2spl"
           width="340"
           height="230"
-          title="hall_location"
+          title={t('spotBand.googleMaps')}
           style={{ border: 0 }}
           allowFullScreen={false}
           loading="lazy"

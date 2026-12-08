@@ -190,7 +190,7 @@ export const en: TranslationsShape = {
         'Near the building there is a small parking lot, that on the day of the event will be free of charge for the fair participants. There is also a small number of parking spaces along Focha Avenue.',
       howToGetToUs: 'How to get to us?',
       accessibleByCar: 'Accessible by car',
-      googleMaps: 'How to get to the fair with google maps'
+      googleMaps: 'How to get to the fair with Google Maps'
     },
     after: {
       title: '#CHODŹŻENAAFTER',

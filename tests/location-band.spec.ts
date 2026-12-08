@@ -30,6 +30,6 @@ test('checks location band', async ({ page, isMobile }) => {
   await page.goto('/home');
 
   await expect(page.locator('#location')).toHaveScreenshot('location-band.png', {
-    mask: [page.getByTitle('hall_location')]
+    mask: [page.getByTitle('How to get to the fair with Google Maps')]
   });
 });
