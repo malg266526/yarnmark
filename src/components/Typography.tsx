@@ -12,10 +12,18 @@ const fontVariantToWeight: Record<FontWeight, number> = {
 export const Typography = styled.div<{
   $size: keyof typeof FontSize;
   $weight?: FontWeight;
+  $color?: string;
 }>`
+  line-height: 22px;
+
   ${({ $size, $weight }) => css`
     font-size: ${FontSize[$size]};
     font-weight: ${fontVariantToWeight[$weight || 'regular']};
   `};
-  line-height: 22px;
+
+  ${({ $color }) =>
+    $color &&
+    css`
+      color: ${$color};
+    `};
 `;

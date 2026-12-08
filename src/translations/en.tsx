@@ -18,7 +18,7 @@ export const en: TranslationsShape = {
       workshopTickets: 'Workshops tickets',
       cruiseTickets: 'Cruise tickets',
       memories: 'Memories',
-      hallMap: 'Mapa hali',
+      hallMap: 'Hall map',
       food: 'Food',
       statuteForVendors: 'Terms and Conditions for the sale of stands',
       yarnmarkPatterns: 'Yarnmark patterns',
@@ -114,7 +114,7 @@ export const en: TranslationsShape = {
     },
     whereToEat: 'Where to eat?',
     hallMap: {
-      title: 'Hallenplan',
+      title: 'Hall map',
       premiumStand: 'Premium spot 3x5.5m',
       standardStand: 'Standard spot 3x3,5m',
       cStand: 'Square spot 3x3m',

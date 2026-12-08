@@ -272,9 +272,14 @@ export const Menu = ({ isVisible, closeMenu }: UpgradedMenuProps) => {
           </MenuItem>
         )}
 
-        <MenuItem href="/home#patterns" $isOpen={isMenuExpanded} aria-label={t('menu.memories')} onClick={closeMenu}>
+        <MenuItem
+          href="/home#patterns"
+          $isOpen={isMenuExpanded}
+          aria-label={t('menu.yarnmarkPatterns')}
+          onClick={closeMenu}
+        >
           <Icon $size="sm" $zIndex={0} $src={shirtIcon} />
-          {isMenuExpanded && <Typography $size="sm">{t('menu.memories')}</Typography>}
+          {isMenuExpanded && <Typography $size="sm">{t('menu.yarnmarkPatterns')}</Typography>}
         </MenuItem>
 
         {BandsToggles.teamAndPartnersEnabled && (
