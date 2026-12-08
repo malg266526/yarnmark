@@ -98,15 +98,16 @@ Aktualizacje zależności izolowane (jedna biblioteka / jedna grupa na PR), wers
 - Rozbicie największych plików (`Editor.tsx`, `Carouselge.tsx`, `Menu.tsx`,
   `VendorsApplicationsPage.styled.tsx`, `useVendorForm.ts`).
 - Podział tłumaczeń na namespace'y.
-- [ ] 🟡 Migracja na transient props `$prop` i usunięcie łatki `shouldForwardProp` (prywatne styled-components i
-      komponenty bandu wzorów już zrobione):
-  - [ ] Współdzielone/eksportowane (już zrobione: `Icon` — `$size`, `$zIndex`; `Typography` — `$size`, `$weight`;
-        `FlexColumnLayout` — `$fullHeight`, `$justifyContent`, `$gap`, `$padding`, `$align`, `$width`;
-        `RowLayout` — `$wide`, `$gap`, `$justify`, `$align`; `BandRootLayout` — wszystkie propsy z `$`, publiczne
-        API `Band.*` bez zmian, mapowanie w `SolidBackgroundBand` i `BackgroundImageBand`; `Card` — nieużywane
-        propsy usunięte; `Curtain` — `$active`; `HeaderCell`/`BodyCell` — `$numeric`, `$muted`; `Ribbon` — `$color`; `CardLayout` (+ `MobileCardLayout`) — `$isExpanded`; `Carouselge` — `ItemBackground`: `$variant`, `$background`, nieużywany `opacity` usunięty; `Root`: `$width`, `$height`, publiczne API bez zmian):
-        `CtaButton`, `LeftBackgroundImage`.
-  - [ ] Na końcu: usunięcie `StyleSheetManager shouldForwardProp` z `src/index.tsx` i `@emotion/is-prop-valid`.
+- [x] Migracja na transient props `$prop` i usunięcie łatki `shouldForwardProp`:
+  - [x] Wszystkie propsy stylów w styled-components mają prefiks `$` (m.in. `Icon` — `$size`, `$zIndex`, `$src`;
+        `Typography`, `FlexColumnLayout`, `RowLayout`, `BandRootLayout` z mapowaniem w `Band.*`, `Curtain`,
+        `HeaderCell`/`BodyCell`, `Ribbon`, `CardLayout`, `Carouselge` z publicznym API bez zmian, `PageContent`,
+        `BackgroundPicture`); nieużywane `Box` i propsy `Card`/`ItemBackground.opacity` usunięte. `CtaButton`
+        (`disabled`) i `LeftBackgroundImage` (`src`) nie wymagały migracji — to prawdziwe atrybuty HTML.
+  - [x] Usunięte `StyleSheetManager shouldForwardProp` z `src/index.tsx` i `@emotion/is-prop-valid`
+        z `package.json` (zostaje w lockfile jako zależność `styled-components`). Skan DOM wszystkich tras
+        (desktop + telefon) nie wykazał nowych wycieków; jedyny znaleziony — `color` na `Typography`
+        w `OrganizerDetailsCard`/`TeamAndPartnersBand` — istniał już wcześniej.
 
 ### Krok 6. Testy komponentów — ⬜ do zrobienia
 
