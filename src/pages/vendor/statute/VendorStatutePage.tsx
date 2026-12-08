@@ -67,7 +67,7 @@ export const VendorStatutePage = () => {
   const isPhone = usePhone();
 
   return (
-    <PageContent variant="wide" padding="none">
+    <PageContent $variant="wide" $padding="none">
       <Header />
 
       <Band.NarrowColumn

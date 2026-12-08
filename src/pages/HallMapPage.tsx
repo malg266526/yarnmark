@@ -33,7 +33,7 @@ export const HallMapPage = () => {
   const BandType = isPhone ? Band.Solid : Band.CenteredColumn;
 
   return (
-    <PageContent variant="wide" padding="none">
+    <PageContent $variant="wide" $padding="none">
       <Header />
 
       <Band.Wallpaper id="infoForVendorsIntro" picture={<WoolPicture />} size="md" justify="flex-start">

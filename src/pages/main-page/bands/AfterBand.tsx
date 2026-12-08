@@ -33,7 +33,7 @@ type CruiseBandType = {
 };
 
 const TapsPicture = (
-  <BackgroundPicture filter="grayscale(0.1) brightness(1.3) contrast(0.8)" opacity={0.8} objectFit="cover">
+  <BackgroundPicture $filter="grayscale(0.1) brightness(1.3) contrast(0.8)" $opacity={0.8} $objectFit="cover">
     <source srcSet={tapsAvifSrc} type="image/avif" />
     <source srcSet={tapsWebpSrc} type="image/webp" />
     <img loading="lazy" src={tapsJpgSrc} alt="taps" />

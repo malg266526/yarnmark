@@ -38,7 +38,7 @@ export const ForVendorsPage = () => {
   const isPhone = usePhone();
 
   return (
-    <PageContent variant="wide" padding="none">
+    <PageContent $variant="wide" $padding="none">
       <Header />
 
       <Band.Wallpaper id="infoForVendorsIntro" picture={<WoolPicture />} size="lg" justify="flex-start">

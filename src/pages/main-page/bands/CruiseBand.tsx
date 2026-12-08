@@ -28,7 +28,7 @@ type CruiseBandType = {
 };
 
 const ShipPicture = (
-  <BackgroundPicture filter="grayscale(0.2) brightness(1.3) contrast(0.8)" opacity={0.8} objectFit="cover">
+  <BackgroundPicture $filter="grayscale(0.2) brightness(1.3) contrast(0.8)" $opacity={0.8} $objectFit="cover">
     <source srcSet={shipAvifSrc} type="image/avif" />
     <img loading="lazy" src={shipJpgSrc} alt="sailing ship" />
   </BackgroundPicture>

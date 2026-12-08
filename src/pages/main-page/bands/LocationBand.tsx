@@ -108,7 +108,7 @@ type LocationSectionType = {
 export const LocationBand = ({ id }: LocationSectionType) => {
   return (
     <Band.Solid id={id} justify="space-around" size="xl" gap="md" color={BackgroundColors.navigationBand}>
-      <BackgroundPicture size="70%" filter="grayscale(0.2) brightness(1.3) contrast(0.8)">
+      <BackgroundPicture $size="70%" $filter="grayscale(0.2) brightness(1.3) contrast(0.8)">
         <source srcSet={halaAvifImageSrc} type="image/avif" />
         <source srcSet={halaWebpImageSrc} type="image/avif" />
 

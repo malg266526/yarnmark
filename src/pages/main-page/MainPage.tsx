@@ -44,7 +44,7 @@ export const MainPage = () => {
   });
 
   return (
-    <StyledPageContent ref={pageContentRef} variant="wide" padding="none">
+    <StyledPageContent ref={pageContentRef} $variant="wide" $padding="none">
       <Header />
 
       {isPhone ? (
