@@ -3,7 +3,7 @@ import { RedesignSpacings } from '@/styles/spacings';
 import { DropShadow, Radius } from '@/styles/cards';
 import { ScreenSize } from '@/styles/screeen-size';
 
-export const CardLayout = styled.div<{ isExpanded?: boolean }>`
+export const CardLayout = styled.div<{ $isExpanded?: boolean }>`
   display: flex;
   flex-direction: column;
 
@@ -25,7 +25,7 @@ export const CardLayout = styled.div<{ isExpanded?: boolean }>`
   @media (max-width: ${ScreenSize.phone}) {
     width: 100%;
     min-width: 100%;
-    height: ${({ isExpanded }) => (isExpanded ? '100%' : '201px')};
+    height: ${({ $isExpanded }) => ($isExpanded ? '100%' : '201px')};
 
     padding: ${RedesignSpacings.sm};
 

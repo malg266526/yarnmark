@@ -69,8 +69,8 @@ export const AfterBand = ({ id }: CruiseBandType) => {
       >
         <Carouselge.Item>
           <Carouselge.ItemBackground
-            variant="bottom"
-            background="linear-gradient(0deg, transparent 0%, rgb(255, 255, 255) 95%)"
+            $variant="bottom"
+            $background="linear-gradient(0deg, transparent 0%, rgb(255, 255, 255) 95%)"
           >
             <source srcSet={hopAvifSrc} type="image/avif" />
             <source srcSet={hopWebpSrc} type="image/webp" />
@@ -90,8 +90,8 @@ export const AfterBand = ({ id }: CruiseBandType) => {
 
         <Carouselge.Item>
           <Carouselge.ItemBackground
-            background="linear-gradient(0deg, transparent 0%, rgb(255, 255, 255) 80%)"
-            variant="bottom"
+            $background="linear-gradient(0deg, transparent 0%, rgb(255, 255, 255) 80%)"
+            $variant="bottom"
           >
             <source srcSet={krakowAvifSrc} type="image/avif" />
             <source srcSet={krakowWebpSrc} type="image/webp" />
@@ -118,8 +118,8 @@ export const AfterBand = ({ id }: CruiseBandType) => {
 
         <Carouselge.Item>
           <Carouselge.ItemBackground
-            variant="bottom"
-            background="linear-gradient(0deg, transparent 0%, rgb(255, 255, 255) 80%)"
+            $variant="bottom"
+            $background="linear-gradient(0deg, transparent 0%, rgb(255, 255, 255) 80%)"
           >
             <source srcSet={ticketAvifSrc} type="image/avif" />
             <source srcSet={ticketWebpSrc} type="image/webp" />
@@ -163,8 +163,8 @@ export const AfterBand = ({ id }: CruiseBandType) => {
 
         <Carouselge.Item>
           <Carouselge.ItemBackground
-            variant="bottom"
-            background="linear-gradient(0deg, transparent 0%, rgb(255, 255, 255) 80%)"
+            $variant="bottom"
+            $background="linear-gradient(0deg, transparent 0%, rgb(255, 255, 255) 80%)"
           >
             <source srcSet={raveAvifSrc} type="image/avif" />
             <source srcSet={raveWebpSrc} type="image/webp" />

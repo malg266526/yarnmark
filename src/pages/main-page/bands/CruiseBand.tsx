@@ -52,8 +52,8 @@ export const CruiseBand = ({ id }: CruiseBandType) => {
       >
         <Carouselge.Item>
           <Carouselge.ItemBackground
-            variant="bottom"
-            background="linear-gradient(0deg, transparent 0%, rgb(255, 255, 255) 95%)"
+            $variant="bottom"
+            $background="linear-gradient(0deg, transparent 0%, rgb(255, 255, 255) 95%)"
           >
             <source srcSet={waterWebpSrc} type="image/webp" />
             <img src={waterJpgSrc} alt="water visible on the ship" />
@@ -71,8 +71,8 @@ export const CruiseBand = ({ id }: CruiseBandType) => {
 
         <Carouselge.Item>
           <Carouselge.ItemBackground
-            background="linear-gradient(0deg, transparent 0%, rgb(255, 255, 255) 80%)"
-            variant="bottom"
+            $background="linear-gradient(0deg, transparent 0%, rgb(255, 255, 255) 80%)"
+            $variant="bottom"
           >
             <source srcSet={wineAvifSrc} type="image/avif" />
             <source srcSet={wineWebpSrc} type="image/webp" />
@@ -91,8 +91,8 @@ export const CruiseBand = ({ id }: CruiseBandType) => {
 
         <Carouselge.Item>
           <Carouselge.ItemBackground
-            variant="bottom"
-            background="linear-gradient(0deg, transparent 0%, rgb(255, 255, 255) 80%)"
+            $variant="bottom"
+            $background="linear-gradient(0deg, transparent 0%, rgb(255, 255, 255) 80%)"
           >
             <source srcSet={ticketAvifSrc} type="image/avif" />
             <source srcSet={ticketWebpSrc} type="image/webp" />
@@ -130,8 +130,8 @@ export const CruiseBand = ({ id }: CruiseBandType) => {
 
         <Carouselge.Item>
           <Carouselge.ItemBackground
-            variant="bottom"
-            background="linear-gradient(0deg, transparent 0%, rgb(255, 255, 255) 80%)"
+            $variant="bottom"
+            $background="linear-gradient(0deg, transparent 0%, rgb(255, 255, 255) 80%)"
           >
             <source srcSet={mapWebpSrc} type="image/webp" />
             <img src={mapJpgSrc} alt="map" />

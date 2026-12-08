@@ -104,8 +104,8 @@ Aktualizacje zależności izolowane (jedna biblioteka / jedna grupa na PR), wers
         `FlexColumnLayout` — `$fullHeight`, `$justifyContent`, `$gap`, `$padding`, `$align`, `$width`;
         `RowLayout` — `$wide`, `$gap`, `$justify`, `$align`; `BandRootLayout` — wszystkie propsy z `$`, publiczne
         API `Band.*` bez zmian, mapowanie w `SolidBackgroundBand` i `BackgroundImageBand`; `Card` — nieużywane
-        propsy usunięte; `Curtain` — `$active`; `HeaderCell`/`BodyCell` — `$numeric`, `$muted`):
-        `CtaButton`, `CardLayout` (+ `MobileCardLayout`), `Ribbon`, `LeftBackgroundImage`,
+        propsy usunięte; `Curtain` — `$active`; `HeaderCell`/`BodyCell` — `$numeric`, `$muted`; `Ribbon` — `$color`; `CardLayout` (+ `MobileCardLayout`) — `$isExpanded`):
+        `CtaButton`, `LeftBackgroundImage`,
         `Carouselge.ItemBackground`.
   - [ ] Na końcu: usunięcie `StyleSheetManager shouldForwardProp` z `src/index.tsx` i `@emotion/is-prop-valid`.
 

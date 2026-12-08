@@ -20,8 +20,8 @@ import { TextToListFormatter } from '@/components/TextToListFormatter';
 import { FlexColumnLayout } from '@/components/FlexColumnLayout';
 import { Expandable } from '@/components/Expandable';
 
-const MobileCardLayout = styled(CardLayout)<{ isExpanded?: boolean }>`
-  flex-direction: ${({ isExpanded }) => (isExpanded ? 'column' : 'row')};
+const MobileCardLayout = styled(CardLayout)<{ $isExpanded?: boolean }>`
+  flex-direction: ${({ $isExpanded }) => ($isExpanded ? 'column' : 'row')};
 `;
 
 const GoBackButtons = styled(RowLayout)`
@@ -85,7 +85,7 @@ export const MobileRibbonCard = ({ workshop }: RibbonCardProps) => {
   };
 
   return (
-    <MobileCardLayout onClick={openOnClick} isExpanded={isExpanded}>
+    <MobileCardLayout onClick={openOnClick} $isExpanded={isExpanded}>
       {isExpanded && (
         <GoBackButtons $wide $justify="space-between">
           <Button onClick={close}>
