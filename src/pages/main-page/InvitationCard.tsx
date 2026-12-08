@@ -11,7 +11,7 @@ import { ScreenSize } from '@/styles/screeen-size';
 import { Radius } from '@/styles/cards';
 import { Band } from '@/components/bands/Band';
 import { yarnmarkLogoPictureConfig } from '@/assets/yarnmarkLogoPictureConfig';
-import { FairEdition } from '@/fairEditionConfig';
+import { FairEdition } from '@/configs/fairEditionConfig';
 
 const Content = styled(FlexColumnLayout)`
   padding: ${RedesignSpacings.xl} ${RedesignSpacings.xxs} 0 ${RedesignSpacings.xxs};

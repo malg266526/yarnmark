@@ -29,7 +29,7 @@ import burgerImageUrl from '@/assets/iconify/burger.svg';
 import shirtIcon from '@/assets/figmaIcons/menu/shirt.svg';
 import partyIcon from '@/assets/iconify/party-icon.svg';
 import usersIcon from '@/assets/iconify/users.svg';
-import { BandsToggles, TicketsToggles } from '@/toggles';
+import { BandsToggles, TicketsToggles } from '@/configs/toggles';
 
 const RootLayout = styled.nav<{ $isOpen?: boolean; $isVisible?: boolean }>`
   display: flex;

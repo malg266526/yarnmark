@@ -14,8 +14,8 @@ import { Picture } from '@/components/Picture';
 import styled from 'styled-components';
 import { RedesignSpacings } from '@/styles/spacings';
 import { Accordion } from '@/components/accordion/Accordion';
-import { BandsToggles } from '@/toggles';
-import { EDITION_TITLE_OPTIONS } from '@/fairEditionConfig';
+import { BandsToggles } from '@/configs/toggles';
+import { EDITION_TITLE_OPTIONS } from '@/configs/fairEditionConfig';
 
 type WorkshopsBandType = {
   id: string;

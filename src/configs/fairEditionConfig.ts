@@ -1,4 +1,4 @@
-import { getEditionTitleOptions, type FairEditionMode } from './edition/editionTitleUtils.ts';
+import { getEditionTitleOptions, type FairEditionMode } from '../edition/editionTitleUtils.ts';
 
 export const FairEdition: {
   mode: FairEditionMode;

@@ -29,7 +29,7 @@ import myakWebp from '@/assets/team_and_partners/wool/myak.webp';
 import myakAvif from '@/assets/team_and_partners/wool/myak.avif';
 import rosariosWebp from '@/assets/team_and_partners/wool/rosarios.webp';
 import rosariosAvif from '@/assets/team_and_partners/wool/rosarios.avif';
-import { EDITION_TITLE_OPTIONS } from '@/fairEditionConfig';
+import { EDITION_TITLE_OPTIONS } from '@/configs/fairEditionConfig';
 
 const LayoutWithActiveOrganizer = styled.div`
   display: flex;

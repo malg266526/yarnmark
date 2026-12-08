@@ -1,6 +1,6 @@
 # Zmiana edycji targów
 
-Strona działa w jednym z dwóch trybów, ustawianych w `src/fairEditionConfig.ts` (`FairEdition.mode`):
+Strona działa w jednym z dwóch trybów, ustawianych w `src/configs/fairEditionConfig.ts` (`FairEdition.mode`):
 
 | Tryb      | Kiedy                                                              | Checklista                                                   |
 | --------- | ------------------------------------------------------------------ | ------------------------------------------------------------ |
@@ -22,9 +22,9 @@ Przełączenie `FairEdition.mode` automatycznie zmienia tylko tytuły archiwalne
 
 Rok pochodzi z `FairEdition.pastEditionYear`. Mechanizm: w trybie `dormant` wywołania dostają `EDITION_TITLE_OPTIONS` = `{ context: 'archive', year }`, więc i18next wybiera klucz z sufiksem `_archive` (np. `vendors_archive: 'Wystawcy {{year}}'`). W trybie `active` używany jest klucz podstawowy (`vendors: 'Wystawcy'`). Nowy tytuł archiwalny = para kluczy w `pl.tsx` i `en.tsx` + wywołanie `t('klucz', EDITION_TITLE_OPTIONS)`.
 
-Bandy i sprzedaż **nie** przełączają się same z trybem. W trybie `active` dane spływają stopniowo, więc każdą rzecz włącza się osobno w `src/toggles.ts`, kiedy jej treść jest gotowa.
+Bandy i sprzedaż **nie** przełączają się same z trybem. W trybie `active` dane spływają stopniowo, więc każdą rzecz włącza się osobno w `src/configs/toggles.ts`, kiedy jej treść jest gotowa.
 
-## Przełączniki (`src/toggles.ts`)
+## Przełączniki (`src/configs/toggles.ts`)
 
 | Przełącznik                             | Co steruje                                                                        | `dormant` | `active`                        |
 | --------------------------------------- | --------------------------------------------------------------------------------- | --------- | ------------------------------- |

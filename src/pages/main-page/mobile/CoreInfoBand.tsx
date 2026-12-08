@@ -11,8 +11,8 @@ import { Band } from '@/components/bands/Band';
 import mapIcon from '@/assets/figmaIcons/map_icon.svg';
 
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
-import { BandsToggles, TicketsToggles } from '@/toggles';
-import { FairEdition } from '@/fairEditionConfig';
+import { BandsToggles, TicketsToggles } from '@/configs/toggles';
+import { FairEdition } from '@/configs/fairEditionConfig';
 
 const InfoColumn = styled(FlexColumnLayout)`
   text-align: center;

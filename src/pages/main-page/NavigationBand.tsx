@@ -12,7 +12,7 @@ import { Button } from '@/components/Button';
 import { Icon as IconifyIcon } from '@iconify/react';
 import { Band } from '@/components/bands/Band';
 import mapIcon from '@/assets/figmaIcons/map_icon.svg';
-import { BandsToggles, TicketsToggles } from '@/toggles';
+import { BandsToggles, TicketsToggles } from '@/configs/toggles';
 
 const InfoSectionWrapper = styled.div`
   position: relative;
