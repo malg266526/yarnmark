@@ -8,7 +8,7 @@ export const BandsToggles = {
   foodEnabled: false,
   hallMapEnabled: true,
   ticketEnabled: true,
-  cruiseEnabled: false,
+  cruiseEnabled: true,
   workshopsEnabled: false,
   workshopsScheduleEnabled: false,
   vendorsEnabled: true,

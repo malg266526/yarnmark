@@ -6,6 +6,8 @@ test('checks invitation card', async ({ page, isMobile }) => {
 
   await page.goto('/home');
 
-  await expect(page.getByText('We heartily invite you')).toBeVisible();
+  await expect(
+    page.getByText('We heartily invite you for IV edition of yarn fair in capital of Malopolska!')
+  ).toBeVisible();
   await expect(page).toHaveScreenshot('invitation-card.png');
 });

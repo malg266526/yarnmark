@@ -83,8 +83,6 @@ export const MainPage = () => {
 
           {BandsToggles.goldenPretzelEnabled && <GoldenPretzelBand id="goldenPretzel" />}
 
-          {BandsToggles.cruiseEnabled && <CruiseBand id="cruise" />}
-
           {BandsToggles.afterEnabled && <AfterBand id="after" />}
 
           <PatternsBand id="patterns" />
