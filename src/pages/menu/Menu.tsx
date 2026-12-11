@@ -29,7 +29,7 @@ import burgerImageUrl from '@/assets/iconify/burger.svg';
 import shirtIcon from '@/assets/figmaIcons/menu/shirt.svg';
 import partyIcon from '@/assets/iconify/party-icon.svg';
 import usersIcon from '@/assets/iconify/users.svg';
-import { BandsToggles, TicketsToggles } from '@/toggles';
+import { BandsToggles, TicketsToggles } from '@/configs/toggles';
 
 const RootLayout = styled.nav<{ $isOpen?: boolean; $isVisible?: boolean }>`
   display: flex;
@@ -229,6 +229,7 @@ export const Menu = ({ isVisible, closeMenu }: UpgradedMenuProps) => {
             $isOpen={isMenuExpanded}
             aria-label={t('menu.entranceTicket')}
             $disabled={!TicketsToggles.enabled}
+            aria-disabled={!TicketsToggles.enabled}
           >
             <Icon $size="sm" $zIndex={0} $src={ticketIcon} />
             {isMenuExpanded && <Typography $size="sm">{t('menu.entranceTicket')}</Typography>}
@@ -239,6 +240,7 @@ export const Menu = ({ isVisible, closeMenu }: UpgradedMenuProps) => {
             target="_blank"
             $isOpen={isMenuExpanded}
             $disabled={!TicketsToggles.workshopTickets}
+            aria-disabled={!TicketsToggles.workshopTickets}
             aria-label={t('menu.workshopTickets')}
           >
             <Icon $size="sm" $zIndex={0} $src={ticketIcon} />

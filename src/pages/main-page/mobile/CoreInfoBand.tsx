@@ -11,8 +11,8 @@ import { Band } from '@/components/bands/Band';
 import mapIcon from '@/assets/figmaIcons/map_icon.svg';
 
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
-import { BandsToggles, TicketsToggles } from '@/toggles';
-import { FairEdition } from '@/fairEditionConfig';
+import { BandsToggles, TicketsToggles } from '@/configs/toggles';
+import { FairEdition } from '@/configs/fairEditionConfig';
 
 const InfoColumn = styled(FlexColumnLayout)`
   text-align: center;
@@ -67,6 +67,7 @@ export const CoreInfoBand = ({ id }: CoreInfoBandProps) => {
                   target="_blank"
                   href="https://wloczykijki.pl/pl/c/Krakoski-Yarnmark-bilety/357"
                   aria-label="tickets"
+                  aria-disabled={!TicketsToggles.enabled}
                   style={TicketsToggles.enabled ? undefined : { pointerEvents: 'none', color: GrayScale[500] }}
                 />
               ]}

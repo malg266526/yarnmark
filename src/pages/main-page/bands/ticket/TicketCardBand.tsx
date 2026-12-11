@@ -6,7 +6,7 @@ import { RedesignSpacings } from '@/styles/spacings';
 import { Typography } from '@/components/Typography';
 import { ScreenSize } from '@/styles/screeen-size';
 import { useTablet } from '@/hooks/usePhone';
-import { TicketsToggles } from '@/toggles';
+import { TicketsToggles } from '@/configs/toggles';
 import { Trans } from 'react-i18next';
 import { TextColors } from '@/styles/theme';
 

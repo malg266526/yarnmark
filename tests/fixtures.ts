@@ -1,14 +1,27 @@
-import { test as base, type BrowserContext, type Page } from '@playwright/test';
+import { type BrowserContext, type Page, test as base } from '@playwright/test';
 import { ApplicationPage } from './application-page.ts';
+import { BandsToggles, TicketsToggles } from '@/configs/toggles.ts';
 
 const LANGUAGE_STORAGE_KEY = 'language';
+const TOGGLES_FILE = '**/src/configs/toggles.ts*';
 
 type OpenStatutes = (browserLanguage: string, savedLanguage?: string) => Promise<Page>;
+type ChangedToggles = {
+  bands?: Partial<typeof BandsToggles>;
+  tickets?: Partial<typeof TicketsToggles>;
+};
+type SetToggles = (changedToggles: ChangedToggles) => Promise<void>;
+
+const createTogglesFile = (bandsToggles: typeof BandsToggles, ticketsToggles: typeof TicketsToggles) => `
+  export const TicketsToggles = ${JSON.stringify(ticketsToggles)};
+  export const BandsToggles = ${JSON.stringify(bandsToggles)};
+`;
 
 export const test = base.extend<{
   submitted: unknown[];
   application: ApplicationPage;
   openStatutes: OpenStatutes;
+  setToggles: SetToggles;
 }>({
   submitted: async ({ page }, provide) => {
     const submitted: unknown[] = [];
@@ -58,6 +71,16 @@ export const test = base.extend<{
     for (const context of contexts) {
       await context.close();
     }
+  },
+  setToggles: async ({ page }, provide) => {
+    await provide(async (changedToggles) => {
+      const bandsToggles = { ...BandsToggles, ...changedToggles.bands };
+      const ticketsToggles = { ...TicketsToggles, ...changedToggles.tickets };
+
+      await page.route(TOGGLES_FILE, (route) =>
+        route.fulfill({ contentType: 'text/javascript', body: createTogglesFile(bandsToggles, ticketsToggles) })
+      );
+    });
   }
 });
 

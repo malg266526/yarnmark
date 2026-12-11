@@ -16,8 +16,8 @@ import { TicketCardBand } from './bands/ticket/TicketCardBand';
 import { PatternsBand } from './bands/PatternsBand';
 import { WorkshopsDesktopBand } from './workshops/WorkshopsDesktopBand';
 import { FoodBand } from './FoodBand';
-import { BandsToggles } from '@/toggles';
-import { EDITION_TITLE_OPTIONS } from '@/fairEditionConfig';
+import { BandsToggles } from '@/configs/toggles';
+import { EDITION_TITLE_OPTIONS } from '@/configs/fairEditionConfig';
 import { TicketCard } from './bands/ticket/TicketCard';
 import { VendorsList } from './VendorsList';
 import { CruiseBand } from './bands/CruiseBand';
@@ -82,8 +82,6 @@ export const MainPage = () => {
           )}
 
           {BandsToggles.goldenPretzelEnabled && <GoldenPretzelBand id="goldenPretzel" />}
-
-          {BandsToggles.cruiseEnabled && <CruiseBand id="cruise" />}
 
           {BandsToggles.afterEnabled && <AfterBand id="after" />}
 

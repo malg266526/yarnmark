@@ -9,8 +9,8 @@ import { ScreenSize } from '@/styles/screeen-size';
 import { Radius } from '@/styles/cards';
 import { FontSize } from '@/styles/font-size';
 import { CtaButton } from '@/components/Button';
-import { TicketsToggles } from '@/toggles';
-import { FairEdition } from '@/fairEditionConfig';
+import { TicketsToggles } from '@/configs/toggles';
+import { FairEdition } from '@/configs/fairEditionConfig';
 
 const TicketCardLayout = styled(Card)`
   width: 376px;

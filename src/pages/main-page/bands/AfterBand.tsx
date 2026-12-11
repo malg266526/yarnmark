@@ -25,7 +25,7 @@ import ticketWebpSrc from '@/assets/images/after/entry-ticket.webp';
 import raveJpgSrc from '@/assets/images/after/rave2.jpg';
 import raveAvifSrc from '@/assets/images/after/rave2.avif';
 import raveWebpSrc from '@/assets/images/after/rave2.webp';
-import { TicketsToggles } from '@/toggles';
+import { TicketsToggles } from '@/configs/toggles';
 import styled from 'styled-components';
 
 type CruiseBandType = {

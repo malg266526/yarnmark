@@ -6,7 +6,7 @@ Przegląd trybów i przełączników: [edition-rollover.md](./edition-rollover.m
 
 ## 1. Przełączenie trybu i czyszczenie archiwum
 
-- [ ] `src/fairEditionConfig.ts` → `mode: 'active'` – tytuły Wystawcy, Warsztaty, Patroni medialni, Partnerzy włóczkowi tracą rok automatycznie
+- [ ] `src/configs/fairEditionConfig.ts` → `mode: 'active'` – tytuły Wystawcy, Warsztaty, Patroni medialni, Partnerzy włóczkowi tracą rok automatycznie
 - [ ] Wystawcy: `BandsToggles.vendorsEnabled = false`, potem wyczyść logotypy w `src/pages/main-page/VendorsList.tsx` (i nieużywane pliki w `src/assets/images/minifiedLogos/`)
 - [ ] Warsztaty: `BandsToggles.workshopsEnabled = false`, potem wyczyść `WorkshopsConfig` w `src/pages/main-page/workshops/workshopsConfig.tsx` (i opisy warsztatów w tłumaczeniach)
 - [ ] Partnerzy: wyczyść `PARTNERS` i `WOOL_PATRONS` w `src/pages/main-page/bands/TeamAndPartnersBand.tsx` albo zostaw do czasu nowych logotypów

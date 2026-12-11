@@ -79,6 +79,7 @@ export const Link = styled(
         $color={color}
         to={to}
         $disabled={disabled}
+        aria-disabled={disabled}
         onClick={(event: React.MouseEvent) => {
           if (disabled) {
             event.preventDefault();

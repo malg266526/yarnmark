@@ -6,7 +6,7 @@ Przegląd trybów i przełączników: [edition-rollover.md](./edition-rollover.m
 
 ## 1. Config
 
-- [ ] `src/fairEditionConfig.ts`:
+- [ ] `src/configs/fairEditionConfig.ts`:
   - `mode: 'dormant'`
   - `pastEditionYear` = edycja, która właśnie się odbyła
   - `upcomingEditionYear` = kolejna edycja
@@ -16,7 +16,7 @@ Automatycznie po tym kroku:
 - tytuły archiwalne z rokiem minionej edycji: Wystawcy, Warsztaty, Patroni medialni, Partnerzy włóczkowi
 - data w hero i na bilecie jako „Kwiecień {{year}}” z `upcomingEditionYear` (`welcomeBand.when`, `navigationBand.when`, `tickets.eventDateProvisional`)
 
-## 2. Przełączniki (`src/toggles.ts`)
+## 2. Przełączniki (`src/configs/toggles.ts`)
 
 - [ ] `TicketsToggles.enabled = false` – wyszarza „Kup bilet”, ukrywa cenę, w bandzie biletów pokazuje `tickets.currentlyUnavailable`
 - [ ] `BandsToggles.workshopsScheduleEnabled = false` – chowa harmonogram i mapę sal warsztatowych (karty warsztatów zostają jako archiwum)
