@@ -229,6 +229,7 @@ export const Menu = ({ isVisible, closeMenu }: UpgradedMenuProps) => {
             $isOpen={isMenuExpanded}
             aria-label={t('menu.entranceTicket')}
             $disabled={!TicketsToggles.enabled}
+            aria-disabled={!TicketsToggles.enabled}
           >
             <Icon $size="sm" $zIndex={0} $src={ticketIcon} />
             {isMenuExpanded && <Typography $size="sm">{t('menu.entranceTicket')}</Typography>}
@@ -239,6 +240,7 @@ export const Menu = ({ isVisible, closeMenu }: UpgradedMenuProps) => {
             target="_blank"
             $isOpen={isMenuExpanded}
             $disabled={!TicketsToggles.workshopTickets}
+            aria-disabled={!TicketsToggles.workshopTickets}
             aria-label={t('menu.workshopTickets')}
           >
             <Icon $size="sm" $zIndex={0} $src={ticketIcon} />

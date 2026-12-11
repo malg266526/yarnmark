@@ -6,10 +6,14 @@ const LANGUAGE_STORAGE_KEY = 'language';
 const TOGGLES_FILE = '**/src/configs/toggles.ts*';
 
 type OpenStatutes = (browserLanguage: string, savedLanguage?: string) => Promise<Page>;
-type SetBandsToggles = (changedToggles: Partial<typeof BandsToggles>) => Promise<void>;
+type ChangedToggles = {
+  bands?: Partial<typeof BandsToggles>;
+  tickets?: Partial<typeof TicketsToggles>;
+};
+type SetToggles = (changedToggles: ChangedToggles) => Promise<void>;
 
-const createTogglesFile = (bandsToggles: typeof BandsToggles) => `
-  export const TicketsToggles = ${JSON.stringify(TicketsToggles)};
+const createTogglesFile = (bandsToggles: typeof BandsToggles, ticketsToggles: typeof TicketsToggles) => `
+  export const TicketsToggles = ${JSON.stringify(ticketsToggles)};
   export const BandsToggles = ${JSON.stringify(bandsToggles)};
 `;
 
@@ -17,7 +21,7 @@ export const test = base.extend<{
   submitted: unknown[];
   application: ApplicationPage;
   openStatutes: OpenStatutes;
-  setBandsToggles: SetBandsToggles;
+  setToggles: SetToggles;
 }>({
   submitted: async ({ page }, provide) => {
     const submitted: unknown[] = [];
@@ -68,12 +72,13 @@ export const test = base.extend<{
       await context.close();
     }
   },
-  setBandsToggles: async ({ page }, provide) => {
+  setToggles: async ({ page }, provide) => {
     await provide(async (changedToggles) => {
-      const bandsToggles = { ...BandsToggles, ...changedToggles };
+      const bandsToggles = { ...BandsToggles, ...changedToggles.bands };
+      const ticketsToggles = { ...TicketsToggles, ...changedToggles.tickets };
 
       await page.route(TOGGLES_FILE, (route) =>
-        route.fulfill({ contentType: 'text/javascript', body: createTogglesFile(bandsToggles) })
+        route.fulfill({ contentType: 'text/javascript', body: createTogglesFile(bandsToggles, ticketsToggles) })
       );
     });
   }

@@ -67,6 +67,7 @@ export const CoreInfoBand = ({ id }: CoreInfoBandProps) => {
                   target="_blank"
                   href="https://wloczykijki.pl/pl/c/Krakoski-Yarnmark-bilety/357"
                   aria-label="tickets"
+                  aria-disabled={!TicketsToggles.enabled}
                   style={TicketsToggles.enabled ? undefined : { pointerEvents: 'none', color: GrayScale[500] }}
                 />
               ]}
