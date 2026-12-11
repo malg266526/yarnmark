@@ -7,10 +7,9 @@ import { Typography } from '@/components/Typography';
 import { ScreenSize } from '@/styles/screeen-size';
 import { useTablet } from '@/hooks/usePhone';
 import { TicketsToggles } from '@/configs/toggles';
+import { INSTAGRAM_URL } from '@/configs/contacts';
 import { Trans } from 'react-i18next';
 import { TextColors } from '@/styles/theme';
-
-const YARNMARK_INSTAGRAM_URL = 'https://www.instagram.com/yarnmark.krk/';
 
 const InstagramLink = styled.a`
   color: ${TextColors.accent};
@@ -88,7 +87,7 @@ export const TicketCardBand = () => {
                 components={[
                   <InstagramLink
                     key="instagram_url"
-                    href={YARNMARK_INSTAGRAM_URL}
+                    href={INSTAGRAM_URL}
                     target="_blank"
                     rel="noreferrer"
                     aria-label="instagram"
