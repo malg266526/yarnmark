@@ -47,13 +47,13 @@ Logika „czy to tryb edycji" jest zduplikowana w dwóch miejscach: `useStandFor
 
 Układ żyje dziś w pięciu niezależnych miejscach:
 
-| #   | Miejsce                                                 | Kto czyta                                 | Zawiera wystawców  |
-| :-- | :------------------------------------------------------ | :---------------------------------------- | :----------------- |
-| 1   | `localStorage['stands']`                                | edytor (`EditorContext.tsx:41`)           | kopia robocza      |
-| 2   | `docs/hall-2026.json`, `docs/hall-2027-proposal.json`   | presety edytora (`utils/hallPresets.ts`)  | nie                |
-| 3   | `src/assets/hall.json`                                  | `Hall.tsx:5` **i** `SelectableHall.tsx:4` | tak, 48 stoisk     |
-| 4   | `src/domain/vendorApplications/vendorFormStandIds.ts:5` | normalizacja `id` → `index`               | ręcznie przepisane |
-| 5   | `src/assets/mapa_hali_jasna.svg`                        | publiczna strona `/hall` (`HallMapPage`)  | statyczny obrazek  |
+| #   | Miejsce                                                 | Kto czyta                                                                    | Zawiera wystawców  |
+| :-- | :------------------------------------------------------ | :--------------------------------------------------------------------------- | :----------------- |
+| 1   | `localStorage['stands']`                                | edytor (`EditorContext.tsx:41`)                                              | kopia robocza      |
+| 2   | `docs/hall-2026.json`, `docs/hall-2027-proposal.json`   | presety edytora (`utils/hallPresets.ts`)                                     | nie                |
+| 3   | `src/assets/hall.json`                                  | `Hall.tsx:5` **i** `SelectableHall.tsx:4`                                    | tak, 48 stoisk     |
+| 4   | `src/domain/vendorApplications/vendorFormStandIds.ts:5` | normalizacja `id` → `index`                                                  | ręcznie przepisane |
+| 5   | `src/assets/archive/mapa_hali_jasna.svg`                | nikt — `/hall` rysuje `HallSvgMap`, plik przeniesiony do archiwum 2026-12-11 | statyczny obrazek  |
 
 Do tego przydziały stoisk żyją w zewnętrznym API jako `allocatedStandId` na zgłoszeniu.
 
