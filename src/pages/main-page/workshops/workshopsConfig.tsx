@@ -1,7 +1,9 @@
 import knitologUrlWebp from '@/assets/images/workshops/Knitolog.webp';
 import knitologUrl from '@/assets/images/workshops/Knitolog.jfif';
+import knitologUrlAvif from '@/assets/images/workshops/Knitolog.avif';
 
 import edknittedUrl from '@/assets/images/workshops/edknitted.jfif';
+import edknittedUrlAvif from '@/assets/images/workshops/edknitted.avif';
 import edknittedUrlWebp from '@/assets/images/workshops/edkknitted.webp';
 
 import kroopaUrl from '@/assets/images/workshops/Kroopa2.jpg';
@@ -9,12 +11,15 @@ import kroopaUrlAvif from '@/assets/images/workshops/Kroopa2.avif';
 import kroopaUrlWebp from '@/assets/images/workshops/Kroopa2.webp';
 
 import iwonaUrl from '@/assets/images/workshops/iwona.jfif';
+import iwonaUrlAvif from '@/assets/images/workshops/iwona.avif';
 import iwonaUrlWebp from '@/assets/images/workshops/iwona.webp';
 
 import magdaUrl from '@/assets/images/workshops/magda.jfif';
+import magdaUrlAvif from '@/assets/images/workshops/magda.avif';
 import magdaUrlWebp from '@/assets/images/workshops/magda.webp';
 
 import skeinUrl from '@/assets/images/workshops/skein2.jfif';
+import skeinUrlAvif from '@/assets/images/workshops/skein2.avif';
 import skeinUrlWebp from '@/assets/images/workshops/skein2.webp';
 
 import noweHaftyUrl from '@/assets/images/workshops/NoweHafty.jpg';
@@ -27,7 +32,7 @@ import splotkaUrlWebp from '@/assets/images/workshops/Splotka.webp';
 
 import sisUrl from '@/assets/images/workshops/Sis.png';
 import sisUrlAvif from '@/assets/images/workshops/Sis.avif';
-import sisUrlWebp from '@/assets/images/workshops/skein.webp';
+import sisUrlWebp from '@/assets/images/workshops/Sis.webp';
 
 import { UnprefixedTranslationKeys } from '@/translations/useTypedTranslation';
 
@@ -84,7 +89,13 @@ export const WorkshopsConfig: WorkshopsEntry[] = [
     time: '12:30 - 15:30',
     weekDay: 'saturday',
     leading: 'Iwona Eriksson',
-    picture: { fallback: iwonaUrl, sources: [{ type: 'image/webp', url: iwonaUrlWebp }] },
+    picture: {
+      fallback: iwonaUrl,
+      sources: [
+        { type: 'image/avif', url: iwonaUrlAvif },
+        { type: 'image/webp', url: iwonaUrlWebp }
+      ]
+    },
     isSoldOut: false,
     room: 'bursa1',
     price: 200,
@@ -98,7 +109,13 @@ export const WorkshopsConfig: WorkshopsEntry[] = [
     time: '9:00 - 12:00',
     weekDay: 'sunday',
     leading: 'Iwona Eriksson',
-    picture: { fallback: iwonaUrl, sources: [{ type: 'image/webp', url: iwonaUrlWebp }] },
+    picture: {
+      fallback: iwonaUrl,
+      sources: [
+        { type: 'image/avif', url: iwonaUrlAvif },
+        { type: 'image/webp', url: iwonaUrlWebp }
+      ]
+    },
     isSoldOut: false,
     room: 'bursa1',
     price: 200,
@@ -114,7 +131,13 @@ export const WorkshopsConfig: WorkshopsEntry[] = [
     topicKey: 'workshops.drutututu.title',
     time: '9:00 - 12:00',
     leading: 'Magdalena @Drutu.tutu',
-    picture: { fallback: magdaUrl, sources: [{ type: 'image/webp', url: magdaUrlWebp }] },
+    picture: {
+      fallback: magdaUrl,
+      sources: [
+        { type: 'image/avif', url: magdaUrlAvif },
+        { type: 'image/webp', url: magdaUrlWebp }
+      ]
+    },
     isSoldOut: false,
     room: 'bursa2',
     price: 120,
@@ -173,7 +196,13 @@ export const WorkshopsConfig: WorkshopsEntry[] = [
     time: '9:00 - 12:00',
     weekDay: 'saturday',
     leading: 'Dorota Morawiak-Lichota (KNITOLOG)',
-    picture: { fallback: knitologUrl, sources: [{ type: 'image/webp', url: knitologUrlWebp }] },
+    picture: {
+      fallback: knitologUrl,
+      sources: [
+        { type: 'image/avif', url: knitologUrlAvif },
+        { type: 'image/webp', url: knitologUrlWebp }
+      ]
+    },
     isSoldOut: false,
     room: 'bursa1',
     price: 200,
@@ -188,7 +217,13 @@ export const WorkshopsConfig: WorkshopsEntry[] = [
     time: '9:00 - 12:00',
     weekDay: 'sunday',
     leading: 'Dorota Morawiak-Lichota (KNITOLOG)',
-    picture: { fallback: knitologUrl, sources: [{ type: 'image/webp', url: knitologUrlWebp }] },
+    picture: {
+      fallback: knitologUrl,
+      sources: [
+        { type: 'image/avif', url: knitologUrlAvif },
+        { type: 'image/webp', url: knitologUrlWebp }
+      ]
+    },
     isSoldOut: false,
     room: 'reading_room',
     price: 200,
@@ -203,7 +238,13 @@ export const WorkshopsConfig: WorkshopsEntry[] = [
     topicKey: 'workshops.edknitted.title',
     time: '9:00 - 12:00',
     leading: 'Asia EDKNITTED',
-    picture: { fallback: edknittedUrl, sources: [{ type: 'image/webp', url: edknittedUrlWebp }] },
+    picture: {
+      fallback: edknittedUrl,
+      sources: [
+        { type: 'image/avif', url: edknittedUrlAvif },
+        { type: 'image/webp', url: edknittedUrlWebp }
+      ]
+    },
     room: 'library',
     isSoldOut: false,
     materials: 'workshops.edknitted.materials',
@@ -294,7 +335,13 @@ export const WorkshopsConfig: WorkshopsEntry[] = [
     time: '13:00 - 16:00',
     weekDay: 'saturday',
     leading: 'Skein x @pixeldzierga',
-    picture: { fallback: skeinUrl, sources: [{ type: 'image/webp', url: skeinUrlWebp }] },
+    picture: {
+      fallback: skeinUrl,
+      sources: [
+        { type: 'image/avif', url: skeinUrlAvif },
+        { type: 'image/webp', url: skeinUrlWebp }
+      ]
+    },
     isSoldOut: true,
     room: 'conference',
     price: 310,
@@ -308,7 +355,13 @@ export const WorkshopsConfig: WorkshopsEntry[] = [
     time: '11:00 - 14:00',
     weekDay: 'sunday',
     leading: 'Skein x @pixeldzierga',
-    picture: { fallback: skeinUrl, sources: [{ type: 'image/webp', url: skeinUrlWebp }] },
+    picture: {
+      fallback: skeinUrl,
+      sources: [
+        { type: 'image/avif', url: skeinUrlAvif },
+        { type: 'image/webp', url: skeinUrlWebp }
+      ]
+    },
     isSoldOut: true,
     room: 'skein',
     price: 310,
