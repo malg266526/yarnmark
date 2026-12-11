@@ -1,38 +1,38 @@
-import knitologUrlWebp from '@/assets/images/workshops/Knitolog.webp';
-import knitologUrl from '@/assets/images/workshops/Knitolog.jfif';
-import knitologUrlAvif from '@/assets/images/workshops/Knitolog.avif';
+import knitologUrlWebp from '@/assets/archive/images/workshops/Knitolog.webp';
+import knitologUrl from '@/assets/archive/images/workshops/Knitolog.jfif';
+import knitologUrlAvif from '@/assets/archive/images/workshops/Knitolog.avif';
 
-import edknittedUrl from '@/assets/images/workshops/edknitted.jfif';
-import edknittedUrlAvif from '@/assets/images/workshops/edknitted.avif';
-import edknittedUrlWebp from '@/assets/images/workshops/edkknitted.webp';
+import edknittedUrl from '@/assets/archive/images/workshops/edknitted.jfif';
+import edknittedUrlAvif from '@/assets/archive/images/workshops/edknitted.avif';
+import edknittedUrlWebp from '@/assets/archive/images/workshops/edkknitted.webp';
 
-import kroopaUrl from '@/assets/images/workshops/Kroopa2.jpg';
-import kroopaUrlAvif from '@/assets/images/workshops/Kroopa2.avif';
-import kroopaUrlWebp from '@/assets/images/workshops/Kroopa2.webp';
+import kroopaUrl from '@/assets/archive/images/workshops/Kroopa2.jpg';
+import kroopaUrlAvif from '@/assets/archive/images/workshops/Kroopa2.avif';
+import kroopaUrlWebp from '@/assets/archive/images/workshops/Kroopa2.webp';
 
-import iwonaUrl from '@/assets/images/workshops/iwona.jfif';
-import iwonaUrlAvif from '@/assets/images/workshops/iwona.avif';
-import iwonaUrlWebp from '@/assets/images/workshops/iwona.webp';
+import iwonaUrl from '@/assets/archive/images/workshops/iwona.jfif';
+import iwonaUrlAvif from '@/assets/archive/images/workshops/iwona.avif';
+import iwonaUrlWebp from '@/assets/archive/images/workshops/iwona.webp';
 
-import magdaUrl from '@/assets/images/workshops/magda.jfif';
-import magdaUrlAvif from '@/assets/images/workshops/magda.avif';
-import magdaUrlWebp from '@/assets/images/workshops/magda.webp';
+import magdaUrl from '@/assets/archive/images/workshops/magda.jfif';
+import magdaUrlAvif from '@/assets/archive/images/workshops/magda.avif';
+import magdaUrlWebp from '@/assets/archive/images/workshops/magda.webp';
 
-import skeinUrl from '@/assets/images/workshops/skein2.jfif';
-import skeinUrlAvif from '@/assets/images/workshops/skein2.avif';
-import skeinUrlWebp from '@/assets/images/workshops/skein2.webp';
+import skeinUrl from '@/assets/archive/images/workshops/skein2.jfif';
+import skeinUrlAvif from '@/assets/archive/images/workshops/skein2.avif';
+import skeinUrlWebp from '@/assets/archive/images/workshops/skein2.webp';
 
-import noweHaftyUrl from '@/assets/images/workshops/NoweHafty.jpg';
-import noweHaftyUrlAvif from '@/assets/images/workshops/NoweHafty.avif';
-import noweHaftyUrlWebp from '@/assets/images/workshops/NoweHafty.webp';
+import noweHaftyUrl from '@/assets/archive/images/workshops/NoweHafty.jpg';
+import noweHaftyUrlAvif from '@/assets/archive/images/workshops/NoweHafty.avif';
+import noweHaftyUrlWebp from '@/assets/archive/images/workshops/NoweHafty.webp';
 
-import splotkaUrl from '@/assets/images/workshops/Splotka.jpg';
-import splotkaUrlAvif from '@/assets/images/workshops/Splotka.avif';
-import splotkaUrlWebp from '@/assets/images/workshops/Splotka.webp';
+import splotkaUrl from '@/assets/archive/images/workshops/Splotka.jpg';
+import splotkaUrlAvif from '@/assets/archive/images/workshops/Splotka.avif';
+import splotkaUrlWebp from '@/assets/archive/images/workshops/Splotka.webp';
 
-import sisUrl from '@/assets/images/workshops/Sis.png';
-import sisUrlAvif from '@/assets/images/workshops/Sis.avif';
-import sisUrlWebp from '@/assets/images/workshops/Sis.webp';
+import sisUrl from '@/assets/archive/images/workshops/Sis.png';
+import sisUrlAvif from '@/assets/archive/images/workshops/Sis.avif';
+import sisUrlWebp from '@/assets/archive/images/workshops/Sis.webp';
 
 import { UnprefixedTranslationKeys } from '@/translations/useTypedTranslation';
 
