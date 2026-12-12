@@ -8,9 +8,9 @@ import styled from 'styled-components';
 import { RedesignSpacings } from '@/styles/spacings';
 import { ScreenSize } from '@/styles/screeen-size';
 import { yarnmarkLogoPictureConfig } from '@/assets/yarnmarkLogoPictureConfig';
-import bagUrlPng from '@/assets/images/bag.png';
-import bagUrlWebp from '@/assets/images/bag_webp.webp';
-import bagUrlAvif from '@/assets/images/bag_avif.avif';
+import bagUrlPng from '@/assets/images/last-edition/bag.png';
+import bagUrlWebp from '@/assets/images/last-edition/bag_webp.webp';
+import bagUrlAvif from '@/assets/images/last-edition/bag_avif.avif';
 import { RowLayout } from '@/components/RowLayout';
 import { usePhone } from '@/hooks/usePhone';
 
