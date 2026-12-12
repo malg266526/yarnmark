@@ -61,14 +61,17 @@ test('shows tickets coming soon when tickets are disabled', async ({ page, isMob
   ).toBeVisible();
 });
 
-test('enables tickets button in navigation band when tickets are enabled', async ({ page, isMobile, setToggles }) => {
+test('links to the ticket shop in navigation band when tickets are enabled', async ({ page, isMobile, setToggles }) => {
   test.skip(isMobile, 'the navigation band is rendered on desktop only');
 
   await setToggles({ tickets: { enabled: true } });
 
   await page.goto('/home');
 
-  await expect(page.getByRole('button', { name: 'Yarnmark ticket', exact: true })).toBeEnabled();
+  await expect(page.getByRole('link', { name: 'Yarnmark ticket', exact: true })).toHaveAttribute(
+    'href',
+    'https://wloczykijki.pl/pl/c/Krakoski-Yarnmark-bilety/357'
+  );
 });
 
 test('disables tickets button in navigation band when tickets are disabled', async ({ page, isMobile, setToggles }) => {

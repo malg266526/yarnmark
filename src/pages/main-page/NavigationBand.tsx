@@ -28,6 +28,11 @@ const IconButton = styled(Button)`
   color: ${TextColors.accent};
   text-align: center;
 
+  &:focus-visible {
+    outline: 2px solid ${TextColors.accent};
+    outline-offset: 2px;
+  }
+
   &:disabled {
     cursor: not-allowed;
     color: ${GrayScale[600]};
@@ -41,6 +46,13 @@ interface NavigationBandProps {
 
 export const NavigationBand = ({ id }: NavigationBandProps) => {
   const t = useTypedTranslation();
+
+  const ticketContent = (
+    <>
+      <Icon $size="xl" $zIndex={0} $src={blueTicketsIconUrl} />
+      <Typography $size="sm">{t('tickets.yarnmarkTicket')}</Typography>
+    </>
+  );
 
   return (
     <Band.NarrowColumn id={id} size="sm" gap="md" padding="lg" color={BackgroundColors.navigationBand}>
@@ -56,32 +68,35 @@ export const NavigationBand = ({ id }: NavigationBandProps) => {
       </InfoSectionWrapper>
 
       <RowLayout $wide $justify="center" $gap="xxxl">
-        <IconButton onClick={() => window.open(TICKETS_URL, '_blank')} disabled={!TicketsToggles.enabled}>
-          <Icon $size="xl" $zIndex={0} $src={blueTicketsIconUrl} />
-          <Typography $size="sm">{t('tickets.yarnmarkTicket')}</Typography>
-        </IconButton>
+        {TicketsToggles.enabled ? (
+          <IconButton as="a" href={TICKETS_URL} target="_blank" rel="noopener noreferrer">
+            {ticketContent}
+          </IconButton>
+        ) : (
+          <IconButton disabled>{ticketContent}</IconButton>
+        )}
 
         {BandsToggles.vendorsEnabled && (
-          <IconButton onClick={() => (window.location.href = '/home#vendors')}>
+          <IconButton as="a" href="/home#vendors">
             <Icon $size="xl" $zIndex={0} $src={storeIconUrl} />
             <Typography $size="sm">{t('vendors')}</Typography>
           </IconButton>
         )}
 
-        <IconButton onClick={() => (window.location.href = '/home#location')}>
+        <IconButton as="a" href="/home#location">
           <Icon $size="xl" $zIndex={0} $src={redMapMarkerIconUrl} />
           <Typography $size="sm">{t('location.whereToFindUs')}</Typography>
         </IconButton>
 
         {BandsToggles.hallMapEnabled && (
-          <IconButton onClick={() => window.open('/hall')}>
+          <IconButton as="a" href="/hall" target="_blank" rel="noopener noreferrer">
             <Icon $size="xl" $zIndex={0} $src={mapIcon} />
             <Typography $size="sm">{t('hallMap.title')}</Typography>
           </IconButton>
         )}
 
         {BandsToggles.foodEnabled && (
-          <IconButton onClick={() => (window.location.href = '/home#food')}>
+          <IconButton as="a" href="/home#food">
             <IconifyIcon icon="fxemoji:hamburger" width={sizeToIconWidth['xl']}></IconifyIcon>
             <Typography $size="sm">{t('whereToEat')}</Typography>
           </IconButton>

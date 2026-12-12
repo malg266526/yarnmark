@@ -9,6 +9,6 @@ test('checks navigation band', async ({ page, isMobile }) => {
   await page.setViewportSize(VIEWPORT_WITH_NAVIGATION_BAND);
   await page.goto('/home');
 
-  await expect(page.getByRole('button', { name: 'Where to find us?' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Where to find us?' })).toBeVisible();
   await expect(page).toHaveScreenshot('navigation-band.png');
 });
