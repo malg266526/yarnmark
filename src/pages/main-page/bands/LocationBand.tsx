@@ -1,7 +1,7 @@
 import { Band } from '@/components/bands/Band';
-import halaAvifImageSrc from '@/assets/images/hala.avif';
-import halaWebpImageSrc from '@/assets/images/hala.webp';
-import halaJpgImageSrc from '@/assets/images/hala.jpg';
+import halaAvifImageSrc from '@/assets/images/location/hala.avif';
+import halaWebpImageSrc from '@/assets/images/location/hala.webp';
+import halaJpgImageSrc from '@/assets/images/location/hala.jpg';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
 import { SlantedCornersBox } from '@/components/SlantedCornersBox';
 import { Trans } from 'react-i18next';

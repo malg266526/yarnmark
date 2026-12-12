@@ -11,24 +11,24 @@ import { Typography } from '@/components/Typography';
 import { OrganizerDetailsCard } from '@/components/OrganizerDetailsCard';
 import { ORGANIZER_IMAGES, type OrganizerSlug } from '@/configs/organizers';
 
-import loveKrakowPng from '@/assets/team_and_partners/love_krakow.png';
-import loveKrakowWebp from '@/assets/team_and_partners/love_krakow.webp';
-import loveKrakowAvif from '@/assets/team_and_partners/love_krakow.avif';
-import eskaSvg from '@/assets/team_and_partners/ESKA_pantone_outline.svg';
+import loveKrakowPng from '@/assets/images/team-and-partners/love_krakow.png';
+import loveKrakowWebp from '@/assets/images/team-and-partners/love_krakow.webp';
+import loveKrakowAvif from '@/assets/images/team-and-partners/love_krakow.avif';
+import eskaSvg from '@/assets/images/team-and-partners/ESKA_pantone_outline.svg';
 
-import lainePng from '@/assets/team_and_partners/wool/laine.png';
-import laineWebp from '@/assets/team_and_partners/wool/laine.webp';
-import laineAvif from '@/assets/team_and_partners/wool/laine.avif';
-import lbaPng from '@/assets/team_and_partners/wool/lba.png';
-import lbaWebp from '@/assets/team_and_partners/wool/lba.webp';
-import lbaAvif from '@/assets/team_and_partners/wool/lba.avif';
-import muudPng from '@/assets/team_and_partners/wool/muud.png';
-import muudWebp from '@/assets/team_and_partners/wool/muud.webp';
-import muudAvif from '@/assets/team_and_partners/wool/muud.avif';
-import myakWebp from '@/assets/team_and_partners/wool/myak.webp';
-import myakAvif from '@/assets/team_and_partners/wool/myak.avif';
-import rosariosWebp from '@/assets/team_and_partners/wool/rosarios.webp';
-import rosariosAvif from '@/assets/team_and_partners/wool/rosarios.avif';
+import lainePng from '@/assets/images/team-and-partners/wool/laine.png';
+import laineWebp from '@/assets/images/team-and-partners/wool/laine.webp';
+import laineAvif from '@/assets/images/team-and-partners/wool/laine.avif';
+import lbaPng from '@/assets/images/team-and-partners/wool/lba.png';
+import lbaWebp from '@/assets/images/team-and-partners/wool/lba.webp';
+import lbaAvif from '@/assets/images/team-and-partners/wool/lba.avif';
+import muudPng from '@/assets/images/team-and-partners/wool/muud.png';
+import muudWebp from '@/assets/images/team-and-partners/wool/muud.webp';
+import muudAvif from '@/assets/images/team-and-partners/wool/muud.avif';
+import myakWebp from '@/assets/images/team-and-partners/wool/myak.webp';
+import myakAvif from '@/assets/images/team-and-partners/wool/myak.avif';
+import rosariosWebp from '@/assets/images/team-and-partners/wool/rosarios.webp';
+import rosariosAvif from '@/assets/images/team-and-partners/wool/rosarios.avif';
 import { EDITION_TITLE_OPTIONS } from '@/configs/fairEditionConfig';
 
 const LayoutWithActiveOrganizer = styled.div`
