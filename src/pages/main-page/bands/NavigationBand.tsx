@@ -26,7 +26,7 @@ const NavigationItems = styled(RowLayout)`
   row-gap: ${RedesignSpacings.md};
 `;
 
-const IconButton = styled(Button)`
+const NavigationItem = styled(Button)`
   max-width: 100px;
   color: ${TextColors.accent};
   text-align: center;
@@ -70,39 +70,39 @@ export const NavigationBand = ({ id }: NavigationBandProps) => {
         </Typography>
       </InfoSectionWrapper>
 
-      <NavigationItems $wide $justify="center" $gap="xxxl">
+      <NavigationItems $wide $justify="center" $align="flex-start" $gap="xxxl">
         {TicketsToggles.enabled ? (
-          <IconButton as="a" href={TICKETS_URL} target="_blank" rel="noopener noreferrer">
+          <NavigationItem as="a" href={TICKETS_URL} target="_blank" rel="noopener noreferrer">
             {ticketContent}
-          </IconButton>
+          </NavigationItem>
         ) : (
-          <IconButton disabled>{ticketContent}</IconButton>
+          <NavigationItem disabled>{ticketContent}</NavigationItem>
         )}
 
         {BandsToggles.vendorsEnabled && (
-          <IconButton as="a" href="/home#vendors">
+          <NavigationItem as="a" href="/home#vendors">
             <Icon $size="xl" $zIndex={0} $src={storeIconUrl} />
             <Typography $size="sm">{t('vendors')}</Typography>
-          </IconButton>
+          </NavigationItem>
         )}
 
-        <IconButton as="a" href="/home#location">
+        <NavigationItem as="a" href="/home#location">
           <Icon $size="xl" $zIndex={0} $src={redMapMarkerIconUrl} />
           <Typography $size="sm">{t('location.whereToFindUs')}</Typography>
-        </IconButton>
+        </NavigationItem>
 
         {BandsToggles.hallMapEnabled && (
-          <IconButton as="a" href="/hall" target="_blank" rel="noopener noreferrer">
+          <NavigationItem as="a" href="/hall" target="_blank" rel="noopener noreferrer">
             <Icon $size="xl" $zIndex={0} $src={mapIcon} />
             <Typography $size="sm">{t('hallMap.title')}</Typography>
-          </IconButton>
+          </NavigationItem>
         )}
 
         {BandsToggles.foodEnabled && (
-          <IconButton as="a" href="/home#food">
+          <NavigationItem as="a" href="/home#food">
             <Icon $size="xl" $zIndex={0} $src={hamburgerIconUrl} />
             <Typography $size="sm">{t('whereToEat')}</Typography>
-          </IconButton>
+          </NavigationItem>
         )}
       </NavigationItems>
     </Band.NarrowColumn>
