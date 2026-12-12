@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link as RouterLink, LinkProps, useNavigate } from 'react-router';
 import styled, { css } from 'styled-components';
-import yarnSvgUrl from '@/assets/images/skein3.svg';
+import yarnSvgUrl from '@/assets/images/yarnmark/skein3.svg';
 import { Radius } from '@/styles/cards';
 import { FontSize } from '@/styles/font-size';
 import { TextColors } from '@/styles/theme';
