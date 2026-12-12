@@ -25,7 +25,7 @@ const Content = styled(FlexColumnLayout)`
 `;
 
 const MiddleSection = styled(FlexColumnLayout)`
-  padding: ${RedesignSpacings.xl} ${RedesignSpacings.md} ${RedesignSpacings.md} ${RedesignSpacings.md};
+  padding: ${RedesignSpacings.xl} ${RedesignSpacings.md} ${RedesignSpacings.xs} ${RedesignSpacings.md};
 `;
 
 const SignatureSection = styled(FlexColumnLayout)`
@@ -36,7 +36,6 @@ const SignatureSection = styled(FlexColumnLayout)`
 const BottomSection = styled(RowLayout)`
   width: 100%;
   align-items: flex-end;
-  margin-top: -${RedesignSpacings.sm};
 `;
 
 export const InvitationCard = () => {
@@ -73,7 +72,7 @@ export const InvitationCard = () => {
             </Typography>
           </SignatureSection>
 
-          <Picture picture={yarnmarkLogoPictureConfig} alt="yarnmark_logo" width={156} height={212} />
+          <Picture picture={yarnmarkLogoPictureConfig} alt={t('welcomeBand.logoAlt')} width={156} height={212} />
         </BottomSection>
       </Content>
     </SlantedCornersBox>

@@ -123,11 +123,11 @@ export const en: TranslationsShape = {
     },
     welcomeBand: {
       invitation: 'We heartily invite you for {{edition}} edition of yarn fair in capital of Malopolska!',
-      // when: '26/04/2025r at 10:00 AM - 5:00 PM',
       when: '{{date, datetime(dateStyle: long)}}',
       where: 'Hala 100-lecia KS Cracovia',
       haveFun: 'We wish you successful hunting and great fun!',
-      seeYou: 'See ya all!'
+      seeYou: 'See ya all!',
+      logoAlt: 'Krakoski Yarnmark logo'
     },
     navigationBand: {
       anotherEdition: 'The next edition of the Wool Fair in Cracow is ahead of us!',

@@ -71,11 +71,11 @@ export const pl = {
     whereToEat: 'Gdzie zjeść?',
     welcomeBand: {
       invitation: 'Serdecznie zapraszamy na {{edition}} edycję targów włóczki w stolicy Małopolski!',
-      // when: '26/04/2025r w godz. 10:00 - 17:00',
       when: '{{date, datetime}}',
       where: 'Hala 100-lecia KS Cracovia',
       haveFun: 'Życzymy udanych łowów i świetnej zabawy!',
-      seeYou: 'Do zobaczenia!'
+      seeYou: 'Do zobaczenia!',
+      logoAlt: 'Logo Krakoskiego Yarnmarku'
     },
     navigationBand: {
       anotherEdition: 'Przed nami kolejna edycja targów pod Wawelem!',
