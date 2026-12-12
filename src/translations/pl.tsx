@@ -70,12 +70,12 @@ export const pl = {
     },
     whereToEat: 'Gdzie zjeść?',
     welcomeBand: {
-      invitation: 'Serdecznie zapraszamy na IV edycję targów włóczki w stolicy Małopolski!',
-      // when: '26/04/2025r w godz. 10:00 - 17:00',
+      invitation: 'Serdecznie zapraszamy na {{edition}} edycję targów włóczki w stolicy Małopolski!',
       when: '{{date, datetime}}',
       where: 'Hala 100-lecia KS Cracovia',
       haveFun: 'Życzymy udanych łowów i świetnej zabawy!',
-      seeYou: 'Do zobaczenia!'
+      seeYou: 'Do zobaczenia!',
+      logoAlt: 'Logo Krakoskiego Yarnmarku'
     },
     navigationBand: {
       anotherEdition: 'Przed nami kolejna edycja targów pod Wawelem!',
@@ -250,7 +250,7 @@ export const pl = {
       title: 'Informacje dla wystawców 2027',
       seeStatue: 'Regulamin sprzedaży stoisk:',
       here: 'Tutaj',
-      invitation: 'Serdecznie Was zapraszamy do wzięcia udziału w IV edycji Krakoskiego Yarnmarku!',
+      invitation: 'Serdecznie Was zapraszamy do wzięcia udziału w {{edition}} edycji Krakoskiego Yarnmarku!',
       organisationInfo: 'Poniżej kilka informacji organizacyjnych dla Was.',
       hallInfo: {
         title: 'Hala',

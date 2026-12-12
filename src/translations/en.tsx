@@ -122,12 +122,12 @@ export const en: TranslationsShape = {
       taken: 'Reserved'
     },
     welcomeBand: {
-      invitation: 'We heartily invite you for IV edition of yarn fair in capital of Malopolska!',
-      // when: '26/04/2025r at 10:00 AM - 5:00 PM',
+      invitation: 'We heartily invite you for {{edition}} edition of yarn fair in capital of Malopolska!',
       when: '{{date, datetime(dateStyle: long)}}',
       where: 'Hala 100-lecia KS Cracovia',
       haveFun: 'We wish you successful hunting and great fun!',
-      seeYou: 'See ya all!'
+      seeYou: 'See ya all!',
+      logoAlt: 'Krakoski Yarnmark logo'
     },
     navigationBand: {
       anotherEdition: 'The next edition of the Wool Fair in Cracow is ahead of us!',
@@ -251,7 +251,7 @@ export const en: TranslationsShape = {
       title: 'Information for vendors 2027',
       seeStatue: 'Terms and Conditions for the sale of vendors stands:',
       here: 'Here',
-      invitation: 'We heartily invite you to participate in IV edition of Krakoski Yarnmark!',
+      invitation: 'We heartily invite you to participate in {{edition}} edition of Krakoski Yarnmark!',
       organisationInfo: 'Below a bit of organisational information for you.',
       hallInfo: {
         title: 'Hall',

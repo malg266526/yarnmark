@@ -10,6 +10,7 @@ import { FlexColumnLayout } from '@/components/FlexColumnLayout';
 import { BandTitle } from '@/components/bands/BandTitle';
 import { Band } from '@/components/bands/Band';
 import { WoolPicture } from '@/components/WoolPicture';
+import { UPCOMING_EDITION_NUMERAL } from '@/configs/fairEditionConfig';
 import { PageContent } from '@/components/PageContent';
 import styled from 'styled-components';
 import { ScreenSize } from '@/styles/screeen-size';
@@ -47,7 +48,9 @@ export const ForVendorsPage = () => {
             <FlexColumnLayout $align="flex-start" $padding="none" $gap="sm">
               <BandTitle>{t('infoForVendorsPage.title')}</BandTitle>
 
-              <Typography $size="sm">{t('infoForVendorsPage.invitation')}</Typography>
+              <Typography $size="sm">
+                {t('infoForVendorsPage.invitation', { edition: UPCOMING_EDITION_NUMERAL })}
+              </Typography>
               <Typography $size="sm">{t('infoForVendorsPage.organisationInfo')}</Typography>
             </FlexColumnLayout>
           </SlantedCornersBox>

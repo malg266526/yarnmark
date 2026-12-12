@@ -4,29 +4,29 @@ Strona działa w jednym z dwóch trybów, ustawianych w `src/configs/fairEdition
 
 | Tryb      | Kiedy                                                              | Checklista                                                   |
 | --------- | ------------------------------------------------------------------ | ------------------------------------------------------------ |
-| `dormant` | Po targach. Yarnmark „śpi” i przygotowuje kolejną edycję           | [edition-rollover-dormant.md](./edition-rollover-dormant.md) |
+| `archive` | Po targach. Yarnmark „śpi” i przygotowuje kolejną edycję           | [edition-rollover-archive.md](./edition-rollover-archive.md) |
 | `active`  | Spływają dane nowej edycji: wystawcy, warsztaty, bilety, partnerzy | [edition-rollover-active.md](./edition-rollover-active.md)   |
 
-Roczny cykl: targi → `dormant` → (nowe dane) → `active` → targi → `dormant` → …
+Roczny cykl: targi → `archive` → (nowe dane) → `active` → targi → `archive` → …
 
 ## Co zmienia sam tryb
 
 Przełączenie `FairEdition.mode` automatycznie zmienia tylko tytuły archiwalne:
 
-| Tytuł                       | `dormant`                  | `active`              |
+| Tytuł                       | `archive`                  | `active`              |
 | --------------------------- | -------------------------- | --------------------- |
 | Wystawcy (band, nawigacja)  | „Wystawcy 2026”            | „Wystawcy”            |
 | Warsztaty (desktop, mobile) | „Warsztaty 2026”           | „Warsztaty”           |
 | Patroni medialni            | „PATRONI MEDIALNI 2026”    | „PATRONI MEDIALNI”    |
 | Partnerzy włóczkowi         | „PARTNERZY WŁÓCZKOWI 2026” | „PARTNERZY WŁÓCZKOWI” |
 
-Rok pochodzi z `FairEdition.pastEditionYear`. Mechanizm: w trybie `dormant` wywołania dostają `EDITION_TITLE_OPTIONS` = `{ context: 'archive', year }`, więc i18next wybiera klucz z sufiksem `_archive` (np. `vendors_archive: 'Wystawcy {{year}}'`). W trybie `active` używany jest klucz podstawowy (`vendors: 'Wystawcy'`). Nowy tytuł archiwalny = para kluczy w `pl.tsx` i `en.tsx` + wywołanie `t('klucz', EDITION_TITLE_OPTIONS)`.
+Rok pochodzi z `FairEdition.pastEditionYear`. Mechanizm: w trybie `archive` wywołania dostają `EDITION_TITLE_OPTIONS` = `{ context: 'archive', year }`, więc i18next wybiera klucz z sufiksem `_archive` (np. `vendors_archive: 'Wystawcy {{year}}'`). W trybie `active` używany jest klucz podstawowy (`vendors: 'Wystawcy'`). Nowy tytuł archiwalny = para kluczy w `pl.tsx` i `en.tsx` + wywołanie `t('klucz', EDITION_TITLE_OPTIONS)`.
 
 Bandy i sprzedaż **nie** przełączają się same z trybem. W trybie `active` dane spływają stopniowo, więc każdą rzecz włącza się osobno w `src/configs/toggles.ts`, kiedy jej treść jest gotowa.
 
 ## Przełączniki (`src/configs/toggles.ts`)
 
-| Przełącznik                             | Co steruje                                                                        | `dormant` | `active`                        |
+| Przełącznik                             | Co steruje                                                                        | `archive` | `active`                        |
 | --------------------------------------- | --------------------------------------------------------------------------------- | --------- | ------------------------------- |
 | `TicketsToggles.enabled`                | „Kup bilet” (desktop, nawigacja, mobile), cena na bilecie, opis w bandzie biletów | `false`   | `true` od startu sprzedaży      |
 | `BandsToggles.vendorsEnabled`           | Band wystawców, przycisk w nawigacji, link w menu                                 | `true`    | `true` po ogłoszeniu listy      |
@@ -38,7 +38,7 @@ Bandy i sprzedaż **nie** przełączają się same z trybem. W trybie `active` d
 
 ## Skrypt `npm run edition:check`
 
-Wypisuje wszystkie daty i lata wpisane w kodzie na sztywno (`plik:linia`), z pominięciem komentarzy, testów, mocków i pozycji z allowlisty (`src/edition/editionCheckAllowlist.ts`). Uruchom go przed i po przejściu checklisty – na końcu powinny zostać tylko treści, które celowo dotyczą konkretnej edycji.
+Wypisuje wszystkie daty i lata wpisane w kodzie na sztywno (`plik:linia`), z pominięciem komentarzy, testów, mocków i pozycji z allowlisty (`src/configs/editionCheckAllowlist.ts`). Uruchom go przed i po przejściu checklisty – na końcu powinny zostać tylko treści, które celowo dotyczą konkretnej edycji.
 
 ## Zasady
 

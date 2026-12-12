@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
-import { findEditionMarkers, type EditionMarker } from '../src/edition/editionCheckUtils.ts';
-import { EDITION_CHECK_ALLOWLIST } from '../src/edition/editionCheckAllowlist.ts';
+import { type EditionMarker, findEditionMarkers } from '@/utils/editionCheckUtils.ts';
+import { EDITION_CHECK_ALLOWLIST } from '@/configs/editionCheckAllowlist.ts';
 
 const ROOT_DIR = process.cwd();
 const SOURCE_DIR = join(ROOT_DIR, 'src');
@@ -12,7 +12,7 @@ const EXCLUDED_PATH_FRAGMENTS = [
   'Mock',
   'Fixture',
   '.styled.',
-  'src/edition/',
+  'editionCheck',
   'fairEditionConfig'
 ];
 
