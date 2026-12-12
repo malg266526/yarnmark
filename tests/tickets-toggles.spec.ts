@@ -33,6 +33,32 @@ test('hides ticket price when tickets are disabled', async ({ page, setToggles }
   await expect(page.getByText('32 zł', { exact: true })).toHaveCount(0);
 });
 
+test('shows promo price next to crossed out regular price when promo is enabled', async ({
+  page,
+  setToggles,
+  setTicketPrices
+}) => {
+  await setToggles({ tickets: { enabled: true } });
+  await setTicketPrices({ promoEnabled: true });
+
+  await page.goto('/home');
+
+  await expect(page.getByText('28 zł', { exact: true })).toBeVisible();
+  await expect(page.getByText('32 zł', { exact: true })).toHaveCSS('text-decoration-line', 'line-through');
+  await expect(page.getByText('Promo price until the end of February', { exact: true })).toBeVisible();
+});
+
+test('shows only regular price when promo is disabled', async ({ page, setToggles, setTicketPrices }) => {
+  await setToggles({ tickets: { enabled: true } });
+  await setTicketPrices({ promoEnabled: false });
+
+  await page.goto('/home');
+
+  await expect(page.getByText('32 zł', { exact: true })).toHaveCSS('text-decoration-line', 'none');
+  await expect(page.getByText('28 zł', { exact: true })).toHaveCount(0);
+  await expect(page.getByText('Promo price until the end of February', { exact: true })).toHaveCount(0);
+});
+
 test('shows where to buy tickets when tickets are enabled', async ({ page, isMobile, setToggles }) => {
   test.skip(isMobile, 'the ticket band is rendered on desktop only');
 

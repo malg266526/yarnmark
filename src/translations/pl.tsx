@@ -54,7 +54,8 @@ export const pl = {
       availableSoon: 'Start 14.02 9:00',
       currentlyUnavailable:
         'Już szykujemy kolejną edycję! Bilety wkrótce, a o starcie sprzedaży damy znać na naszym <0>Instagramie</0>.',
-      promoPrice: 'cena promocyjna do końca lutego'
+      promoPrice: 'cena promocyjna do końca lutego',
+      priceAmount: '{{price}} zł'
     },
     location: {
       findUsOnMaps: 'Znajdź nas za pomocą <0>Google Maps</0>',

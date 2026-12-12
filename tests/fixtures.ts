@@ -1,9 +1,11 @@
 import { type BrowserContext, type Page, test as base } from '@playwright/test';
 import { ApplicationPage } from './application-page.ts';
 import { BandsToggles, TicketsToggles } from '@/configs/toggles.ts';
+import { TicketPrices } from '@/pages/main-page/bands/ticket/ticketsConfig.ts';
 
 const LANGUAGE_STORAGE_KEY = 'language';
 const TOGGLES_FILE = '**/src/configs/toggles.ts*';
+const TICKETS_CONFIG_FILE = '**/src/pages/main-page/bands/ticket/ticketsConfig.ts*';
 
 type OpenStatutes = (browserLanguage: string, savedLanguage?: string) => Promise<Page>;
 type ChangedToggles = {
@@ -11,10 +13,15 @@ type ChangedToggles = {
   tickets?: Partial<typeof TicketsToggles>;
 };
 type SetToggles = (changedToggles: ChangedToggles) => Promise<void>;
+type SetTicketPrices = (changedPrices: Partial<typeof TicketPrices>) => Promise<void>;
 
 const createTogglesFile = (bandsToggles: typeof BandsToggles, ticketsToggles: typeof TicketsToggles) => `
   export const TicketsToggles = ${JSON.stringify(ticketsToggles)};
   export const BandsToggles = ${JSON.stringify(bandsToggles)};
+`;
+
+const createTicketsConfigFile = (ticketPrices: typeof TicketPrices) => `
+  export const TicketPrices = ${JSON.stringify(ticketPrices)};
 `;
 
 export const test = base.extend<{
@@ -22,6 +29,7 @@ export const test = base.extend<{
   application: ApplicationPage;
   openStatutes: OpenStatutes;
   setToggles: SetToggles;
+  setTicketPrices: SetTicketPrices;
 }>({
   submitted: async ({ page }, provide) => {
     const submitted: unknown[] = [];
@@ -79,6 +87,16 @@ export const test = base.extend<{
 
       await page.route(TOGGLES_FILE, (route) =>
         route.fulfill({ contentType: 'text/javascript', body: createTogglesFile(bandsToggles, ticketsToggles) })
+      );
+    });
+  },
+
+  setTicketPrices: async ({ page }, provide) => {
+    await provide(async (changedPrices) => {
+      const ticketPrices = { ...TicketPrices, ...changedPrices };
+
+      await page.route(TICKETS_CONFIG_FILE, (route) =>
+        route.fulfill({ contentType: 'text/javascript', body: createTicketsConfigFile(ticketPrices) })
       );
     });
   }
