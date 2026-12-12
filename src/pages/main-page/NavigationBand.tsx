@@ -73,11 +73,6 @@ export const NavigationBand = ({ id }: NavigationBandProps) => {
           <Typography $size="sm">{t('location.whereToFindUs')}</Typography>
         </IconButton>
 
-        {/*<IconButton onClick={() => (window.location.href = '/home#cruise')}>*/}
-        {/*  <Icon size="xl" zIndex={0} src={shipIconUrl} />*/}
-        {/*  <Typography size="sm">{t('tickets.cruise')}</Typography>*/}
-        {/*</IconButton>*/}
-
         {BandsToggles.hallMapEnabled && (
           <IconButton onClick={() => window.open('/hall')}>
             <Icon $size="xl" $zIndex={0} $src={mapIcon} />

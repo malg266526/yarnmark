@@ -81,8 +81,6 @@ export const pl = {
       anotherEdition: 'Przed nami kolejna edycja targów pod Wawelem!',
       knittingSaturday: 'Chodźże spędzić z nami dziewiarską sobotę w grodzie Kraka!',
       linksBelow: 'Poniżej znajdziecie kilka linków, które pomogą Wam zaplanować swój czas w naszym pięknym mieście.',
-      checkTheVendors: 'Sprawdź z jakimi wystawcami się spotkasz.',
-      //when: '26/04/2025r. o godz. 10:00'
       when: '{{date, datetime}}'
     },
     previousEdition: {
