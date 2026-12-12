@@ -1,6 +1,6 @@
 import { InvitationCardWrapper } from './MainPage.styled';
 import { PageContent } from '@/components/PageContent';
-import { NavigationBand } from './NavigationBand';
+import { NavigationBand } from './bands/NavigationBand';
 import { Header } from '../menu/Header';
 import { LastEditionBand } from './bands/LastEditionBand';
 import { InvitationCard } from './InvitationCard';

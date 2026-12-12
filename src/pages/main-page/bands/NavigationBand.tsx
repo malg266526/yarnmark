@@ -1,6 +1,6 @@
 import { BackgroundColors, GrayScale, TextColors } from '@/styles/theme';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
-import { Icon, sizeToIconWidth } from '@/components/Icon';
+import { Icon } from '@/components/Icon';
 import styled from 'styled-components';
 import { Typography } from '@/components/Typography';
 import { RedesignSpacings } from '@/styles/spacings';
@@ -9,9 +9,9 @@ import redMapMarkerIconUrl from '@/assets/figmaIcons/red_map_marker_icon.svg';
 import blueTicketsIconUrl from '@/assets/figmaIcons/blue_tickets_icon.svg';
 import storeIconUrl from '@/assets/figmaIcons/store_icon.svg';
 import { Button } from '@/components/Button';
-import { Icon as IconifyIcon } from '@iconify/react';
 import { Band } from '@/components/bands/Band';
 import mapIcon from '@/assets/figmaIcons/map_icon.svg';
+import hamburgerIconUrl from '@/assets/figmaIcons/hamburger_icon.svg';
 import { BandsToggles, TicketsToggles } from '@/configs/toggles';
 import { TICKETS_URL } from '@/configs/contacts';
 
@@ -97,7 +97,7 @@ export const NavigationBand = ({ id }: NavigationBandProps) => {
 
         {BandsToggles.foodEnabled && (
           <IconButton as="a" href="/home#food">
-            <IconifyIcon icon="fxemoji:hamburger" width={sizeToIconWidth['xl']}></IconifyIcon>
+            <Icon $size="xl" $zIndex={0} $src={hamburgerIconUrl} />
             <Typography $size="sm">{t('whereToEat')}</Typography>
           </IconButton>
         )}
