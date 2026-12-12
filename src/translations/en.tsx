@@ -130,11 +130,9 @@ export const en: TranslationsShape = {
       logoAlt: 'Krakoski Yarnmark logo'
     },
     navigationBand: {
-      anotherEdition: 'The next edition of the Wool Fair in Cracow is ahead of us!',
+      anotherEdition: 'The next edition of the Wool Fair in Krakow is ahead of us!',
       knittingSaturday: 'Come spend your knitting Saturday with us in the city of Krakow!',
-      linksBelow: 'Below you will find few links that will help you plan your time in our beautiful city:',
-      checkTheVendors: 'Check which vendors you will meet',
-      // when: '26/04/2025r at 10:00 AM',
+      linksBelow: 'Below you will find a few links that will help you plan your time in our beautiful city.',
       when: '{{date, datetime(dateStyle: long)}}'
     },
     previousEdition: {

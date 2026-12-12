@@ -124,7 +124,7 @@ test('shows team and partners band when it is enabled', async ({ page, setToggle
 
   await page.goto('/home');
 
-  await expect(page.locator('#team-and-partners')).toBeVisible();
+  await expect(page.locator('#teamAndPartners')).toBeVisible();
 });
 
 test('hides team and partners band when it is disabled', async ({ page, setToggles }) => {
@@ -133,5 +133,5 @@ test('hides team and partners band when it is disabled', async ({ page, setToggl
   await page.goto('/home');
 
   await expect(page.locator('#patterns')).toBeVisible();
-  await expect(page.locator('#team-and-partners')).toHaveCount(0);
+  await expect(page.locator('#teamAndPartners')).toHaveCount(0);
 });

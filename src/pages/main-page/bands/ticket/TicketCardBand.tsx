@@ -55,12 +55,16 @@ const TicketOrderTypography = styled(Typography)`
   line-height: ${RedesignSpacings.lg};
 `;
 
-export const TicketCardBand = () => {
+interface TicketCardBandProps {
+  id: string;
+}
+
+export const TicketCardBand = ({ id }: TicketCardBandProps) => {
   const t = useTypedTranslation();
   const isTablet = useTablet();
 
   return (
-    <Band.NarrowColumn id="ticketBand" color="white" gap="sm" padding={isTablet ? 'lg' : 'xxl'}>
+    <Band.NarrowColumn id={id} color="white" gap="sm" padding={isTablet ? 'lg' : 'xxl'}>
       <Band.Title>{t('tickets.yarnmarkTickets')}</Band.Title>
 
       <Content>
