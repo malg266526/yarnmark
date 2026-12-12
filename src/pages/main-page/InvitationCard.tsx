@@ -11,7 +11,8 @@ import { ScreenSize } from '@/styles/screeen-size';
 import { Radius } from '@/styles/cards';
 import { Band } from '@/components/bands/Band';
 import { yarnmarkLogoPictureConfig } from '@/assets/yarnmarkLogoPictureConfig';
-import { FairEdition } from '@/configs/fairEditionConfig';
+import { FairEdition, UPCOMING_EDITION_NUMERAL } from '@/configs/fairEditionConfig';
+import { FAIR_CITY, FAIR_NAME, ORGANIZERS } from '@/configs/brand';
 
 const Content = styled(FlexColumnLayout)`
   padding: ${RedesignSpacings.xl} ${RedesignSpacings.xxs} 0 ${RedesignSpacings.xxs};
@@ -44,10 +45,10 @@ export const InvitationCard = () => {
   return (
     <SlantedCornersBox overflowSize="10px" width="400px" padding="none">
       <Content $gap="none">
-        <Band.Title>Krakoski Yarnmark</Band.Title>
+        <Band.Title>{FAIR_NAME}</Band.Title>
 
         <MiddleSection $gap="md">
-          <Typography $size="sm">{t('welcomeBand.invitation')}</Typography>
+          <Typography $size="sm">{t('welcomeBand.invitation', { edition: UPCOMING_EDITION_NUMERAL })}</Typography>
 
           <FlexColumnLayout $gap="xs" $padding="none">
             <Typography $size="sm" $weight="bold">
@@ -57,7 +58,7 @@ export const InvitationCard = () => {
               {t('welcomeBand.where')}
             </Typography>
             <Typography $size="sm" $weight="bold">
-              Kraków
+              {FAIR_CITY}
             </Typography>
           </FlexColumnLayout>
 
@@ -68,7 +69,7 @@ export const InvitationCard = () => {
           <SignatureSection $align="flex-start" $gap="sm" $padding="none">
             <Typography $size="sm">{t('welcomeBand.seeYou')}</Typography>
             <Typography $size="sm">
-              DziergamyNaPolu <br /> & Włóczykijki
+              {ORGANIZERS[0]} <br /> & {ORGANIZERS[1]}
             </Typography>
           </SignatureSection>
 

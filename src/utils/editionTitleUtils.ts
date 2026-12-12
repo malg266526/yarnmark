@@ -1,8 +1,8 @@
-export type FairEditionMode = 'active' | 'archive';
+import type { FairEditionMode } from '../configs/fairEditionConfig.ts';
 
-export const ARCHIVE_TITLE_CONTEXT = 'archive';
+const ARCHIVE_TITLE_CONTEXT = 'archive';
 
-export type EditionTitleOptions = {
+type EditionTitleOptions = {
   context?: typeof ARCHIVE_TITLE_CONTEXT;
   year?: number;
 };

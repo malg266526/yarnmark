@@ -38,7 +38,7 @@ Bandy i sprzedaż **nie** przełączają się same z trybem. W trybie `active` d
 
 ## Skrypt `npm run edition:check`
 
-Wypisuje wszystkie daty i lata wpisane w kodzie na sztywno (`plik:linia`), z pominięciem komentarzy, testów, mocków i pozycji z allowlisty (`src/edition/editionCheckAllowlist.ts`). Uruchom go przed i po przejściu checklisty – na końcu powinny zostać tylko treści, które celowo dotyczą konkretnej edycji.
+Wypisuje wszystkie daty i lata wpisane w kodzie na sztywno (`plik:linia`), z pominięciem komentarzy, testów, mocków i pozycji z allowlisty (`src/configs/editionCheckAllowlist.ts`). Uruchom go przed i po przejściu checklisty – na końcu powinny zostać tylko treści, które celowo dotyczą konkretnej edycji.
 
 ## Zasady
 
