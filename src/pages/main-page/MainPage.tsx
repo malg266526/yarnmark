@@ -49,7 +49,7 @@ export const MainPage = () => {
 
       {isPhone ? (
         <>
-          <InvitationCard />
+          <InvitationCard id="invitationCard" />
           <CoreInfoBand id="coreInfo" />
 
           <Band.CenteredColumn color={BackgroundColors.ticketBand} id="TicketBand" size="lg" padding="lg">

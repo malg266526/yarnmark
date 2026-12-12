@@ -187,6 +187,7 @@ const PaperCard = styled.div<{
 `;
 
 export interface SlantingFrameBoxProps extends Partial<RootProps> {
+  id?: string;
   width?: FrameWidth;
   height?: FrameWidth;
   children?: React.ReactNode;
@@ -196,6 +197,7 @@ export interface SlantingFrameBoxProps extends Partial<RootProps> {
 }
 
 export const SlantedCornersBox = ({
+  id,
   children,
   overflowLength = '30%',
   overflowSize = '3px',
@@ -205,7 +207,7 @@ export const SlantedCornersBox = ({
   padding,
   gap
 }: SlantingFrameBoxProps) => (
-  <Root>
+  <Root id={id}>
     <AnimationFrame $overflowLength={overflowLength} $overflowSize={overflowSize} $marginTop={marginTop}>
       <PaperCard $width={width} $height={height} $padding={padding} $gap={gap}>
         {children}

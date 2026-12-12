@@ -38,11 +38,15 @@ const BottomSection = styled(RowLayout)`
   align-items: flex-end;
 `;
 
-export const InvitationCard = () => {
+interface InvitationCardProps {
+  id?: string;
+}
+
+export const InvitationCard = ({ id }: InvitationCardProps) => {
   const t = useTypedTranslation();
 
   return (
-    <SlantedCornersBox overflowSize="10px" width="400px" padding="none">
+    <SlantedCornersBox id={id} overflowSize="10px" width="400px" padding="none">
       <Content $gap="none">
         <Band.Title>{FAIR_NAME}</Band.Title>
 
