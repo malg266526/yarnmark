@@ -222,7 +222,11 @@ const WOOL_PATRONS = [
 
 const organizerSlugs = ['ewa', 'karo', 'malgo', 'dagmara', 'justyna'] as readonly OrganizerSlug[];
 
-export const TeamAndPartnersBand = () => {
+interface TeamAndPartnersBandProps {
+  id: string;
+}
+
+export const TeamAndPartnersBand = ({ id }: TeamAndPartnersBandProps) => {
   const t = useTypedTranslation();
   const isPhone = usePhone();
   const detailRef = useRef<HTMLDivElement | null>(null);
@@ -243,12 +247,7 @@ export const TeamAndPartnersBand = () => {
   );
 
   return (
-    <Band.CenteredColumn
-      id="team-and-partners"
-      size="md"
-      color={BackgroundColors.card}
-      padding={isPhone ? 'lg' : 'xxxl'}
-    >
+    <Band.CenteredColumn id={id} size="md" color={BackgroundColors.card} padding={isPhone ? 'lg' : 'xxxl'}>
       <Band.Title>{t('teamAndPartners.title')}</Band.Title>
 
       <LayoutWithActiveOrganizer>

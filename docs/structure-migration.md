@@ -57,12 +57,12 @@ Strefa przeznaczona wyłącznie dla zespołu organizacyjnego targów. Wymaga zal
 
 Menu nawigacyjne na stronie głównej odwołuje się do sekcji zawartych w komponentach strony głównej:
 
-- `#mainInfoButtons` – Główne przyciski akcji (np. Kup bilet, Zostań wystawcą)
+- `#navigation` – Główne przyciski akcji (np. Kup bilet, Zostań wystawcą)
 - `#workshops` – Warsztaty i harmonogram zajęć
 - `#vendors` – Lista potwierdzonych wystawców
 - `#after` – Strefa After Party / Wydarzenia towarzyszące
 - `#patterns` – Darmowe i komercyjne wzory włóczkowe
-- `#team-and-partners` – Zespół organizacyjny i partnerzy
+- `#teamAndPartners` – Zespół organizacyjny i partnerzy
 - `#lastEdition` – Fotorelacja i podsumowanie poprzedniej edycji
 - `#food` – Strefa gastronomiczna (Food Trucki)
 - `#footer` – Stopka z danymi kontaktowymi i linkami prawnymi

@@ -68,7 +68,7 @@ test('enables tickets button in navigation band when tickets are enabled', async
 
   await page.goto('/home');
 
-  await expect(page.getByRole('button', { name: 'go to tickets' })).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'Yarnmark ticket', exact: true })).toBeEnabled();
 });
 
 test('disables tickets button in navigation band when tickets are disabled', async ({ page, isMobile, setToggles }) => {
@@ -78,7 +78,7 @@ test('disables tickets button in navigation band when tickets are disabled', asy
 
   await page.goto('/home');
 
-  await expect(page.getByRole('button', { name: 'go to tickets' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Yarnmark ticket', exact: true })).toBeDisabled();
 });
 
 test('enables entrance tickets in menu when tickets are enabled', async ({ page, isMobile, setToggles }) => {

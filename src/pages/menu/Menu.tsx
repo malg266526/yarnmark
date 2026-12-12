@@ -217,7 +217,7 @@ export const Menu = ({ isVisible, closeMenu }: UpgradedMenuProps) => {
       </Section>
 
       <Section $isOpen={isMenuExpanded} id="links_section">
-        <MenuItem href="/home#mainInfoButtons" $isOpen={isMenuExpanded} aria-label={t('menu.whatAndWhere')}>
+        <MenuItem href="/home#navigation" $isOpen={isMenuExpanded} aria-label={t('menu.whatAndWhere')}>
           <Icon $size="sm" $zIndex={0} $src={infoIcon} />
           {isMenuExpanded && <Typography $size="sm"> {t('menu.whatAndWhere')}</Typography>}
         </MenuItem>
@@ -286,7 +286,7 @@ export const Menu = ({ isVisible, closeMenu }: UpgradedMenuProps) => {
 
         {BandsToggles.teamAndPartnersEnabled && (
           <MenuItem
-            href="/home#team-and-partners"
+            href="/home#teamAndPartners"
             $isOpen={isMenuExpanded}
             aria-label={t('menu.teamAndPartners')}
             onClick={closeMenu}

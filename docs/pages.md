@@ -24,12 +24,12 @@ Legacy paths `/editor`, `/vendor-form`, `/admin/vendor-form` and `/info-for-vend
 
 The main navigation menu also includes links to specific sections on the `/home` page:
 
-- `#mainInfoButtons`
+- `#navigation`
 - `#workshops`
 - `#vendors`
 - `#after`
 - `#patterns`
-- `#team-and-partners`
+- `#teamAndPartners`
 - `#lastEdition`
 - `#food`
 - `#footer`

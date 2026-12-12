@@ -13,6 +13,7 @@ import { Icon as IconifyIcon } from '@iconify/react';
 import { Band } from '@/components/bands/Band';
 import mapIcon from '@/assets/figmaIcons/map_icon.svg';
 import { BandsToggles, TicketsToggles } from '@/configs/toggles';
+import { TICKETS_URL } from '@/configs/contacts';
 
 const InfoSectionWrapper = styled.div`
   position: relative;
@@ -26,13 +27,21 @@ const IconButton = styled(Button)`
   max-width: 100px;
   color: ${TextColors.accent};
   text-align: center;
+
+  &:disabled {
+    cursor: not-allowed;
+  }
 `;
 
-export const NavigationBand = () => {
+interface NavigationBandProps {
+  id: string;
+}
+
+export const NavigationBand = ({ id }: NavigationBandProps) => {
   const t = useTypedTranslation();
 
   return (
-    <Band.NarrowColumn id="mainInfoButtons" size="sm" gap="md" padding="lg" color={BackgroundColors.navigationBand}>
+    <Band.NarrowColumn id={id} size="sm" gap="md" padding="lg" color={BackgroundColors.navigationBand}>
       <InfoSectionWrapper>
         <Typography $size="xl">{t('navigationBand.anotherEdition')}</Typography>
 
@@ -45,24 +54,19 @@ export const NavigationBand = () => {
       </InfoSectionWrapper>
 
       <RowLayout $wide $justify="center" $gap="xxxl">
-        <IconButton
-          onClick={() => window.open('https://wloczykijki.pl/pl/c/Krakoski-Yarnmark-bilety/357', '_blank')}
-          aria-label="go to tickets"
-          disabled={!TicketsToggles.enabled}
-          style={{ cursor: 'not-allowed' }}
-        >
+        <IconButton onClick={() => window.open(TICKETS_URL, '_blank')} disabled={!TicketsToggles.enabled}>
           <Icon $size="xl" $zIndex={0} $src={blueTicketsIconUrl} />
           <Typography $size="sm">{t('tickets.yarnmarkTicket')}</Typography>
         </IconButton>
 
         {BandsToggles.vendorsEnabled && (
-          <IconButton onClick={() => (window.location.href = '/home#vendors')} aria-label="go to vendors">
+          <IconButton onClick={() => (window.location.href = '/home#vendors')}>
             <Icon $size="xl" $zIndex={0} $src={storeIconUrl} />
             <Typography $size="sm">{t('vendors')}</Typography>
           </IconButton>
         )}
 
-        <IconButton onClick={() => (window.location.href = '/home#location')} aria-label="go to location">
+        <IconButton onClick={() => (window.location.href = '/home#location')}>
           <Icon $size="xl" $zIndex={0} $src={redMapMarkerIconUrl} />
           <Typography $size="sm">{t('location.whereToFindUs')}</Typography>
         </IconButton>

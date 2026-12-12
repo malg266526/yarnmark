@@ -39,7 +39,7 @@ export const MainPage = () => {
           <InvitationCard id="invitationCard" />
           <CoreInfoBand id="coreInfo" />
 
-          <Band.CenteredColumn color={BackgroundColors.ticketBand} id="TicketBand" size="lg" padding="lg">
+          <Band.CenteredColumn color={BackgroundColors.ticketBand} id="tickets" size="lg" padding="lg">
             <TicketCard />
           </Band.CenteredColumn>
 
@@ -76,7 +76,7 @@ export const MainPage = () => {
 
           {BandsToggles.foodEnabled && <FoodBand id="food" />}
 
-          {BandsToggles.teamAndPartnersEnabled && <TeamAndPartnersBand />}
+          {BandsToggles.teamAndPartnersEnabled && <TeamAndPartnersBand id="teamAndPartners" />}
 
           <Band.Empty id="lastEdition" color={BackgroundColors.ticketBand} padding="sm">
             <LastEditionBand />
@@ -90,9 +90,9 @@ export const MainPage = () => {
             </InvitationCardWrapper>
           </Band.Wallpaper>
 
-          <NavigationBand />
+          <NavigationBand id="navigation" />
 
-          <TicketCardBand />
+          <TicketCardBand id="tickets" />
 
           <LocationBand id="location" />
 
@@ -122,7 +122,7 @@ export const MainPage = () => {
 
           {BandsToggles.foodEnabled && <FoodBand id="food" />}
 
-          {BandsToggles.teamAndPartnersEnabled && <TeamAndPartnersBand />}
+          {BandsToggles.teamAndPartnersEnabled && <TeamAndPartnersBand id="teamAndPartners" />}
 
           <Band.CenteredColumn id="lastEdition" color={BackgroundColors.lastEditionBand} padding="sm" gap="lg">
             <LastEditionBand />
