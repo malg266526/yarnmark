@@ -1,4 +1,4 @@
-# Tryb `dormant` – Yarnmark w uśpieniu
+# Tryb `archive` – Yarnmark w uśpieniu
 
 Kiedy: zaraz po targach. Strona pokazuje minioną edycję jako archiwum („Wystawcy 2026”, „Warsztaty 2026”) i zapowiada kolejną bez szczegółów.
 
@@ -7,7 +7,7 @@ Przegląd trybów i przełączników: [edition-rollover.md](./edition-rollover.m
 ## 1. Config
 
 - [ ] `src/configs/fairEditionConfig.ts`:
-  - `mode: 'dormant'`
+  - `mode: 'archive'`
   - `pastEditionYear` = edycja, która właśnie się odbyła
   - `upcomingEditionYear` = kolejna edycja
 

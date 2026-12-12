@@ -6,7 +6,7 @@ export const FairEdition: {
   upcomingEditionDate: Date;
   pastEditionYear: number;
 } = {
-  mode: 'dormant',
+  mode: 'archive',
   upcomingEditionYear: 2027,
   upcomingEditionDate: new Date(2027, 3, 17),
   pastEditionYear: 2026
