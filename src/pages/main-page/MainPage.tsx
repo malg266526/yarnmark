@@ -1,6 +1,5 @@
-import { useCallback, useRef } from 'react';
-import { InvitationCardWrapper, StyledPageContent } from './MainPage.styled';
-import { useIntersectionObserver } from '@/hooks/useIntersectionObserver';
+import { InvitationCardWrapper } from './MainPage.styled';
+import { PageContent } from '@/components/PageContent';
 import { NavigationBand } from './NavigationBand';
 import { Header } from '../menu/Header';
 import { LastEditionBand } from './bands/LastEditionBand';
@@ -31,20 +30,8 @@ export const MainPage = () => {
   const isPhone = usePhone();
   const t = useTypedTranslation();
 
-  const pageContentRef = useRef<HTMLDivElement | null>(null);
-
-  const ticketsFunnyButtonRef = useRef<HTMLDivElement | null>(null);
-
-  const observerCallback = useCallback(() => {}, []);
-
-  useIntersectionObserver({
-    containerRef: pageContentRef,
-    elementToObserveRef: ticketsFunnyButtonRef,
-    callback: observerCallback
-  });
-
   return (
-    <StyledPageContent ref={pageContentRef} $variant="wide" $padding="none">
+    <PageContent $variant="wide" $padding="none">
       <Header />
 
       {isPhone ? (
@@ -142,6 +129,6 @@ export const MainPage = () => {
           </Band.CenteredColumn>
         </>
       )}
-    </StyledPageContent>
+    </PageContent>
   );
 };

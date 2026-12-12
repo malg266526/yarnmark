@@ -9,7 +9,7 @@ import { BackgroundPicture } from '@/components/BackgroundPicture';
 import { Band } from '@/components/bands/Band';
 import { usePhone } from '@/hooks/usePhone';
 import { Link } from '@/components/Link';
-import { LinkWrapper } from '../MainPage.styled';
+import { BandCarouselge, LinkWrapper } from '../common.styled';
 import tapsJpgSrc from '@/assets/images/after/taps_wide.jpg';
 import tapsAvifSrc from '@/assets/images/after/taps_wide.avif';
 import tapsWebpSrc from '@/assets/images/after/taps_wide.webp';
@@ -61,7 +61,7 @@ export const AfterBand = ({ id }: CruiseBandType) => {
 
   return (
     <Band.Wallpaper id={id} size="lg" justify="flex-end" picture={TapsPicture} padding={isPhone ? 'sm' : 'xl'}>
-      <Carouselge
+      <BandCarouselge
         height="600px"
         selectedIndex={selectedIndex}
         onChange={(index) => setSelectedIndex(index)}
@@ -173,7 +173,7 @@ export const AfterBand = ({ id }: CruiseBandType) => {
 
           <AfterPartySection />
         </Carouselge.Item>
-      </Carouselge>
+      </BandCarouselge>
     </Band.Wallpaper>
   );
 };

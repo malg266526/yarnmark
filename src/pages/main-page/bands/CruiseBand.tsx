@@ -21,7 +21,7 @@ import { BackgroundPicture } from '@/components/BackgroundPicture';
 import { Band } from '@/components/bands/Band';
 import { usePhone } from '@/hooks/usePhone';
 import { Link } from '@/components/Link';
-import { LinkWrapper } from '../MainPage.styled';
+import { BandCarouselge, LinkWrapper } from '../common.styled';
 
 type CruiseBandType = {
   id: string;
@@ -44,7 +44,7 @@ export const CruiseBand = ({ id }: CruiseBandType) => {
 
   return (
     <Band.Wallpaper id={id} size="lg" justify="flex-end" picture={ShipPicture} padding={isPhone ? 'sm' : 'xl'}>
-      <Carouselge
+      <BandCarouselge
         height="600px"
         selectedIndex={selectedIndex}
         onChange={(index) => setSelectedIndex(index)}
@@ -139,7 +139,7 @@ export const CruiseBand = ({ id }: CruiseBandType) => {
 
           <CruiseMap />
         </Carouselge.Item>
-      </Carouselge>
+      </BandCarouselge>
     </Band.Wallpaper>
   );
 };
