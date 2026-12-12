@@ -1,4 +1,4 @@
-import { BackgroundColors, TextColors } from '@/styles/theme';
+import { BackgroundColors, GrayScale, TextColors } from '@/styles/theme';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
 import { Icon, sizeToIconWidth } from '@/components/Icon';
 import styled from 'styled-components';
@@ -30,6 +30,8 @@ const IconButton = styled(Button)`
 
   &:disabled {
     cursor: not-allowed;
+    color: ${GrayScale[600]};
+    filter: grayscale(1);
   }
 `;
 
