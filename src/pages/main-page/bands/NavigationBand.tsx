@@ -16,11 +16,14 @@ import { BandsToggles, TicketsToggles } from '@/configs/toggles';
 import { TICKETS_URL } from '@/configs/contacts';
 
 const InfoSectionWrapper = styled.div`
-  position: relative;
   display: flex;
   flex-direction: column;
-  z-index: 1;
   gap: ${RedesignSpacings.md};
+`;
+
+const NavigationItems = styled(RowLayout)`
+  flex-wrap: wrap;
+  row-gap: ${RedesignSpacings.md};
 `;
 
 const IconButton = styled(Button)`
@@ -67,7 +70,7 @@ export const NavigationBand = ({ id }: NavigationBandProps) => {
         </Typography>
       </InfoSectionWrapper>
 
-      <RowLayout $wide $justify="center" $gap="xxxl">
+      <NavigationItems $wide $justify="center" $gap="xxxl">
         {TicketsToggles.enabled ? (
           <IconButton as="a" href={TICKETS_URL} target="_blank" rel="noopener noreferrer">
             {ticketContent}
@@ -101,7 +104,7 @@ export const NavigationBand = ({ id }: NavigationBandProps) => {
             <Typography $size="sm">{t('whereToEat')}</Typography>
           </IconButton>
         )}
-      </RowLayout>
+      </NavigationItems>
     </Band.NarrowColumn>
   );
 };
