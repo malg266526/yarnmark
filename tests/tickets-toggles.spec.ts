@@ -1,11 +1,14 @@
 import { expect, test } from './fixtures.ts';
 
-test('enables buy ticket button when tickets are enabled', async ({ page, setToggles }) => {
+test('links buy ticket to the ticket shop when tickets are enabled', async ({ page, setToggles }) => {
   await setToggles({ tickets: { enabled: true } });
 
   await page.goto('/home');
 
-  await expect(page.getByRole('button', { name: 'buy_ticket' })).toBeEnabled();
+  await expect(page.getByRole('link', { name: 'Buy a ticket', exact: true })).toHaveAttribute(
+    'href',
+    'https://wloczykijki.pl/pl/c/Krakoski-Yarnmark-bilety/357'
+  );
 });
 
 test('disables buy ticket button when tickets are disabled', async ({ page, setToggles }) => {
@@ -13,7 +16,7 @@ test('disables buy ticket button when tickets are disabled', async ({ page, setT
 
   await page.goto('/home');
 
-  await expect(page.getByRole('button', { name: 'buy_ticket' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Buy a ticket', exact: true })).toBeDisabled();
 });
 
 test('shows ticket price when tickets are enabled', async ({ page, setToggles }) => {
@@ -29,7 +32,7 @@ test('hides ticket price when tickets are disabled', async ({ page, setToggles }
 
   await page.goto('/home');
 
-  await expect(page.getByRole('button', { name: 'buy_ticket' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Buy a ticket', exact: true })).toBeVisible();
   await expect(page.getByText('32 zł', { exact: true })).toHaveCount(0);
 });
 

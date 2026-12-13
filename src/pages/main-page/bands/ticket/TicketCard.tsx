@@ -11,6 +11,7 @@ import { FontSize } from '@/styles/font-size';
 import { CtaButton } from '@/components/Button';
 import { TicketsToggles } from '@/configs/toggles';
 import { FairEdition } from '@/configs/fairEditionConfig';
+import { TICKETS_URL } from '@/configs/contacts';
 import { useBuyTicketVisited } from './useBuyTicketVisited';
 import { TicketPrices } from './ticketsConfig';
 
@@ -111,10 +112,7 @@ export const TicketCard = () => {
   const t = useTypedTranslation();
   const [isBuyTicketVisited, setBuyTicketVisited] = useBuyTicketVisited();
 
-  const onBuyTicketClicked = () => {
-    setBuyTicketVisited(true);
-    window.open('https://wloczykijki.pl/pl/c/Krakoski-Yarnmark-bilety/357', '_blank');
-  };
+  const onBuyTicketClicked = () => setBuyTicketVisited(true);
 
   const shouldShake = TicketsToggles.enabled && !isBuyTicketVisited;
 
@@ -127,14 +125,22 @@ export const TicketCard = () => {
       <FlexColumnLayout $padding="none" $gap="md">
         <TicketTitle $size="lg">Yarnmark</TicketTitle>
 
-        <BuyTicketLink
-          onClick={onBuyTicketClicked}
-          aria-label="buy_ticket"
-          $shouldShake={shouldShake}
-          disabled={!TicketsToggles.enabled}
-        >
-          {t('tickets.buyTicket')}
-        </BuyTicketLink>
+        {TicketsToggles.enabled ? (
+          <BuyTicketLink
+            as="a"
+            href={TICKETS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={onBuyTicketClicked}
+            $shouldShake={shouldShake}
+          >
+            {t('tickets.buyTicket')}
+          </BuyTicketLink>
+        ) : (
+          <BuyTicketLink disabled $shouldShake={false}>
+            {t('tickets.buyTicket')}
+          </BuyTicketLink>
+        )}
 
         <Typography $size="sm">
           {t('tickets.eventDateProvisional', { date: FairEdition.upcomingEditionDate })}
