@@ -1,6 +1,6 @@
 import { Locator, Page } from '@playwright/test';
 
-const LOGO = {
+export const LOGO = {
   name: 'logo.png',
   mimeType: 'image/png',
   buffer: Buffer.from(
