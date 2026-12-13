@@ -44,17 +44,18 @@ export const pl = {
       yarnmarkTicket: 'Bilet na Yarnmark',
       yarnmarkTickets: 'Bilety na Yarnmark',
       cruise: 'Dziergostatek',
-      entrance: 'Bilet wstepu',
+      entrance: 'Bilet wstępu',
       whereToBuy: 'Bilet wstępu na Krakoski Yarnmark wykupisz na oficjalnej stronie sklepu włóczykijki.pl!',
       keepYourEmail: 'Zachowaj email z numerem biletu, który dostaniesz po zakupie biletu.',
-      proofOfPurchase: 'Ten dowód zakupu okażesz przy wejsciu na Yarnmark',
-      onlineDeadline: 'Bilety online bedą dostępne w sprzedaży do 16.04, do godz. 18:00.',
-      availability: 'W dniu wydarzenia bilety bedą dostępne w kasie na miejscu.',
+      proofOfPurchase: 'Ten dowód zakupu okażesz przy wejściu na Yarnmark',
+      onlineDeadline: 'Bilety online będą dostępne w sprzedaży do 16.04, do godz. 18:00.',
+      availability: 'W dniu wydarzenia bilety będą dostępne w kasie na miejscu.',
       gadgetGuaranteed: 'Do pierwszych 1000 zakupionych biletów dołączamy Yarnmarkowy gadżet 2026!',
       availableSoon: 'Start 14.02 9:00',
       currentlyUnavailable:
         'Już szykujemy kolejną edycję! Bilety wkrótce, a o starcie sprzedaży damy znać na naszym <0>Instagramie</0>.',
-      promoPrice: 'cena promocyjna do końca lutego'
+      promoPrice: 'cena promocyjna do końca lutego',
+      priceAmount: '{{price}} zł'
     },
     location: {
       findUsOnMaps: 'Znajdź nas za pomocą <0>Google Maps</0>',

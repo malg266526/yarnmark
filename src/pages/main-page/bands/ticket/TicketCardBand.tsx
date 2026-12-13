@@ -89,13 +89,7 @@ export const TicketCardBand = ({ id }: TicketCardBandProps) => {
               <Trans
                 i18nKey="tickets.currentlyUnavailable"
                 components={[
-                  <InstagramLink
-                    key="instagram_url"
-                    href={INSTAGRAM_URL}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="instagram"
-                  />
+                  <InstagramLink key="instagram_url" href={INSTAGRAM_URL} target="_blank" rel="noreferrer" />
                 ]}
               />
             </TicketOrderTypography>
