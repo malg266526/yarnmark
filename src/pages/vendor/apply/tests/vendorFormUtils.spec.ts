@@ -1,5 +1,4 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
+import { expect, test } from 'vitest';
 import {
   getActivePairingStandId,
   getPreferredStandGroups,
@@ -33,25 +32,25 @@ const createValidVendorFormState = () => ({
 });
 
 test('isEmailValid accepts a valid email', () => {
-  assert.equal(isEmailValid('vendor@example.com'), true);
+  expect(isEmailValid('vendor@example.com')).toBe(true);
 });
 
 test('isEmailValid rejects an invalid email', () => {
-  assert.equal(isEmailValid('vendor.example.com'), false);
+  expect(isEmailValid('vendor.example.com')).toBe(false);
 });
 
 test('isPhoneValid accepts a formatted phone number', () => {
-  assert.equal(isPhoneValid('+48 123 456 789'), true);
+  expect(isPhoneValid('+48 123 456 789')).toBe(true);
 });
 
 test('isPhoneValid rejects a too short phone number', () => {
-  assert.equal(isPhoneValid('12345'), false);
+  expect(isPhoneValid('12345')).toBe(false);
 });
 
 test('parseStoredVendorFormDraft returns null for invalid payload', () => {
-  assert.equal(parseStoredVendorFormDraft(null), null);
-  assert.equal(parseStoredVendorFormDraft('not-json'), null);
-  assert.equal(parseStoredVendorFormDraft(JSON.stringify({ foo: 'bar' })), null);
+  expect(parseStoredVendorFormDraft(null)).toBe(null);
+  expect(parseStoredVendorFormDraft('not-json')).toBe(null);
+  expect(parseStoredVendorFormDraft(JSON.stringify({ foo: 'bar' }))).toBe(null);
 });
 
 test('parseStoredVendorFormDraft restores a valid payload', () => {
@@ -65,7 +64,7 @@ test('parseStoredVendorFormDraft restores a valid payload', () => {
     isComplete: true
   };
 
-  assert.deepEqual(parseStoredVendorFormDraft(JSON.stringify(draft)), draft);
+  expect(parseStoredVendorFormDraft(JSON.stringify(draft))).toEqual(draft);
 });
 
 test('parseStoredVendorFormDraft normalizes stored hall ids to readable stand ids', () => {
@@ -77,7 +76,7 @@ test('parseStoredVendorFormDraft normalizes stored hall ids to readable stand id
     isComplete: false
   };
 
-  assert.deepEqual(parseStoredVendorFormDraft(JSON.stringify(draft)), {
+  expect(parseStoredVendorFormDraft(JSON.stringify(draft))).toEqual({
     formData: {
       ...draft.formData,
       preferredStandGroups: [['P2', 'P3']]
@@ -108,8 +107,8 @@ test('parseStoredVendorFormDraft restores a draft with the old flat stand list w
 
   const restoredDraft = parseStoredVendorFormDraft(JSON.stringify(draft));
 
-  assert.deepEqual(restoredDraft?.formData.preferredStandGroups, []);
-  assert.equal(restoredDraft?.formData.storeName, 'Shop name');
+  expect(restoredDraft?.formData.preferredStandGroups).toEqual([]);
+  expect(restoredDraft?.formData.storeName).toBe('Shop name');
 });
 
 test('parseStoredVendorFormDraft restores legacy payload without sponsorship interest as null', () => {
@@ -126,7 +125,7 @@ test('parseStoredVendorFormDraft restores legacy payload without sponsorship int
 
   delete legacyFormData.sponsorshipInterest;
 
-  assert.deepEqual(parseStoredVendorFormDraft(JSON.stringify({ formData: legacyFormData, isComplete: false })), {
+  expect(parseStoredVendorFormDraft(JSON.stringify({ formData: legacyFormData, isComplete: false }))).toEqual({
     formData: {
       ...legacyFormData,
       sponsorshipInterest: null
@@ -136,14 +135,14 @@ test('parseStoredVendorFormDraft restores legacy payload without sponsorship int
 });
 
 test('createEmptyVendorFormDraft returns empty initial state', () => {
-  assert.deepEqual(createEmptyVendorFormDraft(), {
+  expect(createEmptyVendorFormDraft()).toEqual({
     formData: INITIAL_VENDOR_FORM_STATE,
     isComplete: false
   });
 });
 
 test('collectVendorFormValidationErrors returns multiple missing-section errors at once', () => {
-  assert.deepEqual(collectVendorFormValidationErrors(INITIAL_VENDOR_FORM_STATE), {
+  expect(collectVendorFormValidationErrors(INITIAL_VENDOR_FORM_STATE)).toEqual({
     storeName: 'vendorsFormPage.validation.storeNameRequired',
     attendedBefore: 'vendorsFormPage.validation.attendedBeforeRequired',
     mainCategory: 'vendorsFormPage.validation.mainCategoryRequired',
@@ -159,18 +158,18 @@ test('collectVendorFormValidationErrors returns multiple missing-section errors 
 });
 
 test('getPreferredStandGroups keeps single stands as one-element preferences', () => {
-  assert.deepEqual(getPreferredStandGroups(['S1', 'S2', 'S3'], false), [['S1'], ['S2'], ['S3']]);
+  expect(getPreferredStandGroups(['S1', 'S2', 'S3'], false)).toEqual([['S1'], ['S2'], ['S3']]);
 });
 
 test('getPreferredStandGroups pairs stands in selection order', () => {
-  assert.deepEqual(getPreferredStandGroups(['S1', 'S2', 'M4', 'M5'], true), [
+  expect(getPreferredStandGroups(['S1', 'S2', 'M4', 'M5'], true)).toEqual([
     ['S1', 'S2'],
     ['M4', 'M5']
   ]);
 });
 
 test('getPreferredStandGroups leaves a half-finished pair as its own group', () => {
-  assert.deepEqual(getPreferredStandGroups(['S1', 'S2', 'M4'], true), [['S1', 'S2'], ['M4']]);
+  expect(getPreferredStandGroups(['S1', 'S2', 'M4'], true)).toEqual([['S1', 'S2'], ['M4']]);
 });
 
 test('parseStoredVendorFormDraft drops the fields of the removed two-stands checkbox from an old draft', () => {
@@ -183,9 +182,9 @@ test('parseStoredVendorFormDraft drops the fields of the removed two-stands chec
 
   const draft = parseStoredVendorFormDraft(JSON.stringify({ formData: legacyFormData, isComplete: false }));
 
-  assert.deepEqual(draft?.formData.preferredStandGroups, [['S1']]);
-  assert.equal(draft && 'wantsTwoStands' in draft.formData, false);
-  assert.equal(draft && 'pairAnchorStandId' in draft.formData, false);
+  expect(draft?.formData.preferredStandGroups).toEqual([['S1']]);
+  expect(draft && 'wantsTwoStands' in draft.formData).toBe(false);
+  expect(draft && 'pairAnchorStandId' in draft.formData).toBe(false);
 });
 
 test('collectVendorFormValidationErrors accepts a mix of pairs and single stands', () => {
@@ -194,62 +193,92 @@ test('collectVendorFormValidationErrors accepts a mix of pairs and single stands
     preferredStandGroups: [['S1', 'S2'], ['P1'], ['S6']]
   });
 
-  assert.equal(errors.preferredStandGroups, undefined);
+  expect(errors.preferredStandGroups).toBe(undefined);
+});
+
+test('collectVendorFormValidationErrors requires the category name when "other" is chosen', () => {
+  const errors = collectVendorFormValidationErrors({
+    ...createValidVendorFormState(),
+    mainCategory: 'other',
+    mainCategoryOther: ''
+  });
+
+  expect(errors.mainCategoryOther).toBe('vendorsFormPage.validation.mainCategoryOtherRequired');
+});
+
+test('collectVendorFormValidationErrors treats a category name with only spaces as missing', () => {
+  const errors = collectVendorFormValidationErrors({
+    ...createValidVendorFormState(),
+    mainCategory: 'other',
+    mainCategoryOther: '   '
+  });
+
+  expect(errors.mainCategoryOther).toBe('vendorsFormPage.validation.mainCategoryOtherRequired');
+});
+
+test('collectVendorFormValidationErrors accepts "other" with a category name', () => {
+  const errors = collectVendorFormValidationErrors({
+    ...createValidVendorFormState(),
+    mainCategory: 'other',
+    mainCategoryOther: 'Handmade crochet hooks'
+  });
+
+  expect(errors.mainCategoryOther).toBe(undefined);
 });
 
 const pickStands = (standIds: string[]) =>
   standIds.reduce<string[][]>((standGroups, standId) => toggleStandOption(standGroups, standId, null), []);
 
 test('toggleStandOption adds every clicked stand as its own option in click order', () => {
-  assert.deepEqual(pickStands(['S1', 'P1', 'S6']), [['S1'], ['P1'], ['S6']]);
+  expect(pickStands(['S1', 'P1', 'S6'])).toEqual([['S1'], ['P1'], ['S6']]);
 });
 
 test('toggleStandOption pairs the clicked stand with the option waiting for a second stand', () => {
-  assert.deepEqual(toggleStandOption([['S1'], ['P1'], ['S6']], 'S2', 'S1'), [['S1', 'S2'], ['P1'], ['S6']]);
+  expect(toggleStandOption([['S1'], ['P1'], ['S6']], 'S2', 'S1')).toEqual([['S1', 'S2'], ['P1'], ['S6']]);
 });
 
 test('toggleStandOption adds a second stand even when all options are taken', () => {
-  assert.deepEqual(toggleStandOption([['S1'], ['P1'], ['S6']], 'S7', 'S6'), [['S1'], ['P1'], ['S6', 'S7']]);
+  expect(toggleStandOption([['S1'], ['P1'], ['S6']], 'S7', 'S6')).toEqual([['S1'], ['P1'], ['S6', 'S7']]);
 });
 
 test('toggleStandOption ignores a pairing stand that is no longer a single option', () => {
-  assert.deepEqual(toggleStandOption([['S1', 'S2']], 'P1', 'S1'), [['S1', 'S2'], ['P1']]);
-  assert.deepEqual(toggleStandOption([['P1']], 'S6', 'S1'), [['P1'], ['S6']]);
+  expect(toggleStandOption([['S1', 'S2']], 'P1', 'S1')).toEqual([['S1', 'S2'], ['P1']]);
+  expect(toggleStandOption([['P1']], 'S6', 'S1')).toEqual([['P1'], ['S6']]);
 });
 
 test('toggleStandOption removes the whole option when one of its stands is clicked again', () => {
-  assert.deepEqual(toggleStandOption([['S1', 'S2'], ['P1']], 'S2', null), [['P1']]);
+  expect(toggleStandOption([['S1', 'S2'], ['P1']], 'S2', null)).toEqual([['P1']]);
 });
 
 test('toggleStandOption refuses a fourth option but still allows removal', () => {
   const standGroups = [['S1', 'S2'], ['P1'], ['S6']];
 
-  assert.equal(toggleStandOption(standGroups, 'M1', null), standGroups);
-  assert.deepEqual(toggleStandOption(standGroups, 'P1', null), [['S1', 'S2'], ['S6']]);
+  expect(toggleStandOption(standGroups, 'M1', null)).toBe(standGroups);
+  expect(toggleStandOption(standGroups, 'P1', null)).toEqual([['S1', 'S2'], ['S6']]);
 });
 
 test('removeSecondStand turns a pair back into a single stand option', () => {
-  assert.deepEqual(removeSecondStand([['S1', 'S2'], ['P1']], 0), [['S1'], ['P1']]);
+  expect(removeSecondStand([['S1', 'S2'], ['P1']], 0)).toEqual([['S1'], ['P1']]);
 });
 
 test('getActivePairingStandId only accepts a stand that is still a single option', () => {
-  assert.equal(getActivePairingStandId([['S1'], ['P1']], 'P1'), 'P1');
-  assert.equal(getActivePairingStandId([['S1', 'S2']], 'S1'), null);
-  assert.equal(getActivePairingStandId([['S1']], 'M1'), null);
-  assert.equal(getActivePairingStandId([['S1']], null), null);
+  expect(getActivePairingStandId([['S1'], ['P1']], 'P1')).toBe('P1');
+  expect(getActivePairingStandId([['S1', 'S2']], 'S1')).toBe(null);
+  expect(getActivePairingStandId([['S1']], 'M1')).toBe(null);
+  expect(getActivePairingStandId([['S1']], null)).toBe(null);
 });
 
 test('getSelectedStandIds lists the stands of every option', () => {
-  assert.deepEqual(getSelectedStandIds([['S1', 'S2'], ['P1']]), ['S1', 'S2', 'P1']);
+  expect(getSelectedStandIds([['S1', 'S2'], ['P1']])).toEqual(['S1', 'S2', 'P1']);
 });
 
 test('hasStandPair reports whether any option is a pair', () => {
-  assert.equal(hasStandPair([['P1'], ['S1', 'S2']]), true);
-  assert.equal(hasStandPair([['P1'], ['S6']]), false);
+  expect(hasStandPair([['P1'], ['S1', 'S2']])).toBe(true);
+  expect(hasStandPair([['P1'], ['S6']])).toBe(false);
 });
 
 test('groupAssignedStands keeps an assigned preferred pair together and every other stand on its own', () => {
-  assert.deepEqual(groupAssignedStands(['S1', 'P1', 'S2'], [['S1', 'S2'], ['P1']]), [['S1', 'S2'], ['P1']]);
-  assert.deepEqual(groupAssignedStands(['S1', 'M3'], [['S1', 'S2']]), [['S1'], ['M3']]);
-  assert.deepEqual(groupAssignedStands([], [['S1', 'S2']]), []);
+  expect(groupAssignedStands(['S1', 'P1', 'S2'], [['S1', 'S2'], ['P1']])).toEqual([['S1', 'S2'], ['P1']]);
+  expect(groupAssignedStands(['S1', 'M3'], [['S1', 'S2']])).toEqual([['S1'], ['M3']]);
+  expect(groupAssignedStands([], [['S1', 'S2']])).toEqual([]);
 });

@@ -1,5 +1,4 @@
-import assert from 'node:assert/strict';
-import test from 'node:test';
+import { expect, test } from 'vitest';
 import { ApiRequestError } from '../../apiClient.ts';
 import { INITIAL_WORKSHOP_FORM_STATE } from '../workshopFormTypes.ts';
 import { WORKSHOP_FORM_API_URL } from '../workshopFormConstants.ts';
@@ -21,14 +20,13 @@ test('submitWorkshopApplicationToApi posts the form data as JSON to the workshop
     globalThis.fetch = originalFetch;
   }
 
-  assert.equal(calls.length, 1);
-  assert.equal(calls[0][0], WORKSHOP_FORM_API_URL);
-  assert.equal(calls[0][1]?.method, 'POST');
-  assert.equal(
-    calls[0][1]?.headers && (calls[0][1].headers as Record<string, string>)['Content-Type'],
+  expect(calls.length).toBe(1);
+  expect(calls[0][0]).toBe(WORKSHOP_FORM_API_URL);
+  expect(calls[0][1]?.method).toBe('POST');
+  expect(calls[0][1]?.headers && (calls[0][1].headers as Record<string, string>)['Content-Type']).toBe(
     'application/json'
   );
-  assert.deepEqual(JSON.parse(calls[0][1]?.body as string), formData);
+  expect(JSON.parse(calls[0][1]?.body as string)).toEqual(formData);
 });
 
 test('submitWorkshopApplicationToApi rejects when the request fails', async () => {
@@ -40,7 +38,7 @@ test('submitWorkshopApplicationToApi rejects when the request fails', async () =
   }) as typeof fetch;
 
   try {
-    await assert.rejects(submitWorkshopApplicationToApi(formData));
+    await expect(submitWorkshopApplicationToApi(formData)).rejects.toThrow();
   } finally {
     globalThis.fetch = originalFetch;
   }
@@ -53,7 +51,7 @@ test('submitWorkshopApplicationToApi rejects when the backend responds with an e
   globalThis.fetch = (async () => new Response(JSON.stringify({ errors: {} }), { status: 400 })) as typeof fetch;
 
   try {
-    await assert.rejects(submitWorkshopApplicationToApi(formData), ApiRequestError);
+    await expect(submitWorkshopApplicationToApi(formData)).rejects.toThrow(ApiRequestError);
   } finally {
     globalThis.fetch = originalFetch;
   }

@@ -1,3 +1,4 @@
+import { LOGO } from './application-page.ts';
 import { expect, test } from './fixtures.ts';
 
 test('form starts empty', async ({ application }) => {
@@ -35,6 +36,28 @@ test('shows an error for a store name with only spaces', async ({ application, s
   expect(submitted).toHaveLength(0);
 });
 
+test('shows an error for an invalid phone number', async ({ application, submitted }) => {
+  await application.fillRequired();
+  await application.phoneNumber.fill('123');
+
+  await application.submit();
+
+  await expect(application.page.getByText('Enter a valid phone number.')).toBeVisible();
+
+  expect(submitted).toHaveLength(0);
+});
+
+test('shows an error for an invalid email address', async ({ application, submitted }) => {
+  await application.fillRequired();
+  await application.email.fill('sklep@example');
+
+  await application.submit();
+
+  await expect(application.page.getByText('Enter a valid email address.')).toBeVisible();
+
+  expect(submitted).toHaveLength(0);
+});
+
 test('submits the application', async ({ application, submitted }) => {
   expect(submitted).toHaveLength(0);
 
@@ -46,10 +69,75 @@ test('submits the application', async ({ application, submitted }) => {
   await expect(application.successDialog).toContainText('Wełniane Skarby');
 
   expect(submitted).toHaveLength(1);
-  expect(submitted[0]).toMatchObject({
+  expect(submitted[0]).toEqual({
     storeName: 'Wełniane Skarby',
-    preferredStands: [['S2']]
+    attendedBefore: false,
+    mainCategory: 'yarns',
+    mainCategoryOther: '',
+    preferredStands: [['S2']],
+    interestedIfUnavailable: true,
+    sponsorshipInterest: null,
+    phoneNumber: '+48 600 100 200',
+    email: 'sklep@example.com',
+    invoiceDetails: 'Wełniane Skarby, ul. Długa 1',
+    logoFileName: 'logo.png',
+    logoDataUrl: `data:image/png;base64,${LOGO.buffer.toString('base64')}`,
+    logoMimeType: 'image/png',
+    businessDescription: 'Ręcznie farbowane włóczki.',
+    comments: '',
+    acceptedStatute: true
   });
+});
+
+test('submits a pair of neighbouring stands as one option', async ({ application, submitted }) => {
+  await application.fillRequired();
+  await application.addNeighbouringStand();
+  await application.selectStand('S3');
+
+  await expect(application.standOptions).toContainText('Option 1: S2 + S3');
+
+  await application.submit();
+
+  await expect(application.successDialog).toBeVisible();
+
+  expect(submitted).toHaveLength(1);
+  expect(submitted[0]).toMatchObject({ preferredStands: [['S2', 'S3']] });
+});
+
+test('requires the category name when "Other" is chosen', async ({ application, submitted }) => {
+  await application.fillRequired();
+  await application.answer('MAIN category', 'Other').check();
+
+  await application.submit();
+
+  await expect(application.page.getByText('Enter the main product category.')).toBeVisible();
+
+  expect(submitted).toHaveLength(0);
+});
+
+test('submits the category name given for "Other"', async ({ application, submitted }) => {
+  await application.fillRequired();
+  await application.answer('MAIN category', 'Other').check();
+  await application.otherCategory.fill('Ręcznie robione szydełka');
+
+  await application.submit();
+
+  await expect(application.successDialog).toBeVisible();
+
+  expect(submitted).toHaveLength(1);
+  expect(submitted[0]).toMatchObject({ mainCategory: 'other', mainCategoryOther: 'Ręcznie robione szydełka' });
+});
+
+test('keeps the draft after reloading the page', async ({ application }) => {
+  await application.storeName.fill('Wełniane Skarby');
+  await application.answer('MAIN category', 'Yarns').check();
+  await application.selectStand('S2');
+
+  await application.page.reload();
+
+  await expect(application.storeName).toHaveValue('Wełniane Skarby');
+  await expect(application.answer('MAIN category', 'Yarns')).toBeChecked();
+  await expect(application.standsCounter).toHaveText('1 of 3 selected');
 });
 
 test('shows an error when the API fails', async ({ application, submitted }) => {
