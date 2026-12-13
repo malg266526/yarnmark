@@ -4,6 +4,7 @@ import { FormField } from '@/components/form/FormField';
 import { FormFieldError } from '@/components/form/FormFieldError';
 import { FormFieldHeading } from '@/components/form/FormFieldHeading';
 import { Fieldset, FormSection, RadioGroup, RadioOption, TextInput } from '../WorkshopFormPage.styled';
+import { parseWorkshopFormNumberValue } from '@/domain/workshopApplications/workshopFormSchema.ts';
 import type { WorkshopFormActions, WorkshopFormBindings } from './workshopFormViewContracts';
 
 const GROSS_PRICE_PER_PARTICIPANT_ERROR_ID = 'workshop-gross-price-per-participant-error';
@@ -26,8 +27,8 @@ export const WorkshopFormPricingSection = ({ formActions, formBindings }: Worksh
   const contractTypeOtherError = resolveFieldErrorMessage('contractTypeOther');
   const contractTypeError = resolveFieldErrorMessage('contractType');
   const { setContractType, setNumberFieldValue } = formActions;
-  const priceField = register('grossPricePerParticipant');
-  const suggestedMaxPriceField = register('suggestedMaxPrice');
+  const priceField = register('grossPricePerParticipant', { setValueAs: parseWorkshopFormNumberValue });
+  const suggestedMaxPriceField = register('suggestedMaxPrice', { setValueAs: parseWorkshopFormNumberValue });
 
   return (
     <>

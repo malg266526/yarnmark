@@ -40,20 +40,22 @@ const workshopFormOptionalStringSchema = z
   .nullish()
   .transform((value) => value ?? '');
 
-const workshopFormNullableNumberSchema = z.preprocess(
-  (value) => {
-    if (typeof value === 'string') {
-      if (value.trim() === '') {
-        return null;
-      }
-
-      const parsedValue = Number(value);
-
-      return Number.isNaN(parsedValue) ? null : parsedValue;
+export const parseWorkshopFormNumberValue = (value: unknown) => {
+  if (typeof value === 'string') {
+    if (value.trim() === '') {
+      return null;
     }
 
-    return typeof value === 'number' && Number.isNaN(value) ? null : value;
-  },
+    const parsedValue = Number(value);
+
+    return Number.isNaN(parsedValue) ? null : parsedValue;
+  }
+
+  return typeof value === 'number' && Number.isNaN(value) ? null : value;
+};
+
+const workshopFormNullableNumberSchema = z.preprocess(
+  parseWorkshopFormNumberValue,
   z
     .number()
     .nullable()
