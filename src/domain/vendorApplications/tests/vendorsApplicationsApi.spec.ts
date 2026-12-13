@@ -1,7 +1,7 @@
-import assert from 'node:assert/strict';
-import test from 'node:test';
+import { afterEach, expect, test } from 'vitest';
 import {
   deleteVendorApplication,
+  listVendorApplications,
   parseVendorApplications,
   updateVendorApplicationStatus
 } from '../vendorsApplicationsApi.ts';
@@ -28,7 +28,7 @@ const stubFetch = (status: number, responseBody: unknown) => {
   return requests;
 };
 
-test.afterEach(() => {
+afterEach(() => {
   globalThis.fetch = originalFetch;
 });
 
@@ -60,19 +60,19 @@ const createVendorApplicationPayload = () => ({
 });
 
 test('parseVendorApplications returns an empty list for invalid payloads', () => {
-  assert.deepEqual(parseVendorApplications(null), []);
-  assert.deepEqual(parseVendorApplications('not-a-list'), []);
-  assert.deepEqual(parseVendorApplications({ foo: 'bar' }), []);
+  expect(parseVendorApplications(null)).toEqual([]);
+  expect(parseVendorApplications('not-a-list')).toEqual([]);
+  expect(parseVendorApplications({ foo: 'bar' })).toEqual([]);
 });
 
 const createParsedVendorApplication = () => ({ ...createVendorApplicationPayload(), preferredStandGroups: [['P1']] });
 
 test('parseVendorApplications restores a valid payload', () => {
-  assert.deepEqual(parseVendorApplications([createVendorApplicationPayload()]), [createParsedVendorApplication()]);
+  expect(parseVendorApplications([createVendorApplicationPayload()])).toEqual([createParsedVendorApplication()]);
 });
 
 test('parseVendorApplications accepts a payload wrapped in an applications object', () => {
-  assert.deepEqual(parseVendorApplications({ applications: [createVendorApplicationPayload()] }), [
+  expect(parseVendorApplications({ applications: [createVendorApplicationPayload()] })).toEqual([
     createParsedVendorApplication()
   ]);
 });
@@ -95,7 +95,7 @@ test('parseVendorApplications normalizes optional legacy fields and preserves cu
   delete legacyFieldsWithoutOptionalValues.allocationIteration;
   delete legacyFieldsWithoutOptionalValues.sponsorshipInterest;
 
-  assert.deepEqual(parseVendorApplications([legacyFieldsWithoutOptionalValues]), [
+  expect(parseVendorApplications([legacyFieldsWithoutOptionalValues])).toEqual([
     {
       ...legacyFieldsWithoutOptionalValues,
       assignedStands: [],
@@ -112,7 +112,7 @@ test('parseVendorApplications normalizes optional legacy fields and preserves cu
 test('parseVendorApplications keeps the stands assigned by the backend', () => {
   const application = { ...createVendorApplicationPayload(), assignedStands: ['S12', 'M2'] };
 
-  assert.deepEqual(parseVendorApplications([application])[0].assignedStands, ['S12', 'M2']);
+  expect(parseVendorApplications([application])[0].assignedStands).toEqual(['S12', 'M2']);
 });
 
 test('parseVendorApplications flattens stands nested in arrays by the backend', () => {
@@ -120,8 +120,8 @@ test('parseVendorApplications flattens stands nested in arrays by the backend', 
     { ...createVendorApplicationPayload(), preferredStands: [['P4']], assignedStands: [['P4']] }
   ]);
 
-  assert.deepEqual(application?.preferredStands, ['P4']);
-  assert.deepEqual(application?.assignedStands, ['P4']);
+  expect(application?.preferredStands).toEqual(['P4']);
+  expect(application?.assignedStands).toEqual(['P4']);
 });
 
 test('parseVendorApplications restores stand pairs sent by the backend as nested lists', () => {
@@ -136,8 +136,8 @@ test('parseVendorApplications restores stand pairs sent by the backend as nested
     }
   ]);
 
-  assert.deepEqual(application?.preferredStands, ['S1', 'S2', 'M4', 'M5']);
-  assert.equal(application?.wantsTwoStands, true);
+  expect(application?.preferredStands).toEqual(['S1', 'S2', 'M4', 'M5']);
+  expect(application?.wantsTwoStands).toBe(true);
 });
 
 test('parseVendorApplications keeps a mix of pairs and single stands as separate options', () => {
@@ -145,9 +145,9 @@ test('parseVendorApplications keeps a mix of pairs and single stands as separate
     { ...createVendorApplicationPayload(), preferredStands: [['S1', 'S2'], ['P1'], ['S6']], wantsTwoStands: undefined }
   ]);
 
-  assert.deepEqual(application?.preferredStandGroups, [['S1', 'S2'], ['P1'], ['S6']]);
-  assert.deepEqual(application?.preferredStands, ['S1', 'S2', 'P1', 'S6']);
-  assert.equal(application?.wantsTwoStands, true);
+  expect(application?.preferredStandGroups).toEqual([['S1', 'S2'], ['P1'], ['S6']]);
+  expect(application?.preferredStands).toEqual(['S1', 'S2', 'P1', 'S6']);
+  expect(application?.wantsTwoStands).toBe(true);
 });
 
 test('parseVendorApplications pairs a legacy flat stand list of a vendor who wanted two stands', () => {
@@ -155,7 +155,7 @@ test('parseVendorApplications pairs a legacy flat stand list of a vendor who wan
     { ...createVendorApplicationPayload(), preferredStands: ['S1', 'S2', 'M4', 'M5'], wantsTwoStands: true }
   ]);
 
-  assert.deepEqual(application?.preferredStandGroups, [
+  expect(application?.preferredStandGroups).toEqual([
     ['S1', 'S2'],
     ['M4', 'M5']
   ]);
@@ -166,8 +166,8 @@ test('parseVendorApplications keeps single stands sent as one-element lists unpa
     { ...createVendorApplicationPayload(), preferredStands: [['P4'], ['S1']], wantsTwoStands: undefined }
   ]);
 
-  assert.deepEqual(application?.preferredStands, ['P4', 'S1']);
-  assert.equal(application?.wantsTwoStands, false);
+  expect(application?.preferredStands).toEqual(['P4', 'S1']);
+  expect(application?.wantsTwoStands).toBe(false);
 });
 
 test('parseVendorApplications preserves many-to-many assignments and deduplicates only within each application', () => {
@@ -175,19 +175,16 @@ test('parseVendorApplications preserves many-to-many assignments and deduplicate
     { ...createVendorApplicationPayload(), id: 'first', assignedStands: ['S1', 'M2', 'P3', 'S1'] },
     { ...createVendorApplicationPayload(), id: 'second', assignedStands: ['S1', 'P3'] }
   ];
-  assert.deepEqual(
-    parseVendorApplications(applications).map(({ id, assignedStands }) => ({ id, assignedStands })),
-    [
-      { id: 'first', assignedStands: ['S1', 'M2', 'P3'] },
-      { id: 'second', assignedStands: ['S1', 'P3'] }
-    ]
-  );
+  expect(parseVendorApplications(applications).map(({ id, assignedStands }) => ({ id, assignedStands }))).toEqual([
+    { id: 'first', assignedStands: ['S1', 'M2', 'P3'] },
+    { id: 'second', assignedStands: ['S1', 'P3'] }
+  ]);
 });
 
 test('parseVendorApplications treats null assigned stands from the backend as no assignments', () => {
   const application = { ...createVendorApplicationPayload(), assignedStands: null };
 
-  assert.deepEqual(parseVendorApplications([application])[0].assignedStands, []);
+  expect(parseVendorApplications([application])[0].assignedStands).toEqual([]);
 });
 
 test('parseVendorApplications maps a legacy single allocated stand and hall ids to stand indexes', () => {
@@ -196,20 +193,17 @@ test('parseVendorApplications maps a legacy single allocated stand and hall ids 
 
   delete withoutAssignedStands.assignedStands;
 
-  assert.deepEqual(
-    parseVendorApplications([{ ...withoutAssignedStands, allocatedStandId: 'mgl60s92-lscpjj7' }])[0].assignedStands,
-    ['P2']
-  );
-  assert.equal('allocatedStandId' in parseVendorApplications([withoutAssignedStands])[0], false);
+  expect(
+    parseVendorApplications([{ ...withoutAssignedStands, allocatedStandId: 'mgl60s92-lscpjj7' }])[0].assignedStands
+  ).toEqual(['P2']);
+  expect('allocatedStandId' in parseVendorApplications([withoutAssignedStands])[0]).toBe(false);
 });
 
 test('parseVendorApplications keeps valid records when one record is malformed', () => {
   const validApplication = createVendorApplicationPayload();
   const malformedApplication = { id: 'broken-application' };
 
-  assert.deepEqual(parseVendorApplications([validApplication, malformedApplication]), [
-    createParsedVendorApplication()
-  ]);
+  expect(parseVendorApplications([validApplication, malformedApplication])).toEqual([createParsedVendorApplication()]);
 });
 
 test('parseVendorApplications maps the backend submissions payload', () => {
@@ -236,12 +230,31 @@ test('parseVendorApplications maps the backend submissions payload', () => {
 
   const [application] = parseVendorApplications({ submissions: [backendSubmission] });
 
-  assert.equal(application.id, backendSubmission.id);
-  assert.equal(application.status, 'pending');
-  assert.equal(application.submittedAt, '2026-10-03 19:17:03');
-  assert.equal(application.logoFileName, 'profilowe.JPG');
-  assert.equal(application.logoUrl, 'https://yarnmark-api.com/vendors/logo.webp');
-  assert.equal(application.allocationState, 'none');
+  expect(application.id).toBe(backendSubmission.id);
+  expect(application.status).toBe('pending');
+  expect(application.submittedAt).toBe('2026-10-03 19:17:03');
+  expect(application.logoFileName).toBe('profilowe.JPG');
+  expect(application.logoUrl).toBe('https://yarnmark-api.com/vendors/logo.webp');
+  expect(application.allocationState).toBe('none');
+});
+
+test('listVendorApplications fetches applications from the backend with the admin token', async () => {
+  const requests = stubFetch(200, [createVendorApplicationPayload()]);
+
+  const applications = await listVendorApplications(ADMIN_TOKEN);
+
+  expect(applications).toEqual([createParsedVendorApplication()]);
+  expect(requests.length).toBe(1);
+  expect(requests[0].url).toBe(VENDOR_FORM_API_URL);
+  expect(requests[0].init?.method).toBe('GET');
+  expect(requests[0].init?.credentials).toBe('include');
+  expect(requests[0].init?.headers).toEqual({ Authorization: `Bearer ${ADMIN_TOKEN}` });
+});
+
+test('listVendorApplications throws when the backend rejects the request', async () => {
+  stubFetch(401, { error: 'Not authenticated' });
+
+  await expect(listVendorApplications(ADMIN_TOKEN)).rejects.toThrow(ApiRequestError);
 });
 
 test('deleteVendorApplication deletes the selected application with the admin token', async () => {
@@ -249,16 +262,16 @@ test('deleteVendorApplication deletes the selected application with the admin to
 
   await deleteVendorApplication(ADMIN_TOKEN, 'application/1');
 
-  assert.equal(requests[0].url, `${VENDOR_FORM_API_URL}/application%2F1`);
-  assert.equal(requests[0].init?.method, 'DELETE');
-  assert.equal(requests[0].init?.credentials, 'include');
-  assert.deepEqual(requests[0].init?.headers, { Authorization: `Bearer ${ADMIN_TOKEN}` });
+  expect(requests[0].url).toBe(`${VENDOR_FORM_API_URL}/application%2F1`);
+  expect(requests[0].init?.method).toBe('DELETE');
+  expect(requests[0].init?.credentials).toBe('include');
+  expect(requests[0].init?.headers).toEqual({ Authorization: `Bearer ${ADMIN_TOKEN}` });
 });
 
 test('deleteVendorApplication throws when the backend rejects the deletion', async () => {
   stubFetch(404, null);
 
-  await assert.rejects(deleteVendorApplication(ADMIN_TOKEN, 'unknown-id'), ApiRequestError);
+  await expect(deleteVendorApplication(ADMIN_TOKEN, 'unknown-id')).rejects.toThrow(ApiRequestError);
 });
 
 test('updateVendorApplicationStatus sends assigned stands and status to the application endpoint', async () => {
@@ -266,10 +279,10 @@ test('updateVendorApplicationStatus sends assigned stands and status to the appl
 
   await updateVendorApplicationStatus(ADMIN_TOKEN, 'application/1', ['S1', 'M2'], 'stand-assigned', []);
 
-  assert.equal(requests[0].url, `${VENDOR_FORM_API_URL}/application%2F1`);
-  assert.equal(requests[0].init?.method, 'PATCH');
-  assert.equal(requests[0].init?.body, JSON.stringify({ assignedStands: [['S1'], ['M2']], status: 'stand-assigned' }));
-  assert.deepEqual(requests[0].init?.headers, {
+  expect(requests[0].url).toBe(`${VENDOR_FORM_API_URL}/application%2F1`);
+  expect(requests[0].init?.method).toBe('PATCH');
+  expect(requests[0].init?.body).toBe(JSON.stringify({ assignedStands: [['S1'], ['M2']], status: 'stand-assigned' }));
+  expect(requests[0].init?.headers).toEqual({
     'Content-Type': 'application/json',
     Authorization: `Bearer ${ADMIN_TOKEN}`
   });
@@ -278,7 +291,9 @@ test('updateVendorApplicationStatus sends assigned stands and status to the appl
 test('updateVendorApplicationStatus throws when the backend rejects the update', async () => {
   stubFetch(404, null);
 
-  await assert.rejects(updateVendorApplicationStatus(ADMIN_TOKEN, 'unknown-id', [], 'accepted', []), ApiRequestError);
+  await expect(updateVendorApplicationStatus(ADMIN_TOKEN, 'unknown-id', [], 'accepted', [])).rejects.toThrow(
+    ApiRequestError
+  );
 });
 
 test('updating one application can share stands and clear its assignments independently', async () => {
@@ -286,15 +301,12 @@ test('updating one application can share stands and clear its assignments indepe
   await updateVendorApplicationStatus(ADMIN_TOKEN, 'first', ['S1', 'M2', 'P3'], 'accepted', []);
   await updateVendorApplicationStatus(ADMIN_TOKEN, 'second', ['S1', 'P3'], 'accepted', []);
   await updateVendorApplicationStatus(ADMIN_TOKEN, 'first', [], 'accepted', []);
-  assert.deepEqual(
-    requests.map(({ init }) => JSON.parse(init?.body as string)),
-    [
-      { assignedStands: [['S1'], ['M2'], ['P3']], status: 'accepted' },
-      { assignedStands: [['S1'], ['P3']], status: 'accepted' },
-      { assignedStands: [], status: 'accepted' }
-    ]
-  );
-  assert.ok(requests[2].url.endsWith('/first'));
+  expect(requests.map(({ init }) => JSON.parse(init?.body as string))).toEqual([
+    { assignedStands: [['S1'], ['M2'], ['P3']], status: 'accepted' },
+    { assignedStands: [['S1'], ['P3']], status: 'accepted' },
+    { assignedStands: [], status: 'accepted' }
+  ]);
+  expect(requests[2].url.endsWith('/first')).toBeTruthy();
 });
 
 test('updateVendorApplicationStatus sends an assigned preferred pair as one group', async () => {
@@ -305,7 +317,7 @@ test('updateVendorApplicationStatus sends an assigned preferred pair as one grou
     ['P1']
   ]);
 
-  assert.deepEqual(JSON.parse(requests[0].init?.body as string), {
+  expect(JSON.parse(requests[0].init?.body as string)).toEqual({
     assignedStands: [['P1'], ['S1', 'S2']],
     status: 'stand-assigned'
   });
