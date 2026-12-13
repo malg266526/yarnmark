@@ -4,13 +4,8 @@ import type {
   VendorApplicationAllocationState,
   VendorApplicationStatus
 } from './vendorFormSubmission.ts';
-import {
-  applicationRecordsSchema,
-  normalizeBackendApplicationRecord,
-  requestApi,
-  resolveApiAssetUrl,
-  unwrapSubmissions
-} from '../apiClient.ts';
+import { requestApi, resolveApiAssetUrl } from '../apiClient.ts';
+import { createApplicationsApi } from '../applicationsApi.ts';
 import { vendorFormStateSchema } from './vendorFormSchema.ts';
 import { normalizeStandIds } from './vendorFormStandIds.ts';
 import { VENDOR_FORM_API_URL } from './vendorFormConstants.ts';
@@ -77,31 +72,16 @@ const vendorApplicationRecordSchema = vendorFormStateSchema
     }
   );
 
-export const parseVendorApplications = (responseBody: unknown): VendorApplication[] => {
-  const applicationRecords = applicationRecordsSchema.safeParse(unwrapSubmissions(responseBody));
+const vendorsApplicationsApi = createApplicationsApi<VendorApplication>({
+  url: VENDOR_FORM_API_URL,
+  recordSchema: vendorApplicationRecordSchema
+});
 
-  if (!applicationRecords.success) {
-    return [];
-  }
+export const parseVendorApplications = vendorsApplicationsApi.parse;
 
-  return applicationRecords.data.flatMap((applicationRecord) => {
-    const parsedApplication = vendorApplicationRecordSchema.safeParse(
-      normalizeBackendApplicationRecord(applicationRecord)
-    );
+export const listVendorApplications = vendorsApplicationsApi.list;
 
-    return parsedApplication.success ? [parsedApplication.data] : [];
-  });
-};
-
-export const listVendorApplications = async (token: string): Promise<VendorApplication[]> =>
-  parseVendorApplications(await requestApi(VENDOR_FORM_API_URL, { token }));
-
-export const deleteVendorApplication = async (token: string, applicationId: string): Promise<void> => {
-  await requestApi(`${VENDOR_FORM_API_URL}/${encodeURIComponent(applicationId)}`, {
-    method: 'DELETE',
-    token
-  });
-};
+export const deleteVendorApplication = vendorsApplicationsApi.remove;
 
 export const updateVendorApplicationStatus = async (
   token: string,

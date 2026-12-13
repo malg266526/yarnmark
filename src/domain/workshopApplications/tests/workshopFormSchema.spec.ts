@@ -1,6 +1,5 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import { collectWorkshopFormValidationErrors } from '../workshopFormSchema.ts';
+import { expect, test } from 'vitest';
+import { collectWorkshopFormValidationErrors, parseWorkshopFormNumberValue } from '../workshopFormSchema.ts';
 import { INITIAL_WORKSHOP_FORM_STATE } from '../workshopFormTypes.ts';
 import {
   WORKSHOP_FORM_DESCRIPTION_MAX_LENGTH,
@@ -31,7 +30,7 @@ const createValidWorkshopFormValues = (overrides: Partial<WorkshopFormState> = {
 });
 
 test('collectWorkshopFormValidationErrors returns multiple missing-field errors at once', () => {
-  assert.deepEqual(collectWorkshopFormValidationErrors(INITIAL_WORKSHOP_FORM_STATE), {
+  expect(collectWorkshopFormValidationErrors(INITIAL_WORKSHOP_FORM_STATE)).toEqual({
     tutorName: 'workshopsFormPage.validation.tutorNameRequired',
     workshopTitle: 'workshopsFormPage.validation.workshopTitleRequired',
     description: 'workshopsFormPage.validation.descriptionRequired',
@@ -50,7 +49,7 @@ test('collectWorkshopFormValidationErrors returns multiple missing-field errors 
 });
 
 test('collectWorkshopFormValidationErrors accepts a fully filled-in form', () => {
-  assert.deepEqual(collectWorkshopFormValidationErrors(createValidWorkshopFormValues()), {});
+  expect(collectWorkshopFormValidationErrors(createValidWorkshopFormValues())).toEqual({});
 });
 
 test('collectWorkshopFormValidationErrors rejects an invalid phone and email', () => {
@@ -58,8 +57,8 @@ test('collectWorkshopFormValidationErrors rejects an invalid phone and email', (
     createValidWorkshopFormValues({ phoneNumber: '123', email: 'not-an-email' })
   );
 
-  assert.equal(errors.phoneNumber, 'workshopsFormPage.validation.phoneInvalid');
-  assert.equal(errors.email, 'workshopsFormPage.validation.emailInvalid');
+  expect(errors.phoneNumber).toBe('workshopsFormPage.validation.phoneInvalid');
+  expect(errors.email).toBe('workshopsFormPage.validation.emailInvalid');
 });
 
 test('collectWorkshopFormValidationErrors rejects a description over the max length', () => {
@@ -67,13 +66,13 @@ test('collectWorkshopFormValidationErrors rejects a description over the max len
     createValidWorkshopFormValues({ description: 'a'.repeat(WORKSHOP_FORM_DESCRIPTION_MAX_LENGTH + 1) })
   );
 
-  assert.equal(errors.description, 'workshopsFormPage.validation.descriptionTooLong');
+  expect(errors.description).toBe('workshopsFormPage.validation.descriptionTooLong');
 });
 
 test('collectWorkshopFormValidationErrors requires a host description and ignores whitespace-only input', () => {
   const errors = collectWorkshopFormValidationErrors(createValidWorkshopFormValues({ hostDescription: '   ' }));
 
-  assert.equal(errors.hostDescription, 'workshopsFormPage.validation.hostDescriptionRequired');
+  expect(errors.hostDescription).toBe('workshopsFormPage.validation.hostDescriptionRequired');
 });
 
 test('collectWorkshopFormValidationErrors accepts a host description of exactly the max length', () => {
@@ -81,7 +80,7 @@ test('collectWorkshopFormValidationErrors accepts a host description of exactly 
     createValidWorkshopFormValues({ hostDescription: 'a'.repeat(WORKSHOP_FORM_HOST_DESCRIPTION_MAX_LENGTH) })
   );
 
-  assert.equal(errors.hostDescription, undefined);
+  expect(errors.hostDescription).toBe(undefined);
 });
 
 test('collectWorkshopFormValidationErrors rejects a host description over the max length', () => {
@@ -89,31 +88,35 @@ test('collectWorkshopFormValidationErrors rejects a host description over the ma
     createValidWorkshopFormValues({ hostDescription: 'a'.repeat(WORKSHOP_FORM_HOST_DESCRIPTION_MAX_LENGTH + 1) })
   );
 
-  assert.equal(errors.hostDescription, 'workshopsFormPage.validation.hostDescriptionTooLong');
+  expect(errors.hostDescription).toBe('workshopsFormPage.validation.hostDescriptionTooLong');
 });
 
 test('WORKSHOP_FORM_HOST_DESCRIPTION_MAX_LENGTH matches the backend limit', () => {
-  assert.equal(WORKSHOP_FORM_HOST_DESCRIPTION_MAX_LENGTH, 1200);
+  expect(WORKSHOP_FORM_HOST_DESCRIPTION_MAX_LENGTH).toBe(1200);
 });
 
 test('collectWorkshopFormValidationErrors treats the suggested max price as optional', () => {
   const errors = collectWorkshopFormValidationErrors(createValidWorkshopFormValues({ suggestedMaxPrice: null }));
 
-  assert.equal(errors.suggestedMaxPrice, undefined);
+  expect(errors.suggestedMaxPrice).toBe(undefined);
 });
 
 test('collectWorkshopFormValidationErrors accepts a positive suggested max price', () => {
   const errors = collectWorkshopFormValidationErrors(createValidWorkshopFormValues({ suggestedMaxPrice: 79.99 }));
 
-  assert.equal(errors.suggestedMaxPrice, undefined);
+  expect(errors.suggestedMaxPrice).toBe(undefined);
 });
 
-test('collectWorkshopFormValidationErrors rejects a zero or negative suggested max price', () => {
-  for (const suggestedMaxPrice of [0, -5]) {
-    const errors = collectWorkshopFormValidationErrors(createValidWorkshopFormValues({ suggestedMaxPrice }));
+test('collectWorkshopFormValidationErrors rejects a zero suggested max price', () => {
+  const errors = collectWorkshopFormValidationErrors(createValidWorkshopFormValues({ suggestedMaxPrice: 0 }));
 
-    assert.equal(errors.suggestedMaxPrice, 'workshopsFormPage.validation.suggestedMaxPriceInvalid');
-  }
+  expect(errors.suggestedMaxPrice).toBe('workshopsFormPage.validation.suggestedMaxPriceInvalid');
+});
+
+test('collectWorkshopFormValidationErrors rejects a negative suggested max price', () => {
+  const errors = collectWorkshopFormValidationErrors(createValidWorkshopFormValues({ suggestedMaxPrice: -5 }));
+
+  expect(errors.suggestedMaxPrice).toBe('workshopsFormPage.validation.suggestedMaxPriceInvalid');
 });
 
 test('collectWorkshopFormValidationErrors rejects a maximum lower than the minimum participants', () => {
@@ -121,7 +124,7 @@ test('collectWorkshopFormValidationErrors rejects a maximum lower than the minim
     createValidWorkshopFormValues({ minParticipants: 10, maxParticipants: 5 })
   );
 
-  assert.equal(errors.maxParticipants, 'workshopsFormPage.validation.maxParticipantsTooSmall');
+  expect(errors.maxParticipants).toBe('workshopsFormPage.validation.maxParticipantsTooSmall');
 });
 
 test('collectWorkshopFormValidationErrors requires the contract type details when "other" is selected', () => {
@@ -129,7 +132,7 @@ test('collectWorkshopFormValidationErrors requires the contract type details whe
     createValidWorkshopFormValues({ contractType: 'other', contractTypeOther: '' })
   );
 
-  assert.equal(errors.contractTypeOther, 'workshopsFormPage.validation.contractTypeOtherRequired');
+  expect(errors.contractTypeOther).toBe('workshopsFormPage.validation.contractTypeOtherRequired');
 });
 
 test('collectWorkshopFormValidationErrors accepts numeric fields submitted as numeric strings', () => {
@@ -141,7 +144,7 @@ test('collectWorkshopFormValidationErrors accepts numeric fields submitted as nu
     })
   );
 
-  assert.deepEqual(errors, {});
+  expect(errors).toEqual({});
 });
 
 test('collectWorkshopFormValidationErrors treats an empty numeric string as missing', () => {
@@ -149,7 +152,7 @@ test('collectWorkshopFormValidationErrors treats an empty numeric string as miss
     createValidWorkshopFormValues({ minParticipants: '' as unknown as number })
   );
 
-  assert.equal(errors.minParticipants, 'workshopsFormPage.validation.minParticipantsRequired');
+  expect(errors.minParticipants).toBe('workshopsFormPage.validation.minParticipantsRequired');
 });
 
 test('collectWorkshopFormValidationErrors accepts empty room requirements and required equipment', () => {
@@ -157,5 +160,37 @@ test('collectWorkshopFormValidationErrors accepts empty room requirements and re
     createValidWorkshopFormValues({ roomRequirements: '', requiredEquipment: '' })
   );
 
-  assert.deepEqual(errors, {});
+  expect(errors).toEqual({});
+});
+
+test('parseWorkshopFormNumberValue turns an empty input into null', () => {
+  expect(parseWorkshopFormNumberValue('')).toBe(null);
+});
+
+test('parseWorkshopFormNumberValue turns an input with only spaces into null', () => {
+  expect(parseWorkshopFormNumberValue('   ')).toBe(null);
+});
+
+test('parseWorkshopFormNumberValue turns a whole number input into a number', () => {
+  expect(parseWorkshopFormNumberValue('4')).toBe(4);
+});
+
+test('parseWorkshopFormNumberValue turns a decimal input into a number', () => {
+  expect(parseWorkshopFormNumberValue('79.99')).toBe(79.99);
+});
+
+test('parseWorkshopFormNumberValue turns a non-numeric input into null', () => {
+  expect(parseWorkshopFormNumberValue('abc')).toBe(null);
+});
+
+test('parseWorkshopFormNumberValue keeps a number set by the form', () => {
+  expect(parseWorkshopFormNumberValue(4)).toBe(4);
+});
+
+test('parseWorkshopFormNumberValue keeps null set by the form', () => {
+  expect(parseWorkshopFormNumberValue(null)).toBe(null);
+});
+
+test('parseWorkshopFormNumberValue turns NaN into null', () => {
+  expect(parseWorkshopFormNumberValue(Number.NaN)).toBe(null);
 });

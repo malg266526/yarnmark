@@ -1,12 +1,7 @@
 import { z } from 'zod';
 import type { WorkshopApplication, WorkshopApplicationStatus } from './workshopFormSubmission.ts';
-import {
-  applicationRecordsSchema,
-  normalizeBackendApplicationRecord,
-  requestApi,
-  resolveApiAssetUrl,
-  unwrapSubmissions
-} from '../apiClient.ts';
+import { requestApi, resolveApiAssetUrl } from '../apiClient.ts';
+import { createApplicationsApi } from '../applicationsApi.ts';
 import { workshopFormStateSchema } from './workshopFormSchema.ts';
 import { WORKSHOP_FORM_API_URL } from './workshopFormConstants.ts';
 
@@ -28,31 +23,16 @@ const workshopApplicationRecordSchema = workshopFormStateSchema.extend({
   submittedAt: z.string()
 });
 
-export const parseWorkshopApplications = (responseBody: unknown): WorkshopApplication[] => {
-  const applicationRecords = applicationRecordsSchema.safeParse(unwrapSubmissions(responseBody));
+const workshopsApplicationsApi = createApplicationsApi<WorkshopApplication>({
+  url: WORKSHOP_FORM_API_URL,
+  recordSchema: workshopApplicationRecordSchema
+});
 
-  if (!applicationRecords.success) {
-    return [];
-  }
+export const parseWorkshopApplications = workshopsApplicationsApi.parse;
 
-  return applicationRecords.data.flatMap((applicationRecord) => {
-    const parsedApplication = workshopApplicationRecordSchema.safeParse(
-      normalizeBackendApplicationRecord(applicationRecord)
-    );
+export const listWorkshopApplications = workshopsApplicationsApi.list;
 
-    return parsedApplication.success ? [parsedApplication.data] : [];
-  });
-};
-
-export const listWorkshopApplications = async (token: string): Promise<WorkshopApplication[]> =>
-  parseWorkshopApplications(await requestApi(WORKSHOP_FORM_API_URL, { token }));
-
-export const deleteWorkshopApplication = async (token: string, applicationId: string): Promise<void> => {
-  await requestApi(`${WORKSHOP_FORM_API_URL}/${encodeURIComponent(applicationId)}`, {
-    method: 'DELETE',
-    token
-  });
-};
+export const deleteWorkshopApplication = workshopsApplicationsApi.remove;
 
 export const updateWorkshopApplicationStatus = async (
   token: string,

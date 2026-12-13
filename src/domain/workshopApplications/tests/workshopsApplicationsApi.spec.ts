@@ -1,5 +1,4 @@
-import assert from 'node:assert/strict';
-import test from 'node:test';
+import { afterEach, expect, test } from 'vitest';
 import {
   deleteWorkshopApplication,
   listWorkshopApplications,
@@ -63,7 +62,7 @@ const stubFetch = (status: number, responseBody: unknown) => {
   return requests;
 };
 
-test.afterEach(() => {
+afterEach(() => {
   globalThis.fetch = originalFetch;
 });
 
@@ -73,18 +72,18 @@ test('listWorkshopApplications fetches applications from the backend with the ad
 
   const applications = await listWorkshopApplications(ADMIN_TOKEN);
 
-  assert.deepEqual(applications, [application]);
-  assert.equal(requests.length, 1);
-  assert.equal(requests[0].url, WORKSHOP_FORM_API_URL);
-  assert.equal(requests[0].init?.method, 'GET');
-  assert.equal(requests[0].init?.credentials, 'include');
-  assert.deepEqual(requests[0].init?.headers, { Authorization: `Bearer ${ADMIN_TOKEN}` });
+  expect(applications).toEqual([application]);
+  expect(requests.length).toBe(1);
+  expect(requests[0].url).toBe(WORKSHOP_FORM_API_URL);
+  expect(requests[0].init?.method).toBe('GET');
+  expect(requests[0].init?.credentials).toBe('include');
+  expect(requests[0].init?.headers).toEqual({ Authorization: `Bearer ${ADMIN_TOKEN}` });
 });
 
 test('listWorkshopApplications throws when the backend rejects the request', async () => {
   stubFetch(401, { error: 'Not authenticated' });
 
-  await assert.rejects(listWorkshopApplications(ADMIN_TOKEN), ApiRequestError);
+  await expect(listWorkshopApplications(ADMIN_TOKEN)).rejects.toThrow(ApiRequestError);
 });
 
 test('updateWorkshopApplicationStatus sends the new status to the application endpoint', async () => {
@@ -92,10 +91,10 @@ test('updateWorkshopApplicationStatus sends the new status to the application en
 
   await updateWorkshopApplicationStatus(ADMIN_TOKEN, 'application-1', 'accepted');
 
-  assert.equal(requests[0].url, `${WORKSHOP_FORM_API_URL}/application-1`);
-  assert.equal(requests[0].init?.method, 'PATCH');
-  assert.equal(requests[0].init?.body, JSON.stringify({ status: 'accepted' }));
-  assert.deepEqual(requests[0].init?.headers, {
+  expect(requests[0].url).toBe(`${WORKSHOP_FORM_API_URL}/application-1`);
+  expect(requests[0].init?.method).toBe('PATCH');
+  expect(requests[0].init?.body).toBe(JSON.stringify({ status: 'accepted' }));
+  expect(requests[0].init?.headers).toEqual({
     'Content-Type': 'application/json',
     Authorization: `Bearer ${ADMIN_TOKEN}`
   });
@@ -104,7 +103,7 @@ test('updateWorkshopApplicationStatus sends the new status to the application en
 test('updateWorkshopApplicationStatus throws when the backend rejects the update', async () => {
   stubFetch(404, null);
 
-  await assert.rejects(updateWorkshopApplicationStatus(ADMIN_TOKEN, 'unknown-id', 'accepted'), ApiRequestError);
+  await expect(updateWorkshopApplicationStatus(ADMIN_TOKEN, 'unknown-id', 'accepted')).rejects.toThrow(ApiRequestError);
 });
 
 test('deleteWorkshopApplication deletes the selected application with the admin token', async () => {
@@ -112,28 +111,34 @@ test('deleteWorkshopApplication deletes the selected application with the admin 
 
   await deleteWorkshopApplication(ADMIN_TOKEN, 'application/1');
 
-  assert.equal(requests[0].url, `${WORKSHOP_FORM_API_URL}/application%2F1`);
-  assert.equal(requests[0].init?.method, 'DELETE');
-  assert.equal(requests[0].init?.credentials, 'include');
-  assert.deepEqual(requests[0].init?.headers, { Authorization: `Bearer ${ADMIN_TOKEN}` });
+  expect(requests[0].url).toBe(`${WORKSHOP_FORM_API_URL}/application%2F1`);
+  expect(requests[0].init?.method).toBe('DELETE');
+  expect(requests[0].init?.credentials).toBe('include');
+  expect(requests[0].init?.headers).toEqual({ Authorization: `Bearer ${ADMIN_TOKEN}` });
 });
 
 test('deleteWorkshopApplication throws when the backend rejects the deletion', async () => {
   stubFetch(404, null);
 
-  await assert.rejects(deleteWorkshopApplication(ADMIN_TOKEN, 'unknown-id'), ApiRequestError);
+  await expect(deleteWorkshopApplication(ADMIN_TOKEN, 'unknown-id')).rejects.toThrow(ApiRequestError);
 });
 
 test('parseWorkshopApplications drops malformed records but keeps valid ones', () => {
   const validApplication = createWorkshopApplication();
   const malformedApplication = { id: 'broken-application' };
 
-  assert.deepEqual(parseWorkshopApplications([validApplication, malformedApplication]), [validApplication]);
+  expect(parseWorkshopApplications([validApplication, malformedApplication])).toEqual([validApplication]);
 });
 
 test('parseWorkshopApplications returns an empty list for a payload that is not a list', () => {
-  assert.deepEqual(parseWorkshopApplications(null), []);
-  assert.deepEqual(parseWorkshopApplications({ foo: 'bar' }), []);
+  expect(parseWorkshopApplications(null)).toEqual([]);
+  expect(parseWorkshopApplications({ foo: 'bar' })).toEqual([]);
+});
+
+test('parseWorkshopApplications accepts a payload wrapped in an applications object', () => {
+  const application = createWorkshopApplication();
+
+  expect(parseWorkshopApplications({ applications: [application] })).toEqual([application]);
 });
 
 test('parseWorkshopApplications defaults a missing status to "pending"', () => {
@@ -143,7 +148,7 @@ test('parseWorkshopApplications defaults a missing status to "pending"', () => {
     submittedAt: '2026-05-11T10:30:00.000Z'
   };
 
-  assert.deepEqual(parseWorkshopApplications([applicationWithoutStatus]), [
+  expect(parseWorkshopApplications([applicationWithoutStatus])).toEqual([
     { ...applicationWithoutStatus, logoUrl: null, status: 'pending' }
   ]);
 });
@@ -176,20 +181,20 @@ test('parseWorkshopApplications maps the backend submissions payload', () => {
 
   const [application] = parseWorkshopApplications({ submissions: [backendSubmission] });
 
-  assert.equal(application.id, backendSubmission.id);
-  assert.equal(application.status, 'pending');
-  assert.equal(application.submittedAt, '2026-10-05 14:35:49');
-  assert.equal(application.logoFileName, 'profilowe.JPG');
-  assert.equal(application.logoDataUrl, null);
-  assert.equal(application.logoUrl, 'https://yarnmark-api.com/workshops/logo.webp');
-  assert.equal(application.hostDescription, '');
-  assert.equal(application.suggestedMaxPrice, null);
+  expect(application.id).toBe(backendSubmission.id);
+  expect(application.status).toBe('pending');
+  expect(application.submittedAt).toBe('2026-10-05 14:35:49');
+  expect(application.logoFileName).toBe('profilowe.JPG');
+  expect(application.logoDataUrl).toBe(null);
+  expect(application.logoUrl).toBe('https://yarnmark-api.com/workshops/logo.webp');
+  expect(application.hostDescription).toBe('');
+  expect(application.suggestedMaxPrice).toBe(null);
 });
 
 test('parseWorkshopApplications keeps the suggested max price sent by the backend', () => {
   const [application] = parseWorkshopApplications([{ ...createWorkshopApplication(), suggestedMaxPrice: 79.99 }]);
 
-  assert.equal(application.suggestedMaxPrice, 79.99);
+  expect(application.suggestedMaxPrice).toBe(79.99);
 });
 
 test('parseWorkshopApplications keeps the host description sent by the backend', () => {
@@ -197,11 +202,11 @@ test('parseWorkshopApplications keeps the host description sent by the backend',
     { ...createWorkshopApplication(), hostDescription: 'Tutor with ten years of experience.' }
   ]);
 
-  assert.equal(application.hostDescription, 'Tutor with ten years of experience.');
+  expect(application.hostDescription).toBe('Tutor with ten years of experience.');
 });
 
 test('parseWorkshopApplications treats a null host description as empty', () => {
   const [application] = parseWorkshopApplications([{ ...createWorkshopApplication(), hostDescription: null }]);
 
-  assert.equal(application.hostDescription, '');
+  expect(application.hostDescription).toBe('');
 });

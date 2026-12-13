@@ -4,6 +4,7 @@ import { FormField } from '@/components/form/FormField';
 import { FormFieldError } from '@/components/form/FormFieldError';
 import { FormFieldHeading } from '@/components/form/FormFieldHeading';
 import { Fieldset, FormSection, RadioGroup, RadioOption, TextInput } from '../WorkshopFormPage.styled';
+import { parseWorkshopFormNumberValue } from '@/domain/workshopApplications/workshopFormSchema.ts';
 import type { WorkshopFormActions, WorkshopFormBindings } from './workshopFormViewContracts';
 
 const MIN_PARTICIPANTS_ERROR_ID = 'workshop-min-participants-error';
@@ -27,8 +28,8 @@ export const WorkshopFormParticipantsSection = ({
   const maxParticipantsError = resolveFieldErrorMessage('maxParticipants');
   const experienceLevelError = resolveFieldErrorMessage('experienceLevel');
   const { setExperienceLevel, setNumberFieldValue } = formActions;
-  const minParticipantsField = register('minParticipants');
-  const maxParticipantsField = register('maxParticipants');
+  const minParticipantsField = register('minParticipants', { setValueAs: parseWorkshopFormNumberValue });
+  const maxParticipantsField = register('maxParticipants', { setValueAs: parseWorkshopFormNumberValue });
 
   return (
     <>

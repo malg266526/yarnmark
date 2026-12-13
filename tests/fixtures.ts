@@ -1,5 +1,6 @@
 import { type BrowserContext, type Page, test as base } from '@playwright/test';
 import { ApplicationPage } from './application-page.ts';
+import { WorkshopApplicationPage } from './workshop-application-page.ts';
 import { BandsToggles, TicketsToggles } from '@/configs/toggles.ts';
 
 const LANGUAGE_STORAGE_KEY = 'language';
@@ -20,6 +21,8 @@ const createTogglesFile = (bandsToggles: typeof BandsToggles, ticketsToggles: ty
 export const test = base.extend<{
   submitted: unknown[];
   application: ApplicationPage;
+  workshopSubmitted: unknown[];
+  workshopApplication: WorkshopApplicationPage;
   openStatutes: OpenStatutes;
   setToggles: SetToggles;
 }>({
@@ -46,6 +49,26 @@ export const test = base.extend<{
     await application.goto();
 
     await provide(application);
+  },
+  workshopSubmitted: async ({ page }, provide) => {
+    const workshopSubmitted: unknown[] = [];
+
+    await page.route('**/api/workshops', (route) => {
+      workshopSubmitted.push(route.request().postDataJSON());
+
+      route.fulfill({
+        status: 201,
+        json: { submittedAt: '2027-03-01T10:00:00.000Z' }
+      });
+    });
+
+    await provide(workshopSubmitted);
+  },
+  workshopApplication: async ({ page }, provide) => {
+    const workshopApplication = new WorkshopApplicationPage(page);
+    await workshopApplication.goto();
+
+    await provide(workshopApplication);
   },
   openStatutes: async ({ browser }, provide) => {
     const contexts: BrowserContext[] = [];

@@ -1,6 +1,6 @@
 import { Locator, Page } from '@playwright/test';
 
-const LOGO = {
+export const LOGO = {
   name: 'logo.png',
   mimeType: 'image/png',
   buffer: Buffer.from(
@@ -11,13 +11,21 @@ const LOGO = {
 
 export class ApplicationPage {
   readonly storeName: Locator;
+  readonly otherCategory: Locator;
+  readonly phoneNumber: Locator;
+  readonly email: Locator;
   readonly standsCounter: Locator;
+  readonly standOptions: Locator;
   readonly successDialog: Locator;
   readonly submitButton: Locator;
 
   constructor(readonly page: Page) {
     this.storeName = page.getByLabel('Store name');
+    this.otherCategory = page.getByLabel('What category is it?');
+    this.phoneNumber = page.getByLabel('Phone number');
+    this.email = page.getByLabel('Email address');
     this.standsCounter = page.getByText('of 3 selected');
+    this.standOptions = page.getByRole('complementary', { name: 'Your options' });
 
     this.successDialog = page.getByRole('dialog');
 
@@ -38,6 +46,10 @@ export class ApplicationPage {
     await this.stand(id).click();
   }
 
+  async addNeighbouringStand() {
+    await this.standOptions.getByRole('checkbox', { name: 'Add a second, neighbouring stand' }).check();
+  }
+
   answer(question: string, answer: string) {
     return this.page.getByRole('group').filter({ hasText: question }).getByRole('radio', { name: answer });
   }
@@ -55,8 +67,8 @@ export class ApplicationPage {
     await this.selectStand('S2');
     await this.answer('still interested', 'Yes').check();
 
-    await this.page.getByLabel('Phone number').fill('+48 600 100 200');
-    await this.page.getByLabel('Email address').fill('sklep@example.com');
+    await this.phoneNumber.fill('+48 600 100 200');
+    await this.email.fill('sklep@example.com');
 
     await this.page.getByLabel('Invoice details').fill('Wełniane Skarby, ul. Długa 1');
     await this.page.getByRole('button', { name: /^Logo/ }).setInputFiles(LOGO);
