@@ -54,7 +54,11 @@ const NarrowColumnBand = ({ id, color, stretchOnMobile, maxWidth, ...props }: Na
   );
 };
 
-const SolidBand = ({ id, color, ...props }: CenteredColumnBandProps) => (
+type SolidBandProps = CenteredColumnBandProps & {
+  direction?: 'column' | 'row';
+};
+
+const SolidBand = ({ id, color, ...props }: SolidBandProps) => (
   <SolidBackgroundBand id={id} color={color} align="center" {...props} />
 );
 

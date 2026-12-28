@@ -41,12 +41,13 @@ W commitach `430cf28`, `c1edf55` i `792a6b4` (typecheck, lint, testy jednostkowe
 ## Odłożone na później
 
 - [ ] `TICKETS_URL` wpisany na sztywno w `CoreInfoBand`, `AfterBand` i `Menu`
-- [ ] `InvitationCardWrapper`: `padding-left: 240px`
+- [x] `InvitationCardWrapper`: zwężający się obszar 640px zamiast `padding-left: 240px`; karta nie wystaje poza ekran przy 641–709px
 - [ ] Format daty niespójny między pl i en
 - [ ] Link `#navigation` w menu na telefonie nie ma celu
 - [x] Wspólne tytuły bandów są nagłówkami `h2`, a „Krakoski Yarnmark” na karcie zaproszenia `h1`
-- [ ] Band lokalizacji i `AfterBand` nie mają tytułu `h2`
+- [x] Band lokalizacji ma tytuł `h2` (`Band.Title`)
+- [ ] `AfterBand` nie ma tytułu `h2`
 - [ ] Stara cena i kod promocyjny: dalsze zmiany później
-- [ ] Band lokalizacji: przy szerokości 800px wystaje poza ekran (strona przewija się w bok o ok. 170px)
+- [x] Band lokalizacji: do 1024px mapa nad kartą, strona nie przewija się w bok
 - [ ] `npm run edition:check` nie działa: Node nie rozwiązuje aliasu `@/` w `workflow-helpers/checkEdition.ts`
 - [ ] `docs/edition-rollover-active.md`, sekcja 6: cena jest teraz w `ticketsConfig.ts`, termin w `FairEdition.onlineSalesDeadline`, a rok gadżetu ustawia się sam
