@@ -8,7 +8,7 @@ Stan na 2026-12-28, gałąź `tickets_band`.
 - [x] Band zaproszenia (`InvitationCard`)
 - [x] Band nawigacji (`bands/NavigationBand.tsx`)
 
-## W toku: band biletów (`src/pages/main-page/bands/ticket/`)
+## Zakończone: band biletów (`src/pages/main-page/bands/ticket/`)
 
 W commicie `d6dcad3 tickets promo price`:
 
@@ -36,10 +36,7 @@ W commitach `430cf28`, `c1edf55` i `792a6b4` (typecheck, lint, testy jednostkowe
 - [x] Karta: `TICKET_CARD_WIDTH` + `min-height` zamiast sztywnego `height` (pomiar: bez przepełnień, wygląd identyczny)
 - [x] `TicketOrderTypography`: `line-height: 2` (te same 40px dla `md`, bez tokenu odstępu)
 - [x] Test wizualny `tests/tickets-band.spec.ts` (Chromium i Firefox, desktop)
-
-Zostało:
-
-- [ ] `color="white"` zamiast koloru z `BackgroundColors`
+- [x] Tło bandu na komputerze z `BackgroundColors.ticketBandDesktop` zamiast `color="white"`
 
 ## Odłożone na później
 
@@ -47,7 +44,8 @@ Zostało:
 - [ ] `InvitationCardWrapper`: `padding-left: 240px`
 - [ ] Format daty niespójny między pl i en
 - [ ] Link `#navigation` w menu na telefonie nie ma celu
-- [ ] Tytuły bandów nie są nagłówkami `h2`
+- [x] Wspólne tytuły bandów są nagłówkami `h2`, a „Krakoski Yarnmark” na karcie zaproszenia `h1`
+- [ ] Band lokalizacji i `AfterBand` nie mają tytułu `h2`
 - [ ] Stara cena i kod promocyjny: dalsze zmiany później
 - [ ] Band lokalizacji: przy szerokości 800px wystaje poza ekran (strona przewija się w bok o ok. 170px)
 - [ ] `npm run edition:check` nie działa: Node nie rozwiązuje aliasu `@/` w `workflow-helpers/checkEdition.ts`

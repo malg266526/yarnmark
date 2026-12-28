@@ -10,7 +10,7 @@ import { TicketsToggles } from '@/configs/toggles';
 import { FairEdition } from '@/configs/fairEditionConfig';
 import { INSTAGRAM_URL } from '@/configs/contacts';
 import { Trans } from 'react-i18next';
-import { TextColors } from '@/styles/theme';
+import { BackgroundColors, TextColors } from '@/styles/theme';
 
 const InstagramLink = styled.a`
   color: ${TextColors.accent};
@@ -67,7 +67,7 @@ export const TicketCardBand = ({ id }: TicketCardBandProps) => {
   const isTablet = useTablet();
 
   return (
-    <Band.NarrowColumn id={id} color="white" gap="sm" padding={isTablet ? 'lg' : 'xxl'}>
+    <Band.NarrowColumn id={id} color={BackgroundColors.ticketBandDesktop} gap="sm" padding={isTablet ? 'lg' : 'xxl'}>
       <Band.Title>{t('tickets.yarnmarkTickets')}</Band.Title>
 
       <Content>
