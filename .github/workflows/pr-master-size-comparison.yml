@@ -1,6 +1,6 @@
 name: Pull request/master size comparison
 
-on: pull_request
+on: workflow_dispatch
 
 env:
   node_version: 24

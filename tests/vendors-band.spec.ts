@@ -4,8 +4,8 @@ const TEST_LOGO_SVG =
   '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="#793b3b"/></svg>';
 
 const VENDORS = [
-  { storeName: 'Alpaka Yarn Studio', logoUrl: 'https://yarnmark-api.com/assets/test-vendor-logo-a.svg' },
-  { storeName: 'Bobine Fiber Art', logoUrl: 'https://yarnmark-api.com/assets/test-vendor-logo-b.svg' }
+  { storeName: 'Alpaka Yarn Studio', logoUrl: '/assets/test-vendor-logo-a.svg' },
+  { storeName: 'Bobine Fiber Art', logoUrl: '/assets/test-vendor-logo-b.svg' }
 ];
 
 const stubVendorsApi = (page: Page) => {
@@ -18,7 +18,7 @@ const stubVendorsApi = (page: Page) => {
   );
 
   VENDORS.forEach((vendor) =>
-    page.route(vendor.logoUrl, (route) => route.fulfill({ contentType: 'image/svg+xml', body: TEST_LOGO_SVG }))
+    page.route(`**${vendor.logoUrl}`, (route) => route.fulfill({ contentType: 'image/svg+xml', body: TEST_LOGO_SVG }))
   );
 };
 

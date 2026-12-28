@@ -11,7 +11,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check . --cache",
     "test": "yarn test:node && yarn test:vitest",
-    "test:node": "node --test --experimental-transform-types src/**/*.test.ts",
+    "test:node": "node --test --experimental-transform-types \"src/**/*.test.ts\"",
     "test:vitest": "vitest run",
     "e2e": "playwright test",
     "e2e:band": "playwright test $*",

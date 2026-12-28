@@ -38,6 +38,31 @@ W commitach `430cf28`, `c1edf55` i `792a6b4` (typecheck, lint, testy jednostkowe
 - [x] Test wizualny `tests/tickets-band.spec.ts` (Chromium i Firefox, desktop)
 - [x] Tło bandu na komputerze z `BackgroundColors.ticketBandDesktop` zamiast `color="white"`
 
+## Do zrobienia: band wystawców (`#vendors`)
+
+Analiza z 2026-12-28, bez zmian w kodzie. Pliki: `MainPage.tsx` (tytuł i tło), `VendorsList.tsx`, `useVendorLogoTooltip.ts`, `useAssignedStandVendors.ts`, `tests/vendors-band.spec.ts`.
+
+Błędy:
+
+- [x] Test wizualny `tests/vendors-band.spec.ts`: względne adresy logotypów w danych testowych i zrzuty nagrane od nowa (wcześniej zapisane były zepsute obrazki)
+- [ ] Telefon: tytuł „Wystawcy” jest nad elementem z `id="vendors"`, więc link z menu przewija pod tytuł. Objąć tytuł i listę jednym `id`
+- [ ] Telefon: lista wystawców pobiera się z API dwa razy, bo `usePhone` zaczyna od `false` i strona najpierw renderuje układ komputerowy. Dotyczy całej strony, nie tylko tego bandu
+- [ ] Tryb `archive`: tytuł nie dostaje `EDITION_TITLE_OPTIONS`, więc klucz `vendors_archive` („Wystawcy {{year}}”) nie jest używany, wbrew `docs/edition-rollover.md`
+
+Do decyzji:
+
+- [ ] Pusta lista lub błąd API: na komputerze zostaje sam tytuł w bandzie 600px, na telefonie tytuł i pusty pas 80px. Ukryć band czy pokazać tekst (treść do zatwierdzenia)?
+- [ ] Nazwa wystawcy jest widoczna tylko po najechaniu myszą, czyli nie na telefonie i nie z klawiatury (czytniki ekranu mają `alt`). Pokazać nazwę pod logo czy dymek także po dotknięciu i fokusie?
+
+Porządki:
+
+- [ ] Logotypy ładują się od razu, choć band jest nisko na stronie: dodać `loading="lazy"` (`Picture` nie przyjmuje jeszcze tego propa)
+- [ ] `VendorsList.tsx`: odstępy `40px` i `20px` zamienić na `RedesignSpacings.lg` i `RedesignSpacings.sm`; `Grid` nie musi być eksportowany
+- [ ] Przenieść band do `bands/vendors/`, jak bilety: `MainPage` ma dziś dwie wersje tytułu i tła, osobno dla telefonu i komputera
+- [ ] `docs/edition-rollover-active.md`: punkty o ręcznej podmianie logotypów w `VendorsList.tsx` i `minifiedLogos/` są nieaktualne, logotypy przychodzą z API
+
+Sprawdzone, bez uwag: 60 logotypów układa się równo i nie wywołuje przewijania w bok, powtórzone logotypy są usuwane, a sortowanie ma test jednostkowy.
+
 ## Odłożone na później
 
 - [ ] `TICKETS_URL` wpisany na sztywno w `CoreInfoBand`, `AfterBand` i `Menu`
