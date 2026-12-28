@@ -96,6 +96,7 @@ export const en: TranslationsShape = {
       yarnmarkTickets: 'Yarnmark tickets',
       cruise: 'Knitting-ship',
       entrance: 'Entry ticket',
+      eventName: 'Yarnmark',
       whereToBuy:
         'You can buy an entry ticket to Krakoski Yarnmark on the official website of the store włóczykijki.pl!',
       keepYourEmail: 'Save the email with your ticket number, which you will receive after purchasing your ticket.',
@@ -103,9 +104,10 @@ export const en: TranslationsShape = {
       availableSoon: 'Available soon',
       currentlyUnavailable:
         "We're already preparing the next edition! Tickets coming soon, and we'll announce the start of sales on our <0>Instagram</0>.",
-      onlineDeadline: 'Online tickets will be available for sale until April 25, 6:00 p.m.',
+      onlineDeadline:
+        'Online tickets will be available for sale until {{date, datetime(month: long)}} {{date, datetime(day: numeric)}}, 6:00 p.m.',
       availability: 'On the day of the event, tickets will be available at the on-site box office.',
-      gadgetGuaranteed: 'A Yarnmark 2026 gadget is included with the first 1,000 tickets purchased!',
+      gadgetGuaranteed: 'A Yarnmark {{year}} gadget is included with the first 1,000 tickets purchased!',
       promoPrice: 'Promo price until the end of February',
       priceAmount: '{{price}} zł'
     },

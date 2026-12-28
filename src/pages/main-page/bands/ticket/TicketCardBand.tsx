@@ -7,6 +7,7 @@ import { Typography } from '@/components/Typography';
 import { ScreenSize } from '@/styles/screeen-size';
 import { useTablet } from '@/hooks/usePhone';
 import { TicketsToggles } from '@/configs/toggles';
+import { FairEdition } from '@/configs/fairEditionConfig';
 import { INSTAGRAM_URL } from '@/configs/contacts';
 import { Trans } from 'react-i18next';
 import { TextColors } from '@/styles/theme';
@@ -79,8 +80,12 @@ export const TicketCardBand = ({ id }: TicketCardBandProps) => {
 
               <TicketOrderTypography $size="md">{t('tickets.keepYourEmail')}</TicketOrderTypography>
               <TicketOrderTypography $size="md">{t('tickets.proofOfPurchase')}</TicketOrderTypography>
-              <TicketOrderTypography $size="md">{t('tickets.onlineDeadline')}</TicketOrderTypography>
-              <TicketOrderTypography $size="md">{t('tickets.gadgetGuaranteed')}</TicketOrderTypography>
+              <TicketOrderTypography $size="md">
+                {t('tickets.onlineDeadline', { date: FairEdition.onlineSalesDeadline })}
+              </TicketOrderTypography>
+              <TicketOrderTypography $size="md">
+                {t('tickets.gadgetGuaranteed', { year: FairEdition.upcomingEditionYear })}
+              </TicketOrderTypography>
 
               <TicketOrderTypography $size="md">{t('tickets.availability')}</TicketOrderTypography>
             </>

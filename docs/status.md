@@ -28,9 +28,10 @@ Czeka na decyzję:
 
 Do zaproponowania:
 
-- [ ] `tickets.onlineDeadline`: po polsku „16.04”, po angielsku „April 25”; obie daty wpisane na sztywno
-- [ ] `tickets.gadgetGuaranteed`: „gadżet 2026” wpisany na sztywno
-- [ ] „Hala 100-lecia KS Cracovia” (jest klucz `welcomeBand.where`) i „Yarnmark” wpisane na sztywno w karcie
+- [x] `tickets.onlineDeadline`: ta sama data w obu językach (16.04 / April 16)
+- [x] `tickets.onlineDeadline`: data z `FairEdition.onlineSalesDeadline` przez `datetime` (jak w `docs/edition-rollover.md`)
+- [x] `tickets.gadgetGuaranteed`: rok z `FairEdition.upcomingEditionYear` przez `{{year}}`
+- [x] „Hala 100-lecia KS Cracovia” (klucz `welcomeBand.where`) i „Yarnmark” (klucz `tickets.eventName`) na karcie z tłumaczeń
 - [ ] Stałe wymiary karty 376×500px
 - [ ] `color="white"` zamiast koloru z `BackgroundColors`
 - [ ] `TicketOrderTypography`: token odstępu (`RedesignSpacings.lg`) użyty jako `line-height`

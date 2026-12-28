@@ -122,7 +122,7 @@ export const TicketCard = () => {
       </TitleWrapper>
 
       <FlexColumnLayout $padding="none" $gap="md">
-        <TicketTitle $size="lg">Yarnmark</TicketTitle>
+        <TicketTitle $size="lg">{t('tickets.eventName')}</TicketTitle>
 
         {TicketsToggles.enabled ? (
           <BuyTicketLink
@@ -145,7 +145,7 @@ export const TicketCard = () => {
           {t('tickets.eventDateProvisional', { date: FairEdition.upcomingEditionDate })}
         </Typography>
 
-        <Typography $size="sm">Hala 100-lecia KS Cracovia</Typography>
+        <Typography $size="sm">{t('welcomeBand.where')}</Typography>
         {TicketsToggles.enabled && (
           <PriceWrapper>
             {TicketPrices.promoEnabled ? (
