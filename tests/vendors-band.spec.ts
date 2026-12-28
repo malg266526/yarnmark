@@ -42,8 +42,7 @@ test('checks vendors band on phone', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'the desktop layout is checked by the vendors band test');
   test.skip(!!process.env.CI, 'fedora vs ubuntu differences');
 
-  let assignedStandsCalls = 0;
-  stubVendorsApi(page, () => assignedStandsCalls++);
+  stubVendorsApi(page);
   await page.goto('/home');
 
   await page.evaluate(() => document.fonts.ready);
@@ -54,8 +53,39 @@ test('checks vendors band on phone', async ({ page, isMobile }) => {
     .locator('xpath=self::*[not(ancestor-or-self::a)]');
   await expect(title).toHaveCount(1);
   await expect(page.locator('#vendors').getByRole('img')).toHaveCount(2);
-  expect(assignedStandsCalls).toBe(1);
 
   await expect(title.locator('..')).toHaveScreenshot('vendors-band-title-phone.png');
   await expect(page.locator('#vendors')).toHaveScreenshot('vendors-band-phone.png');
+});
+
+test('shows the vendor name tooltip on click and keyboard focus', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'a touch tap fires mouse events around the tap unlike a real desktop mouse');
+
+  stubVendorsApi(page);
+  await page.goto('/home');
+
+  const logo = page.getByRole('button', { name: 'Alpaka Yarn Studio' });
+  const tooltip = page.getByText('Alpaka Yarn Studio', { exact: true });
+
+  await expect(tooltip).toHaveCount(0);
+
+  await logo.focus();
+  await expect(tooltip).toBeVisible();
+
+  await logo.blur();
+  await expect(tooltip).toHaveCount(0);
+
+  await logo.click();
+  await expect(tooltip).toBeVisible();
+});
+
+test('requests vendors only once on phone', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'only the phone layout used to request vendors more than once');
+
+  let assignedStandsCalls = 0;
+  stubVendorsApi(page, () => assignedStandsCalls++);
+  await page.goto('/home');
+
+  await expect(page.locator('#vendors').getByRole('img')).toHaveCount(2);
+  expect(assignedStandsCalls).toBe(1);
 });
