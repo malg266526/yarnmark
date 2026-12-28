@@ -1,6 +1,6 @@
 # Status porządków na stronie głównej (`/home`)
 
-Stan na 2026-12-12, gałąź `tickets_band`.
+Stan na 2026-12-28, gałąź `tickets_band`.
 
 ## Zakończone
 
@@ -16,25 +16,30 @@ W commicie `d6dcad3 tickets promo price`:
 - [x] Zapamiętywanie kliknięcia w hooku `useBuyTicketVisited`
 - [x] Ceny w `ticketsConfig.ts` (`regular: 32`, `promo: 28`, `promoEnabled`), klucz `tickets.priceAmount`, fixture `setTicketPrices`
 
-Bez commita (typecheck, lint, testy jednostkowe i e2e przechodzą):
+W commicie `568cbcc tickets refactor`:
 
 - [x] „Kup bilet” jest linkiem do `TICKETS_URL`, gdy sprzedaż jest włączona, i przyciskiem `disabled`, gdy jest wyłączona
 - [x] Usunięte `aria-label="buy_ticket"` i `aria-label="instagram"`
 - [x] Poprawione literówki w `pl.tsx`: „wstępu”, „wejściu”, „będą” (2x)
 
-Czeka na decyzję:
+W commicie `2e52123 tickets band - button fix`:
 
 - [x] Przechylenie „Kup bilet” o ok. 6° u osób, które już kliknęły: `animation-name: none` zamiast `paused`, gdy przycisk nie ma się trząść
+- [x] Test e2e na przechylenie w `tests/tickets-toggles.spec.ts`
 
-Do zaproponowania:
+W commitach `430cf28`, `c1edf55` i `792a6b4` (typecheck, lint, testy jednostkowe i e2e przechodzą):
 
 - [x] `tickets.onlineDeadline`: ta sama data w obu językach (16.04 / April 16)
 - [x] `tickets.onlineDeadline`: data z `FairEdition.onlineSalesDeadline` przez `datetime` (jak w `docs/edition-rollover.md`)
 - [x] `tickets.gadgetGuaranteed`: rok z `FairEdition.upcomingEditionYear` przez `{{year}}`
 - [x] „Hala 100-lecia KS Cracovia” (klucz `welcomeBand.where`) i „Yarnmark” (klucz `tickets.eventName`) na karcie z tłumaczeń
 - [x] Karta: `TICKET_CARD_WIDTH` + `min-height` zamiast sztywnego `height` (pomiar: bez przepełnień, wygląd identyczny)
-- [ ] `color="white"` zamiast koloru z `BackgroundColors`
 - [x] `TicketOrderTypography`: `line-height: 2` (te same 40px dla `md`, bez tokenu odstępu)
+- [x] Test wizualny `tests/tickets-band.spec.ts` (Chromium i Firefox, desktop)
+
+Zostało:
+
+- [ ] `color="white"` zamiast koloru z `BackgroundColors`
 
 ## Odłożone na później
 
@@ -44,3 +49,6 @@ Do zaproponowania:
 - [ ] Link `#navigation` w menu na telefonie nie ma celu
 - [ ] Tytuły bandów nie są nagłówkami `h2`
 - [ ] Stara cena i kod promocyjny: dalsze zmiany później
+- [ ] Band lokalizacji: przy szerokości 800px wystaje poza ekran (strona przewija się w bok o ok. 170px)
+- [ ] `npm run edition:check` nie działa: Node nie rozwiązuje aliasu `@/` w `workflow-helpers/checkEdition.ts`
+- [ ] `docs/edition-rollover-active.md`, sekcja 6: cena jest teraz w `ticketsConfig.ts`, termin w `FairEdition.onlineSalesDeadline`, a rok gadżetu ustawia się sam

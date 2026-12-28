@@ -10,3 +10,14 @@ test('checks patterns band', async ({ page, isMobile }) => {
     stylePath: 'tests/styles/hide-menu.css'
   });
 });
+
+test('checks patterns band on phone', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'the desktop layout is checked by the patterns band test');
+  test.skip(!!process.env.CI, 'fedora vs ubuntu differences');
+
+  await page.goto('/home');
+
+  await page.evaluate(() => document.fonts.ready);
+
+  await expect(page.locator('#patterns')).toHaveScreenshot('patterns-band-phone.png');
+});
