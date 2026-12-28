@@ -101,7 +101,6 @@ export const en: TranslationsShape = {
         'You can buy an entry ticket to Krakoski Yarnmark on the official website of the store włóczykijki.pl!',
       keepYourEmail: 'Save the email with your ticket number, which you will receive after purchasing your ticket.',
       proofOfPurchase: 'You will show this proof of purchase when entering Yarnmark ;)',
-      availableSoon: 'Available soon',
       currentlyUnavailable:
         "We're already preparing the next edition! Tickets coming soon, and we'll announce the start of sales on our <0>Instagram</0>.",
       onlineDeadline:
@@ -226,7 +225,8 @@ export const en: TranslationsShape = {
         startAndStop: 'Place of departure and end of the cruise:',
         time: 'Cruise time:',
         price: 'Price',
-        priceIncludesYarnmarkTicket: 'The price includes an entry ticket to the <strong>Krakoski Yarnmark 2026<strong>',
+        priceIncludesYarnmarkTicket:
+          'The price includes an entry ticket to the <strong>Krakoski Yarnmark 2026</strong>',
         route: 'Route:'
       },
       invitation: 'We heartily invite you for an unforgettable cruise on the charming Vistula River in Cracow.',
@@ -969,12 +969,12 @@ export const en: TranslationsShape = {
         materials_sat:
           '<ul>' +
           '<li>Druty <strong>4.5 mm</strong> do żakardu + druty <strong>3-3.5 mm</strong> do ściągacza (żyłka min. 60 cm do Magic Loop)</li>' +
-          '<li>Włóczkę zapewnia sponsor <strong>GABO Wool<strong></li>' +
+          '<li>Włóczkę zapewnia sponsor <strong>GABO Wool</strong></li>' +
           '</ul>',
         materials_sun:
           '<ul>' +
           '<li>Druty <strong>4.5 mm</strong> do żakardu + druty <strong>3-3.5 mm</strong> do ściągacza (żyłka min. 60 cm do Magic Loop)</li>' +
-          '<li>Włóczkę zapewnia sponsor <strong>Strikke<strong></li>' +
+          '<li>Włóczkę zapewnia sponsor <strong>Strikke</strong></li>' +
           '</ul>',
         description:
           'Praca na wzorze na komin żakardowy dla początkujących, podobny do Easy Peasy Cowl. ' +
@@ -1005,7 +1005,7 @@ export const en: TranslationsShape = {
         title_heels: 'Różne rodzaje pięt - Niedziela',
         materials_socks:
           '<ul>' +
-          '<li>Włóczkę zapewnia sponsor <strong>Biferno<strong></li>' +
+          '<li>Włóczkę zapewnia sponsor <strong>Biferno</strong></li>' +
           '<li>Druty: 3-3.5 mm (na żyłce lub skarpetkowe)</li>' +
           '<li>Miara krawiecka, markery agrafkowe, nożyczki</li>' +
           '</ul>',

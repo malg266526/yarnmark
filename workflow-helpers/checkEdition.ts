@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
-import { type EditionMarker, findEditionMarkers } from '@/utils/editionCheckUtils.ts';
-import { EDITION_CHECK_ALLOWLIST } from '@/configs/editionCheckAllowlist.ts';
+import { type EditionMarker, findEditionMarkers } from '../src/utils/editionCheckUtils.ts';
+import { EDITION_CHECK_ALLOWLIST } from '../src/configs/editionCheckAllowlist.ts';
 
 const ROOT_DIR = process.cwd();
 const SOURCE_DIR = join(ROOT_DIR, 'src');

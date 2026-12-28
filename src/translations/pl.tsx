@@ -53,7 +53,6 @@ export const pl = {
         'Bilety online będą dostępne w sprzedaży do {{date, datetime(day: 2-digit)}}.{{date, datetime(month: 2-digit)}}, do godz. 18:00.',
       availability: 'W dniu wydarzenia bilety będą dostępne w kasie na miejscu.',
       gadgetGuaranteed: 'Do pierwszych 1000 zakupionych biletów dołączamy Yarnmarkowy gadżet {{year}}!',
-      availableSoon: 'Start 14.02 9:00',
       currentlyUnavailable:
         'Już szykujemy kolejną edycję! Bilety wkrótce, a o starcie sprzedaży damy znać na naszym <0>Instagramie</0>.',
       promoPrice: 'cena promocyjna do końca lutego',
@@ -967,12 +966,12 @@ export const pl = {
         materials_sat:
           '<ul>' +
           '<li>Druty <strong>4.5 mm</strong> do żakardu + druty <strong>3-3.5 mm</strong> do ściągacza (żyłka min. 60 cm do Magic Loop)</li>' +
-          '<li>Włóczkę zapewnia sponsor <strong>GABO Wool<strong></li>' +
+          '<li>Włóczkę zapewnia sponsor <strong>GABO Wool</strong></li>' +
           '</ul>',
         materials_sun:
           '<ul>' +
           '<li>Druty <strong>4.5 mm</strong> do żakardu + druty <strong>3-3.5 mm</strong> do ściągacza (żyłka min. 60 cm do Magic Loop)</li>' +
-          '<li>Włóczkę zapewnia sponsor <strong>Strikke<strong></li>' +
+          '<li>Włóczkę zapewnia sponsor <strong>Strikke</strong></li>' +
           '</ul>',
         description:
           'Praca na wzorze na komin żakardowy dla początkujących, podobny do Easy Peasy Cowl. ' +
@@ -1003,7 +1002,7 @@ export const pl = {
         title_heels: 'Różne rodzaje pięt - Niedziela',
         materials_socks:
           '<ul>' +
-          '<li>Włóczkę zapewnia sponsor <strong>Biferno<strong></li>' +
+          '<li>Włóczkę zapewnia sponsor <strong>Biferno</strong></li>' +
           '<li>Druty: 3-3.5 mm (na żyłce lub skarpetkowe)</li>' +
           '<li>Miara krawiecka, markery agrafkowe, nożyczki</li>' +
           '</ul>',
