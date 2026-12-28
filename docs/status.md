@@ -45,7 +45,7 @@ Analiza z 2026-12-28, bez zmian w kodzie. Pliki: `MainPage.tsx` (tytuł i tło),
 Błędy:
 
 - [x] Test wizualny `tests/vendors-band.spec.ts`: względne adresy logotypów w danych testowych i zrzuty nagrane od nowa (wcześniej zapisane były zepsute obrazki)
-- [ ] Telefon: tytuł „Wystawcy” jest nad elementem z `id="vendors"`, więc link z menu przewija pod tytuł. Objąć tytuł i listę jednym `id`
+- [x] Telefon: tytuł „Wystawcy” i lista są w jednym elemencie `id="vendors"`, więc link z menu pokazuje tytuł
 - [ ] Telefon: lista wystawców pobiera się z API dwa razy, bo `usePhone` zaczyna od `false` i strona najpierw renderuje układ komputerowy. Dotyczy całej strony, nie tylko tego bandu
 - [ ] Tryb `archive`: tytuł nie dostaje `EDITION_TITLE_OPTIONS`, więc klucz `vendors_archive` („Wystawcy {{year}}”) nie jest używany, wbrew `docs/edition-rollover.md`
 
@@ -72,6 +72,7 @@ Sprawdzone, bez uwag: 60 logotypów układa się równo i nie wywołuje przewija
 - [x] Wspólne tytuły bandów są nagłówkami `h2`, a „Krakoski Yarnmark” na karcie zaproszenia `h1`
 - [x] Band lokalizacji ma tytuł `h2` (`Band.Title`)
 - [ ] `AfterBand` nie ma tytułu `h2`
+- [x] Telefon: przyklejony nagłówek (112px) nie zasłania bandów po kliknięciu linku w menu (`scroll-padding-top` w `Header.tsx`)
 - [ ] Stara cena i kod promocyjny: dalsze zmiany później
 - [x] Band lokalizacji: do 1024px mapa nad kartą, strona nie przewija się w bok
 - [ ] `npm run edition:check` nie działa: Node nie rozwiązuje aliasu `@/` w `workflow-helpers/checkEdition.ts`
