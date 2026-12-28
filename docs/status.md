@@ -40,7 +40,7 @@ W commitach `430cf28`, `c1edf55` i `792a6b4` (typecheck, lint, testy jednostkowe
 
 ## Do zrobienia: band wystawców (`#vendors`)
 
-Analiza z 2026-12-28. Pliki: `bands/VendorsBand.tsx` (tytuł i tło), `VendorsList.tsx`, `useVendorLogoTooltip.ts`, `useAssignedStandVendors.ts`, `tests/vendors-band.spec.ts`.
+Analiza z 2026-12-28. Pliki: `bands/vendors/VendorsBand.tsx` (tytuł i tło), `bands/vendors/VendorsList.tsx`, `bands/vendors/useVendorLogoTooltip.ts`, `useAssignedStandVendors.ts`, `tests/vendors-band.spec.ts`.
 
 Błędy:
 
@@ -59,8 +59,8 @@ Porządki:
 - [x] Logotypy ładowały się od razu, choć band jest nisko na stronie: `Picture` ma opcjonalny `loading` (przekazywany na `img`), logo wystawców dostaje `loading="lazy"`; test `lazy-loads vendor logos when the band is reached` sprawdza atrybut i załadowanie obojga logo po zjechaniu do bandu (testów „żadnego żądania przed zjechaniem” nie da się zrobić stabilnie, bo przeglądarki pobierają leniwe obrazy z wyprzedzeniem zależnym od połączenia)
 - [x] `VendorsList.tsx`: odstępy zamienione na `RedesignSpacings.lg` i `RedesignSpacings.sm` (te same wartości; `padding` telefonu też na tokenach); `Grid` nie jest eksportowany
 - [x] Wydzielony komponent `bands/VendorsBand.tsx`: obie wersje tytułu i tła, na telefon i komputer, są poza `MainPage` (commit `00798a1`)
-- [ ] `VendorsList.tsx` i `useVendorLogoTooltip.ts` nadal leżą w `main-page/`: przenieść razem z bandem do `bands/vendors/`, jak bilety
-- [ ] `docs/edition-rollover-active.md`: punkty o ręcznej podmianie logotypów w `VendorsList.tsx` i `minifiedLogos/` są nieaktualne, logotypy przychodzą z API
+- [x] `VendorsList.tsx` i `useVendorLogoTooltip.ts` przeniesione razem z `VendorsBand.tsx` do `bands/vendors/`, jak bilety (2026-12-28)
+- [x] `docs/edition-rollover-active.md`: usunięte nieaktualne punkty o ręcznej podmianie logotypów w `VendorsList.tsx` i `minifiedLogos/`, logotypy przychodzą z API (2026-12-28)
 
 Sprawdzone, bez uwag: 60 logotypów układa się równo i nie wywołuje przewijania w bok, powtórzone logotypy są usuwane, a sortowanie ma test jednostkowy.
 

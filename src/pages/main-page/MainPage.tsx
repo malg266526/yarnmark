@@ -18,7 +18,7 @@ import { FoodBand } from './FoodBand';
 import { BandsToggles } from '@/configs/toggles';
 import { EDITION_TITLE_OPTIONS } from '@/configs/fairEditionConfig';
 import { TicketCard } from './bands/ticket/TicketCard';
-import { VendorsBand } from './bands/VendorsBand';
+import { VendorsBand } from './bands/vendors/VendorsBand';
 import { CruiseBand } from './bands/CruiseBand';
 import { WorkshopsScheduleMobileBand } from './workshops/WorkshopsScheduleMobileBand';
 import { AfterBand } from './bands/AfterBand';

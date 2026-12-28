@@ -4,7 +4,7 @@ import { usePhone } from '@/hooks/usePhone';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
 import { EDITION_TITLE_OPTIONS } from '@/configs/fairEditionConfig';
 import styled from 'styled-components';
-import { VendorsList } from '../VendorsList';
+import { VendorsList } from './VendorsList';
 
 const VendorsPhoneSection = styled.div`
   width: 100%;
