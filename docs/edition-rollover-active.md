@@ -7,7 +7,7 @@ Przegląd trybów i przełączników: [edition-rollover.md](./edition-rollover.m
 ## 1. Przełączenie trybu i czyszczenie archiwum
 
 - [x] `src/configs/fairEditionConfig.ts` → `mode: 'active'` – tytuły Wystawcy, Warsztaty, Patroni medialni, Partnerzy włóczkowi tracą rok automatycznie
-- [ ] Wystawcy: `BandsToggles.vendorsEnabled = false`, potem wyczyść logotypy w `src/pages/main-page/VendorsList.tsx` (i nieużywane pliki w `src/assets/images/minifiedLogos/`)
+- [ ] Wystawcy: `BandsToggles.vendorsEnabled = false`. W kodzie nie ma logotypów do czyszczenia: band pobiera z API wystawców z przypisanymi stoiskami
 - [ ] Warsztaty: `BandsToggles.workshopsEnabled = false`, potem wyczyść `WorkshopsConfig` w `src/pages/main-page/workshops/workshopsConfig.tsx` (i opisy warsztatów w tłumaczeniach)
 - [ ] Partnerzy: wyczyść `PARTNERS` i `WOOL_PATRONS` w `src/pages/main-page/bands/TeamAndPartnersBand.tsx` albo zostaw do czasu nowych logotypów
 
@@ -21,7 +21,7 @@ Przegląd trybów i przełączników: [edition-rollover.md](./edition-rollover.m
 - [ ] Informacje dla wystawców: `infoForVendorsPage.title`, `infoForVendorsPage.registration.wantToJoin`, `infoForVendorsPage.registration.start` – rok i data startu naboru
 - [ ] Regulamin sprzedaży stoisk: `vendorsStatue` (`title`, `subtitle`, definicje, warunki). **Terminy są wiążące prawnie**: data targów, termin zgłoszeń, ogłoszenia wyników, płatności, zgłoszenia współdzielenia stoiska
 - [ ] Mapa hali ze stoiskami: `src/assets/hall.json` – układ i rezerwacje na nową edycję (`BandsToggles.hallMapEnabled`)
-- [ ] Po ogłoszeniu listy: nowe logotypy w `VendorsList.tsx`, potem `BandsToggles.vendorsEnabled = true`
+- [ ] Po ogłoszeniu listy: sprawdź, że API przypisanych stoisk zwraca tylko wystawców nowej edycji i ich logotypy, potem `BandsToggles.vendorsEnabled = true`
 
 ## 4. Warsztaty
 

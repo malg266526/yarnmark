@@ -13,7 +13,7 @@ window.onresize = () => {
 const handlers: ((newWidth: number) => void)[] = [];
 
 export const usePhone = () => {
-  const [isPhone, setIsPhone] = useState(false);
+  const [isPhone, setIsPhone] = useState(lastWindowInnerWidth <= phoneScreenSize);
   const handler = useCallback((newWidth: number) => setIsPhone(newWidth <= phoneScreenSize), [setIsPhone]);
 
   useLayoutEffect(() => {
@@ -35,7 +35,7 @@ export const usePhone = () => {
 const tabletScreenSize = Number(ScreenSize.tablet.replace('px', ''));
 
 export const useTablet = () => {
-  const [isTablet, setIsTablet] = useState(false);
+  const [isTablet, setIsTablet] = useState(lastWindowInnerWidth <= tabletScreenSize);
   const handler = useCallback((newWidth: number) => setIsTablet(newWidth <= tabletScreenSize), [setIsTablet]);
 
   useLayoutEffect(() => {

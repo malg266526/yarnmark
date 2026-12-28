@@ -1,4 +1,4 @@
-import { InvitationCardWrapper, VendorsPhoneSection } from './MainPage.styled';
+import { InvitationCardWrapper } from './MainPage.styled';
 import { PageContent } from '@/components/PageContent';
 import { NavigationBand } from './bands/NavigationBand';
 import { Header } from '../menu/Header';
@@ -18,7 +18,7 @@ import { FoodBand } from './FoodBand';
 import { BandsToggles } from '@/configs/toggles';
 import { EDITION_TITLE_OPTIONS } from '@/configs/fairEditionConfig';
 import { TicketCard } from './bands/ticket/TicketCard';
-import { VendorsList } from './VendorsList';
+import { VendorsBand } from './bands/vendors/VendorsBand';
 import { CruiseBand } from './bands/CruiseBand';
 import { WorkshopsScheduleMobileBand } from './workshops/WorkshopsScheduleMobileBand';
 import { AfterBand } from './bands/AfterBand';
@@ -58,15 +58,7 @@ export const MainPage = () => {
             </>
           )}
 
-          {BandsToggles.vendorsEnabled && (
-            <VendorsPhoneSection id="vendors">
-              <Band.SecondaryTitle>{t('vendors')}</Band.SecondaryTitle>
-
-              <Band.CenteredColumn id="vendorsList" size="lg" padding="none" color={BackgroundColors.vendors}>
-                <VendorsList />
-              </Band.CenteredColumn>
-            </VendorsPhoneSection>
-          )}
+          {BandsToggles.vendorsEnabled && <VendorsBand id="vendors" />}
 
           {BandsToggles.goldenPretzelEnabled && <GoldenPretzelBand id="goldenPretzel" />}
 
@@ -96,19 +88,7 @@ export const MainPage = () => {
 
           <LocationBand id="location" />
 
-          {BandsToggles.vendorsEnabled && (
-            <Band.CenteredColumn
-              id="vendors"
-              size="md"
-              gap="lg"
-              padding="xxxl"
-              color={BackgroundColors.vendors}
-              justify="center"
-            >
-              <Band.Title>{t('vendors')}</Band.Title>
-              <VendorsList />
-            </Band.CenteredColumn>
-          )}
+          {BandsToggles.vendorsEnabled && <VendorsBand id="vendors" />}
 
           {BandsToggles.cruiseEnabled && <CruiseBand id="cruise" />}
 

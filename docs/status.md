@@ -1,6 +1,6 @@
 # Status porządków na stronie głównej (`/home`)
 
-Stan na 2026-12-28, gałąź `tickets_band`.
+Stan na 2026-12-28, gałąź `vendors-refactor`.
 
 ## Zakończone
 
@@ -40,26 +40,27 @@ W commitach `430cf28`, `c1edf55` i `792a6b4` (typecheck, lint, testy jednostkowe
 
 ## Do zrobienia: band wystawców (`#vendors`)
 
-Analiza z 2026-12-28, bez zmian w kodzie. Pliki: `MainPage.tsx` (tytuł i tło), `VendorsList.tsx`, `useVendorLogoTooltip.ts`, `useAssignedStandVendors.ts`, `tests/vendors-band.spec.ts`.
+Analiza z 2026-12-28. Pliki: `bands/vendors/VendorsBand.tsx` (tytuł i tło), `bands/vendors/VendorsList.tsx`, `bands/vendors/useVendorLogoTooltip.ts`, `useAssignedStandVendors.ts`, `tests/vendors-band.spec.ts`.
 
 Błędy:
 
 - [x] Test wizualny `tests/vendors-band.spec.ts`: względne adresy logotypów w danych testowych i zrzuty nagrane od nowa (wcześniej zapisane były zepsute obrazki)
 - [x] Telefon: tytuł „Wystawcy” i lista są w jednym elemencie `id="vendors"`, więc link z menu pokazuje tytuł
-- [ ] Telefon: lista wystawców pobiera się z API dwa razy, bo `usePhone` zaczyna od `false` i strona najpierw renderuje układ komputerowy. Dotyczy całej strony, nie tylko tego bandu
-- [ ] Tryb `archive`: tytuł nie dostaje `EDITION_TITLE_OPTIONS`, więc klucz `vendors_archive` („Wystawcy {{year}}”) nie jest używany, wbrew `docs/edition-rollover.md`
+- [x] Telefon: lista wystawców pobiera się z API raz. `usePhone` i `useTablet` od pierwszego renderu znają szerokość okna (commit `01b5836`), a liczbę zapytań sprawdza osobny test w `tests/vendors-band.spec.ts`, który działa też na GitHubie
+- [x] Tryb `archive`: tytuł bandu i przycisk w nawigacji pokazują „Wystawcy 2026” (`EDITION_TITLE_OPTIONS`), jak w `docs/edition-rollover.md`
 
 Do decyzji:
 
-- [ ] Pusta lista lub błąd API: na komputerze zostaje sam tytuł w bandzie 600px, na telefonie tytuł i pusty pas 80px. Ukryć band czy pokazać tekst (treść do zatwierdzenia)?
-- [ ] Nazwa wystawcy jest widoczna tylko po najechaniu myszą, czyli nie na telefonie i nie z klawiatury (czytniki ekranu mają `alt`). Pokazać nazwę pod logo czy dymek także po dotknięciu i fokusie?
+- [x] Pusta lista lub błąd API: zostaje tak, jak jest (sam tytuł i puste tło), decyzja z 2026-12-28
+- [x] Nazwa wystawcy była widoczna tylko po najechaniu myszą. Decyzja (2026-12-28): dymek zostaje, ale pokazuje się też po kliknięciu logo i po ustawieniu na nim fokusówki klawiatury; znika, gdy kursor zejdzie z logo lub gdy logo straci fokus. Logo to od teraz fokusowalny przycisk (współdzielony `Button`), a jego nazwą jest nazwa sklepu
 
 Porządki:
 
-- [ ] Logotypy ładują się od razu, choć band jest nisko na stronie: dodać `loading="lazy"` (`Picture` nie przyjmuje jeszcze tego propa)
-- [ ] `VendorsList.tsx`: odstępy `40px` i `20px` zamienić na `RedesignSpacings.lg` i `RedesignSpacings.sm`; `Grid` nie musi być eksportowany
-- [ ] Przenieść band do `bands/vendors/`, jak bilety: `MainPage` ma dziś dwie wersje tytułu i tła, osobno dla telefonu i komputera
-- [ ] `docs/edition-rollover-active.md`: punkty o ręcznej podmianie logotypów w `VendorsList.tsx` i `minifiedLogos/` są nieaktualne, logotypy przychodzą z API
+- [x] Logotypy ładowały się od razu, choć band jest nisko na stronie: `Picture` ma opcjonalny `loading` (przekazywany na `img`), logo wystawców dostaje `loading="lazy"`; test `lazy-loads vendor logos when the band is reached` sprawdza atrybut i załadowanie obojga logo po zjechaniu do bandu (testów „żadnego żądania przed zjechaniem” nie da się zrobić stabilnie, bo przeglądarki pobierają leniwe obrazy z wyprzedzeniem zależnym od połączenia)
+- [x] `VendorsList.tsx`: odstępy zamienione na `RedesignSpacings.lg` i `RedesignSpacings.sm` (te same wartości; `padding` telefonu też na tokenach); `Grid` nie jest eksportowany
+- [x] Wydzielony komponent `bands/VendorsBand.tsx`: obie wersje tytułu i tła, na telefon i komputer, są poza `MainPage` (commit `00798a1`)
+- [x] `VendorsList.tsx` i `useVendorLogoTooltip.ts` przeniesione razem z `VendorsBand.tsx` do `bands/vendors/`, jak bilety (2026-12-28)
+- [x] `docs/edition-rollover-active.md`: usunięte nieaktualne punkty o ręcznej podmianie logotypów w `VendorsList.tsx` i `minifiedLogos/`, logotypy przychodzą z API (2026-12-28)
 
 Sprawdzone, bez uwag: 60 logotypów układa się równo i nie wywołuje przewijania w bok, powtórzone logotypy są usuwane, a sortowanie ma test jednostkowy.
 

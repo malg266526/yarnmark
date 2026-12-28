@@ -13,6 +13,7 @@ import { Band } from '@/components/bands/Band';
 import mapIcon from '@/assets/figmaIcons/map_icon.svg';
 import hamburgerIconUrl from '@/assets/figmaIcons/hamburger_icon.svg';
 import { BandsToggles, TicketsToggles } from '@/configs/toggles';
+import { EDITION_TITLE_OPTIONS } from '@/configs/fairEditionConfig';
 import { TICKETS_URL } from '@/configs/contacts';
 
 const InfoSectionWrapper = styled.div`
@@ -82,7 +83,7 @@ export const NavigationBand = ({ id }: NavigationBandProps) => {
         {BandsToggles.vendorsEnabled && (
           <NavigationItem as="a" href="/home#vendors">
             <Icon $size="xl" $zIndex={0} $src={storeIconUrl} />
-            <Typography $size="sm">{t('vendors')}</Typography>
+            <Typography $size="sm">{t('vendors', EDITION_TITLE_OPTIONS)}</Typography>
           </NavigationItem>
         )}
 
