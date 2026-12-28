@@ -55,6 +55,7 @@ export const VendorsList = () => {
             alt={storeName}
             picture={{ fallbackUrl: logoUrl }}
             style={VENDOR_LOGO_STYLE}
+            loading="lazy"
           />
           {tooltip?.logoUrl === logoUrl && <Tooltip text={storeName} position={tooltip.position} />}
         </VendorLogoFrame>

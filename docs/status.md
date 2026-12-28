@@ -56,7 +56,7 @@ Do decyzji:
 
 Porządki:
 
-- [ ] Logotypy ładują się od razu, choć band jest nisko na stronie: dodać `loading="lazy"` (`Picture` nie przyjmuje jeszcze tego propa)
+- [x] Logotypy ładowały się od razu, choć band jest nisko na stronie: `Picture` ma opcjonalny `loading` (przekazywany na `img`), logo wystawców dostaje `loading="lazy"`; test `lazy-loads vendor logos when the band is reached` sprawdza atrybut i załadowanie obojga logo po zjechaniu do bandu (testów „żadnego żądania przed zjechaniem” nie da się zrobić stabilnie, bo przeglądarki pobierają leniwe obrazy z wyprzedzeniem zależnym od połączenia)
 - [x] `VendorsList.tsx`: odstępy zamienione na `RedesignSpacings.lg` i `RedesignSpacings.sm` (te same wartości; `padding` telefonu też na tokenach); `Grid` nie jest eksportowany
 - [x] Wydzielony komponent `bands/VendorsBand.tsx`: obie wersje tytułu i tła, na telefon i komputer, są poza `MainPage` (commit `00798a1`)
 - [ ] `VendorsList.tsx` i `useVendorLogoTooltip.ts` nadal leżą w `main-page/`: przenieść razem z bandem do `bands/vendors/`, jak bilety
