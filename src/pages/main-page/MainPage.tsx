@@ -1,4 +1,4 @@
-import { InvitationCardWrapper } from './MainPage.styled';
+import { InvitationCardWrapper, VendorsPhoneSection } from './MainPage.styled';
 import { PageContent } from '@/components/PageContent';
 import { NavigationBand } from './bands/NavigationBand';
 import { Header } from '../menu/Header';
@@ -59,13 +59,13 @@ export const MainPage = () => {
           )}
 
           {BandsToggles.vendorsEnabled && (
-            <>
+            <VendorsPhoneSection id="vendors">
               <Band.SecondaryTitle>{t('vendors')}</Band.SecondaryTitle>
 
-              <Band.CenteredColumn id="vendors" size="lg" padding="none" color={BackgroundColors.vendors}>
+              <Band.CenteredColumn id="vendorsList" size="lg" padding="none" color={BackgroundColors.vendors}>
                 <VendorsList />
               </Band.CenteredColumn>
-            </>
+            </VendorsPhoneSection>
           )}
 
           {BandsToggles.goldenPretzelEnabled && <GoldenPretzelBand id="goldenPretzel" />}

@@ -8,12 +8,14 @@ export const FairEdition: {
   upcomingEditionNumber: number;
   upcomingEditionYear: number;
   upcomingEditionDate: Date;
+  onlineSalesDeadline: Date;
   pastEditionYear: number;
 } = {
   mode: 'active',
   upcomingEditionNumber: 4,
   upcomingEditionYear: 2027,
   upcomingEditionDate: new Date(2027, 3, 17),
+  onlineSalesDeadline: new Date(2027, 3, 16),
   pastEditionYear: 2026
 };
 

@@ -8,6 +8,7 @@ export const BackgroundColors = {
   navigationBand: 'rgba(233, 232, 232, 0.60)',
 
   ticketBand: '#ECEBEB', // rgb(236, 235, 235)
+  ticketBandDesktop: 'white',
   workshopsBand: '#F9F9F9', // rgb(249, 249, 249)
   footer: '#f9f9f9',
 

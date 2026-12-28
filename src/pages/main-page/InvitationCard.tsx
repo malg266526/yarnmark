@@ -48,7 +48,7 @@ export const InvitationCard = ({ id }: InvitationCardProps) => {
   return (
     <SlantedCornersBox id={id} overflowSize="10px" width="400px" padding="none">
       <Content $gap="none">
-        <Band.Title>{FAIR_NAME}</Band.Title>
+        <Band.Title as="h1">{FAIR_NAME}</Band.Title>
 
         <MiddleSection $gap="md">
           <Typography $size="sm">{t('welcomeBand.invitation', { edition: UPCOMING_EDITION_NUMERAL })}</Typography>

@@ -7,9 +7,10 @@ import { Typography } from '@/components/Typography';
 import { ScreenSize } from '@/styles/screeen-size';
 import { useTablet } from '@/hooks/usePhone';
 import { TicketsToggles } from '@/configs/toggles';
+import { FairEdition } from '@/configs/fairEditionConfig';
 import { INSTAGRAM_URL } from '@/configs/contacts';
 import { Trans } from 'react-i18next';
-import { TextColors } from '@/styles/theme';
+import { BackgroundColors, TextColors } from '@/styles/theme';
 
 const InstagramLink = styled.a`
   color: ${TextColors.accent};
@@ -51,8 +52,10 @@ const TicketOrderDescription = styled.div`
   }
 `;
 
+const ORDER_TEXT_LINE_HEIGHT = 2;
+
 const TicketOrderTypography = styled(Typography)`
-  line-height: ${RedesignSpacings.lg};
+  line-height: ${ORDER_TEXT_LINE_HEIGHT};
 `;
 
 interface TicketCardBandProps {
@@ -64,7 +67,7 @@ export const TicketCardBand = ({ id }: TicketCardBandProps) => {
   const isTablet = useTablet();
 
   return (
-    <Band.NarrowColumn id={id} color="white" gap="sm" padding={isTablet ? 'lg' : 'xxl'}>
+    <Band.NarrowColumn id={id} color={BackgroundColors.ticketBandDesktop} gap="sm" padding={isTablet ? 'lg' : 'xxl'}>
       <Band.Title>{t('tickets.yarnmarkTickets')}</Band.Title>
 
       <Content>
@@ -79,8 +82,12 @@ export const TicketCardBand = ({ id }: TicketCardBandProps) => {
 
               <TicketOrderTypography $size="md">{t('tickets.keepYourEmail')}</TicketOrderTypography>
               <TicketOrderTypography $size="md">{t('tickets.proofOfPurchase')}</TicketOrderTypography>
-              <TicketOrderTypography $size="md">{t('tickets.onlineDeadline')}</TicketOrderTypography>
-              <TicketOrderTypography $size="md">{t('tickets.gadgetGuaranteed')}</TicketOrderTypography>
+              <TicketOrderTypography $size="md">
+                {t('tickets.onlineDeadline', { date: FairEdition.onlineSalesDeadline })}
+              </TicketOrderTypography>
+              <TicketOrderTypography $size="md">
+                {t('tickets.gadgetGuaranteed', { year: FairEdition.upcomingEditionYear })}
+              </TicketOrderTypography>
 
               <TicketOrderTypography $size="md">{t('tickets.availability')}</TicketOrderTypography>
             </>
@@ -89,13 +96,7 @@ export const TicketCardBand = ({ id }: TicketCardBandProps) => {
               <Trans
                 i18nKey="tickets.currentlyUnavailable"
                 components={[
-                  <InstagramLink
-                    key="instagram_url"
-                    href={INSTAGRAM_URL}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="instagram"
-                  />
+                  <InstagramLink key="instagram_url" href={INSTAGRAM_URL} target="_blank" rel="noreferrer" />
                 ]}
               />
             </TicketOrderTypography>

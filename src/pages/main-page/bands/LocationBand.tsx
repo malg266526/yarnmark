@@ -11,7 +11,9 @@ import { BackgroundPicture } from '@/components/BackgroundPicture';
 import { BackgroundColors } from '@/styles/theme';
 import { RedesignSpacings } from '@/styles/spacings';
 import { DropShadow, Radius } from '@/styles/cards';
+import { ScreenSize } from '@/styles/screeen-size';
 import { useToggle } from '@/hooks/useToggle';
+import { useTablet } from '@/hooks/usePhone';
 import chevronDownIcon from '@/assets/figmaIcons/chevron_down-icon.svg';
 import { Icon } from '@/components/Icon';
 
@@ -22,6 +24,10 @@ const MapIframeWrapper = styled.div`
   border-radius: ${Radius.md};
   box-shadow: ${DropShadow.md};
   align-self: flex-start;
+
+  @media (max-width: ${ScreenSize.tablet}) {
+    align-self: center;
+  }
 `;
 
 const BusesSection = styled.div<{ $isOpen?: boolean }>`
@@ -62,9 +68,7 @@ const EventLocationCard = () => {
 
   return (
     <SlantedCornersBox width="500px" padding="md" gap="sm">
-      <Typography $size="xl" $weight="bold">
-        {t('spotBand.title')}
-      </Typography>
+      <Band.Title>{t('spotBand.title')}</Band.Title>
 
       <Typography $size="sm">{t('spotBand.address')}</Typography>
       <Typography $size="sm">{t('spotBand.description')}</Typography>
@@ -107,9 +111,17 @@ type LocationSectionType = {
 
 export const LocationBand = ({ id }: LocationSectionType) => {
   const t = useTypedTranslation();
+  const isTablet = useTablet();
 
   return (
-    <Band.Solid id={id} justify="space-around" size="xl" gap="md" color={BackgroundColors.navigationBand}>
+    <Band.Solid
+      id={id}
+      direction={isTablet ? 'column' : 'row'}
+      justify="space-around"
+      size="xl"
+      gap="md"
+      color={BackgroundColors.navigationBand}
+    >
       <BackgroundPicture $size="70%" $filter="grayscale(0.2) brightness(1.3) contrast(0.8)">
         <source srcSet={halaAvifImageSrc} type="image/avif" />
         <source srcSet={halaWebpImageSrc} type="image/avif" />

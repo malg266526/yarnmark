@@ -35,6 +35,11 @@ jobs:
         if: always()
         run: yarn lint
 
+      - name: Unit tests
+        id: unit-tests
+        if: always()
+        run: yarn test
+
       - name: Format check
         id: format-check
         if: always()

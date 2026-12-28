@@ -10,29 +10,39 @@ interface BandTitleProps {
   children?: ReactNode;
 }
 
-const CenteredTypography = styled(Typography)`
+interface MainBandTitleProps extends BandTitleProps {
+  as?: 'h1' | 'h2';
+}
+
+const BandHeading = styled(Typography)`
+  margin: 0;
+`;
+
+const CenteredBandHeading = styled(BandHeading)`
   text-align: center;
 `;
 
-export const BandTitle = ({ children }: BandTitleProps) => {
+export const BandTitle = ({ children, as = 'h2' }: MainBandTitleProps) => {
   const isPhone = usePhone();
 
   if (isPhone) {
     return (
-      <CenteredTypography $size="lg" $weight="bold">
+      <CenteredBandHeading as={as} $size="lg" $weight="bold">
         {children}
-      </CenteredTypography>
+      </CenteredBandHeading>
     );
   }
 
   return (
-    <Typography $size="xl" $weight="bold">
+    <BandHeading as={as} $size="xl" $weight="bold">
       {children}
-    </Typography>
+    </BandHeading>
   );
 };
 
 const SecondaryTitle = styled(Typography)`
+  margin: 0;
+
   @media (max-width: ${ScreenSize.phone}) {
     color: ${TextColors.secondary};
   }
@@ -49,7 +59,7 @@ const SecondaryTitleWrapper = styled.div`
 
 export const SecondaryBandTitle = ({ children }: BandTitleProps) => (
   <SecondaryTitleWrapper>
-    <SecondaryTitle $size="xl" $weight="bold">
+    <SecondaryTitle as="h2" $size="xl" $weight="bold">
       {children}
     </SecondaryTitle>
   </SecondaryTitleWrapper>

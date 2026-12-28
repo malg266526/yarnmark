@@ -4,11 +4,19 @@ import { Curtain } from '@/components/Curtain';
 import { Typography } from '@/components/Typography';
 import { LanguageSwitcher } from '../LanguageSwitcher';
 import { useToggle } from '@/hooks/useToggle';
-import styled from 'styled-components';
+import styled, { createGlobalStyle } from 'styled-components';
 import { RedesignSpacings } from '@/styles/spacings';
 import { TextColors } from '@/styles/theme';
 import { Button } from '@/components/Button';
 import dotsVerticalIcon from '@/assets/figmaIcons/dots_vertical_icon.svg';
+
+const PHONE_HEADER_HEIGHT = '112px';
+
+const PhoneHeaderScrollOffset = createGlobalStyle`
+  html {
+    scroll-padding-top: ${PHONE_HEADER_HEIGHT};
+  }
+`;
 
 const MobileHeader = styled.header`
   display: flex;
@@ -53,6 +61,7 @@ export const Header = () => {
   if (isPhone) {
     return (
       <>
+        <PhoneHeaderScrollOffset />
         <Curtain onClick={toggleMenu} $active={isMenuOpen} />
 
         <MobileHeader>

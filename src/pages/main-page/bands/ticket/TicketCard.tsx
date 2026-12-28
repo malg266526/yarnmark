@@ -4,17 +4,23 @@ import { useTypedTranslation } from '@/translations/useTypedTranslation';
 import styled, { css } from 'styled-components';
 import { Card } from '@/components/Card';
 import { RedesignSpacings } from '@/styles/spacings';
-import { TextColors } from '@/styles/theme';
+import { GrayScale, TextColors } from '@/styles/theme';
 import { ScreenSize } from '@/styles/screeen-size';
 import { Radius } from '@/styles/cards';
 import { FontSize } from '@/styles/font-size';
 import { CtaButton } from '@/components/Button';
 import { TicketsToggles } from '@/configs/toggles';
 import { FairEdition } from '@/configs/fairEditionConfig';
+import { TICKETS_URL } from '@/configs/contacts';
+import { useBuyTicketVisited } from './useBuyTicketVisited';
+import { TicketPrices } from './ticketsConfig';
+
+const TICKET_CARD_WIDTH = '376px';
+const TICKET_CARD_MIN_HEIGHT = '500px';
 
 const TicketCardLayout = styled(Card)`
-  width: 376px;
-  height: 500px;
+  width: ${TICKET_CARD_WIDTH};
+  min-height: ${TICKET_CARD_MIN_HEIGHT};
   padding: ${RedesignSpacings.md} ${RedesignSpacings.xs};
   gap: ${RedesignSpacings.md};
   justify-content: center;
@@ -43,17 +49,17 @@ const PriceWrapper = styled.div`
   gap: ${RedesignSpacings.xxs};
 `;
 
-// const OldPrice = styled(Typography)`
-//   text-decoration: line-through;
-//   color: ${GrayScale[600]};
-//   opacity: 0.7;
-// `;
-//
-// const PromoInfo = styled(Typography)`
-//   color: ${TextColors.secondary};
-//   font-size: ${FontSize.xs};
-//   font-weight: 500;
-// `;
+const OldPrice = styled(Typography)`
+  text-decoration: line-through;
+  color: ${GrayScale[600]};
+  opacity: 0.7;
+`;
+
+const PromoInfo = styled(Typography)`
+  color: ${TextColors.secondary};
+  font-size: ${FontSize.xs};
+  font-weight: 500;
+`;
 
 const ShakeAnimationFrames = css`
   @keyframes shake {
@@ -99,21 +105,18 @@ const BuyTicketLink = styled(CtaButton)<{ $shouldShake?: boolean; disabled?: boo
 
   ${ShakeAnimationFrames};
 
-  animation-name: shake;
+  animation-name: ${({ $shouldShake }) => ($shouldShake ? 'shake' : 'none')};
   animation-duration: 4s;
   animation-iteration-count: infinite;
-  animation-play-state: ${({ $shouldShake }) => ($shouldShake ? 'running' : 'paused')};
 `;
 
 export const TicketCard = () => {
   const t = useTypedTranslation();
+  const [isBuyTicketVisited, setBuyTicketVisited] = useBuyTicketVisited();
 
-  const onBuyTicketClicked = () => {
-    localStorage.setItem('isBuyLinkVisited', 'true');
-    window.open('https://wloczykijki.pl/pl/c/Krakoski-Yarnmark-bilety/357', '_blank');
-  };
+  const onBuyTicketClicked = () => setBuyTicketVisited(true);
 
-  const shouldShake = localStorage.getItem('isBuyLinkVisited') !== 'true';
+  const shouldShake = TicketsToggles.enabled && !isBuyTicketVisited;
 
   return (
     <TicketCardLayout>
@@ -122,30 +125,41 @@ export const TicketCard = () => {
       </TitleWrapper>
 
       <FlexColumnLayout $padding="none" $gap="md">
-        <TicketTitle $size="lg">Yarnmark</TicketTitle>
+        <TicketTitle $size="lg">{t('tickets.eventName')}</TicketTitle>
 
-        <BuyTicketLink
-          onClick={onBuyTicketClicked}
-          aria-label="buy_ticket"
-          $shouldShake={shouldShake}
-          disabled={!TicketsToggles.enabled}
-        >
-          {t('tickets.buyTicket')}
-        </BuyTicketLink>
+        {TicketsToggles.enabled ? (
+          <BuyTicketLink
+            as="a"
+            href={TICKETS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={onBuyTicketClicked}
+            $shouldShake={shouldShake}
+          >
+            {t('tickets.buyTicket')}
+          </BuyTicketLink>
+        ) : (
+          <BuyTicketLink disabled $shouldShake={false}>
+            {t('tickets.buyTicket')}
+          </BuyTicketLink>
+        )}
 
         <Typography $size="sm">
           {t('tickets.eventDateProvisional', { date: FairEdition.upcomingEditionDate })}
         </Typography>
 
-        <Typography $size="sm">Hala 100-lecia KS Cracovia</Typography>
+        <Typography $size="sm">{t('welcomeBand.where')}</Typography>
         {TicketsToggles.enabled && (
           <PriceWrapper>
-            {/*<OldPrice size="sm">32 zł</OldPrice>*/}
-
-            {/* Nowa cena - wyróżniona Twoim kolorem accent */}
-            <TicketPrice $size="lg">32 zł</TicketPrice>
-
-            {/*<PromoInfo size="xs">{t('tickets.promoPrice')}</PromoInfo>*/}
+            {TicketPrices.promoEnabled ? (
+              <>
+                <OldPrice $size="sm">{t('tickets.priceAmount', { price: TicketPrices.regular })}</OldPrice>
+                <TicketPrice $size="lg">{t('tickets.priceAmount', { price: TicketPrices.promo })}</TicketPrice>
+                <PromoInfo $size="xs">{t('tickets.promoPrice')}</PromoInfo>
+              </>
+            ) : (
+              <TicketPrice $size="lg">{t('tickets.priceAmount', { price: TicketPrices.regular })}</TicketPrice>
+            )}
           </PriceWrapper>
         )}
       </FlexColumnLayout>
