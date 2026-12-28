@@ -7,7 +7,3 @@ export const InvitationCardWrapper = styled.div`
   justify-content: flex-end;
   width: ${INVITATION_AREA_WIDTH};
 `;
-
-export const VendorsPhoneSection = styled.div`
-  width: 100%;
-`;
