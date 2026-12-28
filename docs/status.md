@@ -24,7 +24,7 @@ Bez commita (typecheck, lint, testy jednostkowe i e2e przechodzą):
 
 Czeka na decyzję:
 
-- [ ] Przechylenie „Kup bilet” o ok. 6° u osób, które już kliknęły (widać dopiero przy włączonej sprzedaży). Propozycja: `animation-name: none` zamiast `paused`, gdy przycisk nie ma się trząść
+- [x] Przechylenie „Kup bilet” o ok. 6° u osób, które już kliknęły: `animation-name: none` zamiast `paused`, gdy przycisk nie ma się trząść
 
 Do zaproponowania:
 

@@ -19,6 +19,15 @@ test('disables buy ticket button when tickets are disabled', async ({ page, setT
   await expect(page.getByRole('button', { name: 'Buy a ticket', exact: true })).toBeDisabled();
 });
 
+test('keeps buy ticket straight when it was already clicked', async ({ page, setToggles }) => {
+  await setToggles({ tickets: { enabled: true } });
+  await page.addInitScript(() => localStorage.setItem('isBuyLinkVisited', 'true'));
+
+  await page.goto('/home');
+
+  await expect(page.getByRole('link', { name: 'Buy a ticket', exact: true })).toHaveCSS('transform', 'none');
+});
+
 test('shows ticket price when tickets are enabled', async ({ page, setToggles }) => {
   await setToggles({ tickets: { enabled: true } });
 

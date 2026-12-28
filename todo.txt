@@ -3,3 +3,19 @@ bouncy hover on icons buttons
 ikonki - kliknij tu
 
 jedzenie - rozszerzany box na mobile + delikatny shadow, mozna wziac ramke z invitation card
+
+statystyki w adminie (/admin/analytics) - tabela: zrodlo wejscia, kraj, liczba wejsc, zakres 7/30/90 dni
+- backend (yarnmark-api.com): wlaczyc Google Analytics Data API, konto serwisowe z kluczem JSON (tylko na serwerze), dodac je w GA jako "Wyswietlajacy", potrzebny numer uslugi GA (property ID, nie G-K1CRQVKKLS)
+- endpoint: GET /api/admin/analytics?days=30, token admina -> { "rows": [ { "source": "facebook.com", "countryId": "PL", "sessions": 120 } ] }
+  runReport: wymiary sessionSource + countryId, metryka sessions, filtr hostName != localhost
+- frontend wzorem strony users: src/domain/adminAnalytics/ (api + zod + testy vitest), src/pages/admin/analytics/ (strona, hook useAdminAnalytics, widok z tabela, styled, utils), trasa w App.tsx, pozycja w menu AdminLayout, test playwright z mockiem API
+- nazwy krajow z kodu ISO przez Intl.DisplayNames (bez recznych tlumaczen)
+- do decyzji: kto pisze backend i w czym; uprawnienie (kazdy admin / view-submissions / nowe view-analytics)
+- teksty do zatwierdzenia (pl / en):
+  menu: Statystyki / Statistics
+  tytul: Statystyki wejść / Visit statistics
+  zakres: Ostatnie 7 dni, Ostatnie 30 dni, Ostatnie 90 dni / Last 7 days, Last 30 days, Last 90 days
+  kolumny: Źródło, Kraj, Wejścia / Source, Country, Visits
+  (direct): Wejście bezpośrednie / Direct visit
+  brak danych: Brak wejść w wybranym okresie. / No visits in the selected period.
+  blad: Nie udało się pobrać statystyk. Spróbuj ponownie. / The statistics could not be loaded. Please try again.

@@ -102,10 +102,9 @@ const BuyTicketLink = styled(CtaButton)<{ $shouldShake?: boolean; disabled?: boo
 
   ${ShakeAnimationFrames};
 
-  animation-name: shake;
+  animation-name: ${({ $shouldShake }) => ($shouldShake ? 'shake' : 'none')};
   animation-duration: 4s;
   animation-iteration-count: infinite;
-  animation-play-state: ${({ $shouldShake }) => ($shouldShake ? 'running' : 'paused')};
 `;
 
 export const TicketCard = () => {
