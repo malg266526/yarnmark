@@ -15,9 +15,12 @@ import { TICKETS_URL } from '@/configs/contacts';
 import { useBuyTicketVisited } from './useBuyTicketVisited';
 import { TicketPrices } from './ticketsConfig';
 
+const TICKET_CARD_WIDTH = '376px';
+const TICKET_CARD_MIN_HEIGHT = '500px';
+
 const TicketCardLayout = styled(Card)`
-  width: 376px;
-  height: 500px;
+  width: ${TICKET_CARD_WIDTH};
+  min-height: ${TICKET_CARD_MIN_HEIGHT};
   padding: ${RedesignSpacings.md} ${RedesignSpacings.xs};
   gap: ${RedesignSpacings.md};
   justify-content: center;

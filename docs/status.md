@@ -32,9 +32,9 @@ Do zaproponowania:
 - [x] `tickets.onlineDeadline`: data z `FairEdition.onlineSalesDeadline` przez `datetime` (jak w `docs/edition-rollover.md`)
 - [x] `tickets.gadgetGuaranteed`: rok z `FairEdition.upcomingEditionYear` przez `{{year}}`
 - [x] „Hala 100-lecia KS Cracovia” (klucz `welcomeBand.where`) i „Yarnmark” (klucz `tickets.eventName`) na karcie z tłumaczeń
-- [ ] Stałe wymiary karty 376×500px
+- [x] Karta: `TICKET_CARD_WIDTH` + `min-height` zamiast sztywnego `height` (pomiar: bez przepełnień, wygląd identyczny)
 - [ ] `color="white"` zamiast koloru z `BackgroundColors`
-- [ ] `TicketOrderTypography`: token odstępu (`RedesignSpacings.lg`) użyty jako `line-height`
+- [x] `TicketOrderTypography`: `line-height: 2` (te same 40px dla `md`, bez tokenu odstępu)
 
 ## Odłożone na później
 

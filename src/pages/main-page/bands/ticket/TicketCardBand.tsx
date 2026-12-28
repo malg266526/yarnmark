@@ -52,8 +52,10 @@ const TicketOrderDescription = styled.div`
   }
 `;
 
+const ORDER_TEXT_LINE_HEIGHT = 2;
+
 const TicketOrderTypography = styled(Typography)`
-  line-height: ${RedesignSpacings.lg};
+  line-height: ${ORDER_TEXT_LINE_HEIGHT};
 `;
 
 interface TicketCardBandProps {
