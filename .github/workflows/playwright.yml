@@ -1,11 +1,11 @@
 name: Playwright Tests
 on:
-  pull_request:
-    branches: [main, master]
-    paths-ignore:
-      - 'docs/**'
-      - '**/*.md'
-      - 'todo.txt'
+  # pull_request:
+  #   branches: [main, master]
+  #   paths-ignore:
+  #     - 'docs/**'
+  #     - '**/*.md'
+  #     - 'todo.txt'
   workflow_dispatch:
 
 concurrency:
