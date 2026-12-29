@@ -1,4 +1,3 @@
-import { useCallback, useRef, useState } from 'react';
 import { Band } from '@/components/bands/Band';
 import { BackgroundColors } from '@/styles/theme';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
@@ -6,8 +5,9 @@ import { usePhone } from '@/hooks/usePhone';
 import { OrganizerDetailsCard } from './OrganizerDetailsCard';
 import { OrganizerAvatar } from './OrganizerAvatar';
 import { PartnersSection } from './PartnersSection';
-import { ORGANIZER_IMAGES, organizerSlugs, type OrganizerSlug } from './organizers';
+import { ORGANIZER_IMAGES, organizerSlugs } from './organizers';
 import { PARTNERS, WOOL_PATRONS } from './partners';
+import { useActiveOrganizer } from './useActiveOrganizer';
 import { LayoutWithActiveOrganizer, OrganizersGrid, Separator } from './TeamAndPartnersBand.styled';
 import { EDITION_TITLE_OPTIONS } from '@/configs/fairEditionConfig';
 
@@ -18,22 +18,7 @@ interface TeamAndPartnersBandProps {
 export const TeamAndPartnersBand = ({ id }: TeamAndPartnersBandProps) => {
   const t = useTypedTranslation();
   const isPhone = usePhone();
-  const detailRef = useRef<HTMLDivElement | null>(null);
-
-  const [activeSlug, setActiveSlug] = useState<OrganizerSlug>(() => {
-    const randomIndex = Math.floor(Math.random() * organizerSlugs.length);
-    return organizerSlugs[randomIndex];
-  });
-
-  const onOrganizerClick = useCallback(
-    (slug: OrganizerSlug) => {
-      setActiveSlug(slug);
-      if (isPhone) {
-        detailRef.current?.scrollIntoView({ behavior: 'smooth' });
-      }
-    },
-    [isPhone]
-  );
+  const { activeSlug, detailRef, onOrganizerClick } = useActiveOrganizer();
 
   return (
     <Band.CenteredColumn id={id} size="md" color={BackgroundColors.card} padding={isPhone ? 'lg' : 'xxxl'}>

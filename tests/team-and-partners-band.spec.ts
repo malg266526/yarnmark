@@ -33,3 +33,17 @@ test('checks team and partners band on phone', async ({ page, isMobile }) => {
     stylePath: 'tests/styles/hide-header.css'
   });
 });
+
+test('shows the clicked organizer in the details card', async ({ page }) => {
+  await page.addInitScript(() => {
+    Math.random = () => 0;
+  });
+  await page.goto('/home');
+  const band = page.locator('#teamAndPartners');
+  const cardInstagram = band.getByRole('link', { name: /^@/ });
+  await expect(cardInstagram).toHaveText('@evvoola');
+
+  await band.getByRole('button', { name: /Karo/ }).click();
+
+  await expect(cardInstagram).toHaveText('@pannaodszydelka');
+});
