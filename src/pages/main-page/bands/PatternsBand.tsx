@@ -5,7 +5,7 @@ import { useTypedTranslation } from '@/translations/useTypedTranslation';
 import { YARNMARK_PATTERNS } from './patterns/patternsConfig';
 import { groupPatternsByEdition } from './patterns/patternsUtils';
 import { EDITION_PHOTOS } from './patterns/patternsPictures';
-import { PatternEntry } from './patterns/PatternEntry';
+import { PatternCredit } from './patterns/PatternCredit';
 import {
   EditionKicker,
   EditionPanel,
@@ -48,7 +48,7 @@ export const PatternsBand = ({ id }: PatternsBandProps) => {
               <EditionKicker>{t('patternsBand.edition', { year })}</EditionKicker>
               <PanelEntries $isStacked={isTablet}>
                 {patterns.map((pattern) => (
-                  <PatternEntry key={pattern.id} pattern={pattern} isPhone={isPhone} />
+                  <PatternCredit key={pattern.id} pattern={pattern} isPhone={isPhone} />
                 ))}
               </PanelEntries>
             </PanelBody>

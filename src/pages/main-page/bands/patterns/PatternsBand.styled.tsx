@@ -2,8 +2,11 @@ import styled from 'styled-components';
 import { Picture } from '@/components/Picture';
 import { Kicker } from '@/components/Kicker';
 import { Card } from '@/components/Card';
+import { Link, SecondaryLink } from '@/components/Link';
 import { FontSize } from '@/styles/font-size';
 import { RedesignSpacings } from '@/styles/spacings';
+
+const VIVID_LINK_BACKGROUND = '#ff69b4';
 
 export const EditionKicker = styled(Kicker)`
   font-size: ${FontSize.sm};
@@ -55,4 +58,12 @@ export const PanelEntries = styled.div<{ $isStacked: boolean }>`
     flex: ${({ $isStacked }) => ($isStacked ? '0 1 auto' : '1 1 0')};
     min-width: 0;
   }
+`;
+
+export const PatternLink = styled(Link)`
+  background-color: ${VIVID_LINK_BACKGROUND};
+`;
+
+export const PatternSecondaryLink = styled(SecondaryLink)`
+  background-color: ${VIVID_LINK_BACKGROUND};
 `;

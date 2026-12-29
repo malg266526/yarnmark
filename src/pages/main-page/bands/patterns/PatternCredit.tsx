@@ -1,15 +1,15 @@
 import { FlexColumnLayout } from '@/components/FlexColumnLayout';
 import { Typography } from '@/components/Typography';
-import { Link, SecondaryLink } from '@/components/Link';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
+import { PatternLink, PatternSecondaryLink } from './PatternsBand.styled';
 import type { YarnmarkPattern } from './patternsConfig';
 
-type PatternEntryProps = {
+type PatternCreditProps = {
   pattern: YarnmarkPattern;
   isPhone: boolean;
 };
 
-export const PatternEntry = ({ pattern, isPhone }: PatternEntryProps) => {
+export const PatternCredit = ({ pattern, isPhone }: PatternCreditProps) => {
   const t = useTypedTranslation();
 
   return (
@@ -19,9 +19,9 @@ export const PatternEntry = ({ pattern, isPhone }: PatternEntryProps) => {
       </Typography>
 
       {pattern.ravelryUrl && (
-        <Link to={pattern.ravelryUrl} target="_blank" rel="noreferrer">
+        <PatternLink to={pattern.ravelryUrl} target="_blank" rel="noreferrer">
           {t('patternsBand.viewOnRavelry')}
-        </Link>
+        </PatternLink>
       )}
 
       <Typography $size="md">
@@ -29,9 +29,9 @@ export const PatternEntry = ({ pattern, isPhone }: PatternEntryProps) => {
         {pattern.author.instagram && (
           <>
             {' '}
-            <SecondaryLink to={pattern.author.instagram.url} target="_blank" rel="noreferrer">
+            <PatternSecondaryLink to={pattern.author.instagram.url} target="_blank" rel="noreferrer">
               {pattern.author.instagram.handle}
-            </SecondaryLink>
+            </PatternSecondaryLink>
           </>
         )}
       </Typography>
