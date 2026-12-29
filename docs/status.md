@@ -8,7 +8,7 @@ Analiza z 2026-12-28 (Chromium, wersja angielska, 8 szerokości od 320 do 1920px
 
 - [x] Test wizualny na telefonie: przyklejony nagłówek zasłania tytuł i część zdjęcia. Ukryć nagłówek i nagrać zrzut od nowa
 - [x] Linki w `PatternCredit.tsx` mają 24px, a tekst „Autorstwa…” obok jest mniejszy. Decyzja (2026-12-28): wyrównać rozmiar linku do tekstu
-- [ ] Nazwa `@moracraft.handmade` wystaje poza kartę i jest ucięta: 37px przy 641px i 1025px, 6px przy 320px (z proporcji kart: ok. 641–708px i 1025–1158px). Wpisy pod sobą, gdy nie mieszczą się obok siebie, karty w kolumnie na wąskim tablecie; test e2e, że żaden link nie wystaje poza kartę. Robić razem z rozmiarem linków
+- [x] Nazwa `@moracraft.handmade` wystaje poza kartę i jest ucięta: 37px przy 641px i 1025px, 6px przy 320px (z proporcji kart: ok. 641–708px i 1025–1158px). Wpisy pod sobą, gdy nie mieszczą się obok siebie, karty w kolumnie na wąskim tablecie; test e2e, że żaden link nie wystaje poza kartę. Robić razem z rozmiarem linków
 - [x] Zdjęcia ładują się od razu, choć band jest nisko na stronie (AVIF: 460 KB i 212 KB): `loading="lazy"`, jak u wystawców
 - [ ] Zdjęcie La Gru Gru (`DSC04493.*`) ma 5748×3114px, a wyświetla się najwyżej na 624px szerokości: mniejsze wersje wszystkich trzech formatów, ok. 1600px szerokości
 - [ ] Nazwy wzorów są zwykłym tekstem. Decyzja (2026-12-28): nagłówki `h3`, wygląd bez zmian

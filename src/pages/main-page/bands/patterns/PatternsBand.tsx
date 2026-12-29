@@ -1,6 +1,6 @@
 import { Band } from '@/components/bands/Band';
 import { BackgroundColors } from '@/styles/theme';
-import { usePhone, useTablet } from '@/hooks/usePhone';
+import { usePhone } from '@/hooks/usePhone';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
 import { YARNMARK_PATTERNS } from './patternsConfig';
 import { groupPatternsByEdition } from './patternsUtils';
@@ -15,7 +15,6 @@ type PatternsBandProps = {
 export const PatternsBand = ({ id }: PatternsBandProps) => {
   const t = useTypedTranslation();
   const isPhone = usePhone();
-  const isTablet = useTablet();
   const editions = groupPatternsByEdition(YARNMARK_PATTERNS);
 
   return (
@@ -29,9 +28,9 @@ export const PatternsBand = ({ id }: PatternsBandProps) => {
     >
       <Band.Title>{t('patternsBand.title')}</Band.Title>
 
-      <PanelsRow $direction={isPhone ? 'column' : 'row'}>
+      <PanelsRow>
         {editions.map(({ year, patterns }) => (
-          <EditionPanel key={year} $grow={EDITION_PHOTOS[year].ratio} $isStacked={isPhone}>
+          <EditionPanel key={year} $grow={EDITION_PHOTOS[year].ratio}>
             <PanelPhoto
               $ratio={EDITION_PHOTOS[year].ratio}
               picture={EDITION_PHOTOS[year].picture}
@@ -40,7 +39,7 @@ export const PatternsBand = ({ id }: PatternsBandProps) => {
             />
             <PanelBody>
               <EditionKicker>{t('patternsBand.edition', { year })}</EditionKicker>
-              <PanelEntries $isStacked={isTablet}>
+              <PanelEntries>
                 {patterns.map((pattern) => (
                   <PatternCredit key={pattern.id} pattern={pattern} isPhone={isPhone} />
                 ))}
