@@ -11,6 +11,7 @@ import { Band } from '@/components/bands/Band';
 import mapIcon from '@/assets/figmaIcons/map_icon.svg';
 
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
+import { TICKETS_URL } from '@/configs/contacts';
 import { BandsToggles, TicketsToggles } from '@/configs/toggles';
 import { FairEdition } from '@/configs/fairEditionConfig';
 
@@ -65,7 +66,7 @@ export const CoreInfoBand = ({ id }: CoreInfoBandProps) => {
                 <Link
                   key="tickets_url"
                   target="_blank"
-                  href="https://wloczykijki.pl/pl/c/Krakoski-Yarnmark-bilety/357"
+                  href={TICKETS_URL}
                   aria-label="tickets"
                   aria-disabled={!TicketsToggles.enabled}
                   style={TicketsToggles.enabled ? undefined : { pointerEvents: 'none', color: GrayScale[500] }}

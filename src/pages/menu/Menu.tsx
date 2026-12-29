@@ -29,6 +29,7 @@ import burgerImageUrl from '@/assets/iconify/burger.svg';
 import shirtIcon from '@/assets/figmaIcons/menu/shirt.svg';
 import partyIcon from '@/assets/iconify/party-icon.svg';
 import usersIcon from '@/assets/iconify/users.svg';
+import { TICKETS_URL } from '@/configs/contacts';
 import { BandsToggles, TicketsToggles } from '@/configs/toggles';
 
 const RootLayout = styled.nav<{ $isOpen?: boolean; $isVisible?: boolean }>`
@@ -224,7 +225,7 @@ export const Menu = ({ isVisible, closeMenu }: UpgradedMenuProps) => {
 
         <TicketsSection $isOpen={isMenuExpanded}>
           <MenuItem
-            href="https://wloczykijki.pl/pl/c/Krakoski-Yarnmark-bilety/357"
+            href={TICKETS_URL}
             target="_blank"
             $isOpen={isMenuExpanded}
             aria-label={t('menu.entranceTicket')}

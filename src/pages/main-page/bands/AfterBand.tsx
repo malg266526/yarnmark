@@ -25,6 +25,7 @@ import ticketWebpSrc from '@/assets/images/after/entry-ticket.webp';
 import raveJpgSrc from '@/assets/images/after/rave2.jpg';
 import raveAvifSrc from '@/assets/images/after/rave2.avif';
 import raveWebpSrc from '@/assets/images/after/rave2.webp';
+import { TICKETS_URL } from '@/configs/contacts';
 import { TicketsToggles } from '@/configs/toggles';
 import styled from 'styled-components';
 
@@ -132,11 +133,7 @@ export const AfterBand = ({ id }: CruiseBandType) => {
             </Typography>
 
             <StyledLinkWrapper>
-              <Link
-                disabled={!TicketsToggles.afterTickets}
-                target="_blank"
-                to="https://wloczykijki.pl/pl/c/Krakoski-Yarnmark-bilety/357"
-              >
+              <Link disabled={!TicketsToggles.afterTickets} target="_blank" to={TICKETS_URL}>
                 {t('cashmereTicketsBand.buyTickets')}
               </Link>
             </StyledLinkWrapper>

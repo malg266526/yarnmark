@@ -126,6 +126,6 @@ Pliki: `bands/GoldenPretzelBand.tsx`, `tests/golden-pretzel-band.spec.ts`.
 
 ## Odłożone na później
 
-- [ ] `TICKETS_URL` wpisany na sztywno w `AfterBand` i `Menu`
+- [x] `TICKETS_URL` wpisany na sztywno w `AfterBand` i `Menu`
 - [ ] Format daty niespójny między pl i en
 - [ ] Stara cena i kod promocyjny: dalsze zmiany później
