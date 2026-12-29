@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 import { Typography } from '@/components/Typography';
-import { GrayScale } from '@/styles/theme';
+import { GrayScale, OrganizerColors } from '@/styles/theme';
 import { RedesignSpacings } from '@/styles/spacings';
 import { ScreenSize } from '@/styles/screeen-size';
 
@@ -63,18 +63,18 @@ export const AvatarButton = styled.button<{ $active: boolean }>`
 
   img {
     border-radius: 50%;
-    border: 5px solid ${({ $active }) => ($active ? '#793b3b' : GrayScale[100])};
+    border: 5px solid ${({ $active }) => ($active ? OrganizerColors.accent : GrayScale[100])};
     transition: all 0.3s ease;
     object-fit: cover;
   }
 
   &:hover img {
     transform: scale(1.05);
-    border-color: #793b3b;
+    border-color: ${OrganizerColors.accent};
   }
 
   ${Typography} {
-    color: ${({ $active }) => ($active ? '#793b3b' : GrayScale[600])};
+    color: ${({ $active }) => ($active ? OrganizerColors.accent : GrayScale[600])};
   }
 `;
 

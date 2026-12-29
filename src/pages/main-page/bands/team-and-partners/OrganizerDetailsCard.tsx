@@ -1,7 +1,7 @@
 import styled, { keyframes } from 'styled-components';
 import { Typography } from '@/components/Typography';
 import { Picture, type PictureType } from '@/components/Picture';
-import { BackgroundColors, GrayScale, TextColors } from '@/styles/theme';
+import { BackgroundColors, GrayScale, OrganizerColors, TextColors } from '@/styles/theme';
 import { RedesignSpacings } from '@/styles/spacings';
 import { ScreenSize } from '@/styles/screeen-size';
 import { FlexColumnLayout } from '@/components/FlexColumnLayout';
@@ -67,7 +67,7 @@ const DescriptionText = styled(Typography)`
 
 const InstagramLink = styled.a`
   text-decoration: none;
-  color: #793b3b;
+  color: ${OrganizerColors.accent};
   margin-top: auto;
   padding-top: ${RedesignSpacings.md};
 
@@ -93,7 +93,7 @@ export const OrganizerDetailsCard = ({ name, title, description, instagram, imag
 
       <Content $gap="xs" $padding="none">
         <div>
-          <Typography $size="lg" $weight="bold" $color="#793b3b">
+          <Typography $size="lg" $weight="bold" $color={OrganizerColors.accent}>
             {name}
           </Typography>
           {title && (
