@@ -37,8 +37,7 @@ export const rebootStyles = css`
   h4,
   h5,
   h6 {
-    margin-top: 0;
-    margin-bottom: 0.5rem;
+    margin: 0;
     font-weight: 500;
     line-height: 1.2;
     color: inherit;

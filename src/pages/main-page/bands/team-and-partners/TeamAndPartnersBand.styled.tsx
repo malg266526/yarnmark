@@ -99,10 +99,6 @@ export const PartnersSectionWrapper = styled.div`
   gap: ${RedesignSpacings.md};
 `;
 
-export const PartnersTitle = styled(Typography)`
-  margin: 0;
-`;
-
 export const PartnersLogos = styled.div`
   display: flex;
   justify-content: center;

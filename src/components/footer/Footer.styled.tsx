@@ -1,7 +1,7 @@
 import styled from 'styled-components';
-import { ScreenSize } from '../../styles/screeen-size';
-import { RedesignSpacings } from '../../styles/spacings';
-import { BackgroundColors, TextColors } from '../../styles/theme';
+import { ScreenSize } from '@/styles/screeen-size.ts';
+import { RedesignSpacings } from '@/styles/spacings.ts';
+import { BackgroundColors, TextColors } from '@/styles/theme.ts';
 import { FontSize } from '../../styles/font-size';
 
 export const FooterRoot = styled.div`
@@ -35,6 +35,7 @@ export const LeftBackgroundImage = styled.img<{ src: string }>`
 `;
 
 export const TransparentText = styled.h2`
+  margin-bottom: 0.5rem;
   font-size: ${FontSize.xxs};
   color: transparent;
 `;

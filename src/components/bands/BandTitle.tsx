@@ -14,11 +14,7 @@ interface MainBandTitleProps extends BandTitleProps {
   as?: 'h1' | 'h2';
 }
 
-const BandHeading = styled(Typography)`
-  margin: 0;
-`;
-
-const CenteredBandHeading = styled(BandHeading)`
+const CenteredBandHeading = styled(Typography)`
   text-align: center;
 `;
 
@@ -34,15 +30,13 @@ export const BandTitle = ({ children, as = 'h2' }: MainBandTitleProps) => {
   }
 
   return (
-    <BandHeading as={as} $size="xl" $weight="bold">
+    <Typography as={as} $size="xl" $weight="bold">
       {children}
-    </BandHeading>
+    </Typography>
   );
 };
 
 const SecondaryTitle = styled(Typography)`
-  margin: 0;
-
   @media (max-width: ${ScreenSize.phone}) {
     color: ${TextColors.secondary};
   }

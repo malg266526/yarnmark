@@ -9,7 +9,6 @@ import { Trans } from 'react-i18next';
 export const TextH2 = styled.h2`
   font-size: ${FontSize.lg};
   font-weight: 600;
-  margin-bottom: 0;
 `;
 
 export const AfterPartySection = () => {

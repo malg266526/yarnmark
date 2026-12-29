@@ -38,7 +38,6 @@ export const ProposalSection = styled.section`
 `;
 
 export const ProposalSectionTitle = styled.h2`
-  margin: 0;
   font-family: ${FontFamilies.primary};
   font-size: ${FontSize.lg};
   color: ${TextColors.primary};
@@ -414,7 +413,6 @@ export const ApplicationHeader = styled.header`
 `;
 
 export const ApplicationTitle = styled.h2`
-  margin: 0;
   font-family: ${FontFamilies.primary};
   font-size: ${FontSize.xl};
   color: ${TextColors.primary};
@@ -898,7 +896,6 @@ export const StandGroupCard = styled.article`
 `;
 
 export const StandGroupTitle = styled.h2`
-  margin: 0;
   padding-bottom: ${RedesignSpacings.xs};
   border-bottom: 2px solid ${BackgroundColors.green.medium};
   font-family: ${FontFamilies.primary};

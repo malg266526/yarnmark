@@ -1,7 +1,8 @@
 import { Picture } from '@/components/Picture';
+import { Typography } from '@/components/Typography';
 import { TextColors } from '@/styles/theme';
 import type { Partner } from './partners';
-import { LogoWrapper, PartnersLogos, PartnersSectionWrapper, PartnersTitle } from './TeamAndPartnersBand.styled';
+import { LogoWrapper, PartnersLogos, PartnersSectionWrapper } from './TeamAndPartnersBand.styled';
 
 const LOGO_HEIGHT = 60;
 
@@ -12,9 +13,9 @@ type PartnersSectionProps = {
 
 export const PartnersSection = ({ title, partners }: PartnersSectionProps) => (
   <PartnersSectionWrapper>
-    <PartnersTitle as="h3" $size="lg" $weight="bold" $color={TextColors.secondary}>
+    <Typography as="h3" $size="lg" $weight="bold" $color={TextColors.secondary}>
       {title}
-    </PartnersTitle>
+    </Typography>
     <PartnersLogos>
       {partners.map(({ name, logo, ratio, width }) => (
         <LogoWrapper key={name} $width={width}>
