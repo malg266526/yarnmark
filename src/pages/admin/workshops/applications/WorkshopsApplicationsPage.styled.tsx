@@ -4,7 +4,7 @@ import { Button } from '@/components/Button';
 import { Radius, DropShadow } from '@/styles/cards';
 import { FontSize } from '@/styles/font-size';
 import { ScreenSize } from '@/styles/screeen-size';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import {
   BackgroundColors,
   BorderColors,
@@ -23,7 +23,7 @@ export const ApplicationsSection = styled.section`
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.md};
+  gap: ${Spacing.md};
 `;
 
 export const ApplicationsMeta = styled.div`
@@ -36,7 +36,7 @@ export const ApplicationsToolbar = styled.div`
   display: flex;
   justify-content: flex-end;
   flex-wrap: wrap;
-  gap: ${RedesignSpacings.xs};
+  gap: ${Spacing.xs};
 `;
 
 const CONTROL_HEIGHT = '38px';
@@ -91,8 +91,8 @@ const filterInputStyles = css`
 export const ApplicationsFilters = styled.div`
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.xs};
-  padding: ${RedesignSpacings.sm};
+  gap: ${Spacing.xs};
+  padding: ${Spacing.sm};
   border: 1px solid ${BorderColors.subtleGreen};
   border-radius: ${Radius.xl};
   background: ${Colors.white};
@@ -102,7 +102,7 @@ export const ApplicationsFilters = styled.div`
 export const ApplicationsStatusFilterRow = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: ${RedesignSpacings.xxs};
+  gap: ${Spacing.xxs};
 `;
 
 export const ApplicationsStatusFilterCount = styled.span`
@@ -123,7 +123,7 @@ export const ApplicationsFilterRow = styled.div`
   display: flex;
   align-items: flex-end;
   flex-wrap: wrap;
-  gap: ${RedesignSpacings.xs};
+  gap: ${Spacing.xs};
 `;
 
 export const ApplicationsFilterField = styled.div`
@@ -131,7 +131,7 @@ export const ApplicationsFilterField = styled.div`
   flex: 1 1 200px;
   min-width: 200px;
   flex-direction: column;
-  gap: ${RedesignSpacings.xxs};
+  gap: ${Spacing.xxs};
 `;
 
 export const ApplicationsFilterLabel = styled.label`
@@ -155,7 +155,7 @@ export const ApplicationsFilterSelect = styled.select`
 export const ApplicationsGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: ${RedesignSpacings.md};
+  gap: ${Spacing.md};
 
   @media (max-width: ${ScreenSize.tablet}) {
     grid-template-columns: minmax(0, 1fr);
@@ -165,8 +165,8 @@ export const ApplicationsGrid = styled.div`
 export const ApplicationCard = styled.article`
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.sm};
-  padding: ${RedesignSpacings.md};
+  gap: ${Spacing.sm};
+  padding: ${Spacing.md};
   border-radius: ${Radius.xl};
   background: ${Colors.white};
   box-shadow: ${DropShadow.card};
@@ -176,8 +176,8 @@ export const ApplicationCard = styled.article`
 export const ApplicationHeader = styled.header`
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.xxs};
-  padding-bottom: ${RedesignSpacings.xs};
+  gap: ${Spacing.xxs};
+  padding-bottom: ${Spacing.xs};
   border-bottom: 2px solid ${BackgroundColors.green.medium};
 `;
 
@@ -190,7 +190,7 @@ export const ApplicationTitle = styled.h2`
 export const ApplicationField = styled.div`
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.xxs};
+  gap: ${Spacing.xxs};
 `;
 
 export const ApplicationFieldLabel = styled.div`
@@ -209,7 +209,7 @@ export const ApplicationFieldValue = styled.div`
 export const ApplicationActionRow = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: ${RedesignSpacings.xs};
+  gap: ${Spacing.xs};
 `;
 
 export const ApplicationActionButton = styled(Button)`
@@ -217,7 +217,7 @@ export const ApplicationActionButton = styled(Button)`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: ${RedesignSpacings.xxs} ${RedesignSpacings.xs};
+  padding: ${Spacing.xxs} ${Spacing.xs};
   border: 1px solid ${BackgroundColors.green.medium};
   border-radius: ${Radius.lg};
   background: ${Colors.white};
@@ -244,7 +244,7 @@ export const ApplicationActionButton = styled(Button)`
 export const ApplicationsStatusFilterButton = styled(ApplicationActionButton)`
   height: ${CONTROL_HEIGHT};
   padding: 0 ${CONTROL_INLINE_PADDING};
-  gap: ${RedesignSpacings.xxs};
+  gap: ${Spacing.xxs};
   line-height: 1;
 `;
 
@@ -275,7 +275,7 @@ export const ApplicationsTableHeaderCell = styled.th`
   position: sticky;
   top: 0;
   z-index: 1;
-  padding: ${RedesignSpacings.xs};
+  padding: ${Spacing.xs};
   border-bottom: 2px solid ${BackgroundColors.green.medium};
   background: ${Colors.white};
   text-align: left;
@@ -297,7 +297,7 @@ export const ApplicationsTableRow = styled.tr<{ $isOpen: boolean }>`
 `;
 
 export const ApplicationsTableCell = styled.td`
-  padding: ${RedesignSpacings.xs};
+  padding: ${Spacing.xs};
   vertical-align: middle;
 `;
 
@@ -339,7 +339,7 @@ export const ApplicationsStatusTag = styled.span`
 export const ApplicationWarningList = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: ${RedesignSpacings.xxs};
+  gap: ${Spacing.xxs};
 `;
 
 export const ApplicationWarningTag = styled.span`
@@ -383,8 +383,8 @@ export const ApplicationDrawerHeader = styled.header`
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: ${RedesignSpacings.sm};
-  padding: ${RedesignSpacings.sm};
+  gap: ${Spacing.sm};
+  padding: ${Spacing.sm};
   border-bottom: 2px solid ${BackgroundColors.green.medium};
 `;
 
@@ -397,13 +397,13 @@ export const ApplicationDrawerCloseButton = styled(ApplicationActionButton)`
 export const ApplicationDrawerBody = styled.div`
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.sm};
-  padding: ${RedesignSpacings.sm};
+  gap: ${Spacing.sm};
+  padding: ${Spacing.sm};
   overflow-y: auto;
 `;
 
 export const ApplicationsEmpty = styled.div`
-  padding: ${RedesignSpacings.md};
+  padding: ${Spacing.md};
   border-radius: ${Radius.xl};
   background: ${Colors.white};
   box-shadow: ${DropShadow.card};

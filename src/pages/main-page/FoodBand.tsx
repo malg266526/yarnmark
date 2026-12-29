@@ -18,7 +18,7 @@ import halaLogoUrlAvif from '@/assets/images/food/halalogo.avif';
 import { UnprefixedTranslationKeys, useTypedTranslation } from '@/translations/useTypedTranslation';
 import styled from 'styled-components';
 import { ScreenSize } from '@/styles/screeen-size';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { Typography } from '@/components/Typography';
 import { Band } from '@/components/bands/Band';
 import { Icon as IconifyIcon } from '@iconify/react';
@@ -51,20 +51,20 @@ export const LayoutWithActiveButton = styled.div`
   @media (max-width: ${ScreenSize.tablet}) {
     flex-direction: column;
     max-width: 100vw;
-    margin-bottom: ${RedesignSpacings.md};
+    margin-bottom: ${Spacing.md};
   }
 `;
 
 export const ButtonsWrapper = styled.div`
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.xs};
+  gap: ${Spacing.xs};
   position: relative;
   z-index: 1;
   min-width: 250px;
 
   @media (max-width: ${ScreenSize.tablet}) {
-    margin-bottom: ${RedesignSpacings.md};
+    margin-bottom: ${Spacing.md};
   }
 
   @media (max-width: ${ScreenSize.phone}) {
@@ -87,7 +87,7 @@ export const RestaurantContent = styled.div`
     max-width: 100%;
     flex-direction: column;
     align-items: center;
-    gap: ${RedesignSpacings.sm};
+    gap: ${Spacing.sm};
   }
 `;
 
@@ -101,7 +101,7 @@ export const LogoColumn = styled.div`
   @media (max-width: ${ScreenSize.phone}) {
     max-width: 100%;
     flex-wrap: wrap;
-    gap: ${RedesignSpacings.sm};
+    gap: ${Spacing.sm};
   }
 `;
 

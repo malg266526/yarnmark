@@ -1,12 +1,12 @@
 import { CSSProperties, ReactNode } from 'react';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { Align, BandRootLayout, BandSize, Justify } from './BandRootLayout';
 import styled from 'styled-components';
 
 interface BackgroundBand {
   id: string;
   children?: ReactNode;
-  padding?: keyof typeof RedesignSpacings;
+  padding?: keyof typeof Spacing;
   size?: BandSize;
   justify?: Justify;
   align?: Align;
@@ -14,7 +14,7 @@ interface BackgroundBand {
   color: string;
   maxWidth?: `${number}%` | `${number}px`;
   overflow?: 'scroll' | 'auto';
-  gap?: keyof typeof RedesignSpacings;
+  gap?: keyof typeof Spacing;
   style?: CSSProperties;
 }
 

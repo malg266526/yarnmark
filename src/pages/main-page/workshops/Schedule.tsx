@@ -1,6 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { getHallColorKey, HallColors } from '@/styles/theme';
 import { Typography } from '@/components/Typography';
 import { ScreenSize } from '@/styles/screeen-size';
@@ -15,12 +15,12 @@ const Table = styled.div<{ $columns: number }>`
 
   grid-template-columns: repeat(${({ $columns }) => $columns}, 1fr);
   grid-template-rows: auto;
-  grid-gap: ${RedesignSpacings.sm};
+  grid-gap: ${Spacing.sm};
 
   @media (max-width: ${ScreenSize.tablet}) {
     grid-template-columns: repeat(${({ $columns }) => $columns}, 160px);
     width: auto;
-    grid-gap: ${RedesignSpacings.xxs};
+    grid-gap: ${Spacing.xxs};
   }
 `;
 
@@ -37,17 +37,17 @@ const Cell = styled.div<{ $background?: keyof typeof HallColors }>`
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: ${RedesignSpacings.sm};
-  border-radius: ${RedesignSpacings.xxs};
+  padding: ${Spacing.sm};
+  border-radius: ${Spacing.xxs};
   min-height: 150px;
-  gap: ${RedesignSpacings.xs};
+  gap: ${Spacing.xs};
 
   background-color: ${({ $background }) => ($background ? HallColors[$background] : 'transparent')};
 
   @media (max-width: ${ScreenSize.phone}) {
-    padding: ${RedesignSpacings.xs};
+    padding: ${Spacing.xs};
     min-height: 120px;
-    gap: ${RedesignSpacings.xxs};
+    gap: ${Spacing.xxs};
   }
 `;
 
@@ -60,13 +60,13 @@ const TableContainer = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: ${RedesignSpacings.md};
+  gap: ${Spacing.md};
   width: 100%;
 
   @media (max-width: ${ScreenSize.tablet}) {
     align-items: flex-start;
     overflow-x: auto;
-    padding-bottom: ${RedesignSpacings.sm};
+    padding-bottom: ${Spacing.sm};
   }
 `;
 
@@ -168,7 +168,7 @@ export const Schedule = () => {
       <Typography
         $size="lg"
         $weight="bold"
-        style={{ marginTop: RedesignSpacings.sm, alignSelf: 'center', position: 'sticky', left: 0 }}
+        style={{ marginTop: Spacing.sm, alignSelf: 'center', position: 'sticky', left: 0 }}
       >
         {t('workshops.weekdays.sunday')}
       </Typography>

@@ -1,12 +1,12 @@
 import { ReactNode } from 'react';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { Align, BandRootLayout, BandSize, Justify } from './BandRootLayout';
 
 interface BackgroundBand {
   id: string;
   children?: ReactNode;
   picture: ReactNode;
-  padding?: keyof typeof RedesignSpacings;
+  padding?: keyof typeof Spacing;
   size?: BandSize;
   justify?: Justify;
   align?: Align;

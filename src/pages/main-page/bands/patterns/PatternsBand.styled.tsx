@@ -5,7 +5,7 @@ import { Card } from '@/components/Card';
 import { Link, SecondaryLink } from '@/components/Link';
 import { FontSize } from '@/styles/font-size';
 import { ScreenSize } from '@/styles/screeen-size';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 
 const NARROW_TABLET_WIDTH = '767px';
 
@@ -19,7 +19,7 @@ export const PanelsRow = styled.div`
   max-width: 1404px;
   display: flex;
   align-items: stretch;
-  gap: ${RedesignSpacings.md};
+  gap: ${Spacing.md};
 
   @media (max-width: ${NARROW_TABLET_WIDTH}) {
     flex-direction: column;
@@ -50,15 +50,15 @@ export const PanelBody = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: ${RedesignSpacings.sm};
-  padding: ${RedesignSpacings.sm};
+  gap: ${Spacing.sm};
+  padding: ${Spacing.sm};
   text-align: center;
 `;
 
 export const PanelEntries = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: ${RedesignSpacings.sm};
+  gap: ${Spacing.sm};
   width: 100%;
 
   & > * {

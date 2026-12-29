@@ -3,7 +3,7 @@ import { FieldHint } from '@/components/form/FormField.styled';
 import { DropShadow, Radius } from '@/styles/cards';
 import { FontSize } from '@/styles/font-size';
 import { ScreenSize } from '@/styles/screeen-size';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import {
   BackgroundColors,
   BrownScale,
@@ -19,34 +19,34 @@ export const FormCard = styled.div`
   max-width: 1100px;
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.md};
-  padding: ${RedesignSpacings.md};
+  gap: ${Spacing.md};
+  padding: ${Spacing.md};
   border-radius: ${Radius.xl};
   background: ${Colors.white};
   box-shadow: ${DropShadow.card};
 
   @media (max-width: ${ScreenSize.phone}) {
-    padding: ${RedesignSpacings.sm};
+    padding: ${Spacing.sm};
   }
 `;
 
 export const FormLayout = styled.form`
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.md};
+  gap: ${Spacing.md};
 `;
 
 export const FormSection = styled.section<{ $isFirst?: boolean }>`
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.sm};
-  padding-top: ${({ $isFirst }) => ($isFirst ? 0 : RedesignSpacings.md)};
+  gap: ${Spacing.sm};
+  padding-top: ${({ $isFirst }) => ($isFirst ? 0 : Spacing.md)};
   border-top: ${({ $isFirst }) => ($isFirst ? 'none' : `2px solid ${BackgroundColors.green.medium}`)};
 `;
 
 export const HallLayout = styled.div`
   display: flex;
-  gap: ${RedesignSpacings.md};
+  gap: ${Spacing.md};
   align-items: flex-start;
   flex-wrap: wrap;
 `;
@@ -61,8 +61,8 @@ export const LegendCard = styled.aside`
   min-width: 180px;
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.xs};
-  padding: ${RedesignSpacings.sm};
+  gap: ${Spacing.xs};
+  padding: ${Spacing.sm};
   border: 1px solid ${GrayScale[300]};
   border-radius: ${Radius.lg};
   background: white;
@@ -71,7 +71,7 @@ export const LegendCard = styled.aside`
 export const LegendRow = styled.div`
   display: flex;
   align-items: center;
-  gap: ${RedesignSpacings.xs};
+  gap: ${Spacing.xs};
   font-family: ${FontFamilies.primary};
 `;
 
@@ -119,7 +119,7 @@ export const HallSideColumn = styled.div`
   min-width: 240px;
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.md};
+  gap: ${Spacing.md};
 `;
 
 export const StandOptionsList = styled.ol`
@@ -133,8 +133,8 @@ export const StandOptionsList = styled.ol`
 export const StandOptionItem = styled.li`
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.xxs};
-  padding: ${RedesignSpacings.xxs} 0;
+  gap: ${Spacing.xxs};
+  padding: ${Spacing.xxs} 0;
   font-family: ${FontFamilies.primary};
   font-size: ${FontSize.sm};
   text-align: start;
@@ -151,8 +151,8 @@ export const StandOptionItem = styled.li`
 export const StandOptionSeparator = styled.span`
   display: flex;
   align-items: center;
-  gap: ${RedesignSpacings.xs};
-  margin-bottom: ${RedesignSpacings.xxs};
+  gap: ${Spacing.xs};
+  margin-bottom: ${Spacing.xxs};
   color: ${TextColors.secondary};
 
   &::before,
@@ -177,7 +177,7 @@ export const StandOptionsEmpty = styled.p`
 `;
 
 export const WarningCard = styled.div`
-  padding: ${RedesignSpacings.sm};
+  padding: ${Spacing.sm};
   border: 1px solid ${WarningColors.border};
   border-radius: ${Radius.lg};
   background: ${WarningColors.background};
@@ -190,13 +190,13 @@ export const WarningCard = styled.div`
 export const StandStatusList = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: ${RedesignSpacings.xs};
+  gap: ${Spacing.xs};
 `;
 
 export const StandStatusPill = styled.span`
   display: inline-flex;
   align-items: center;
-  gap: ${RedesignSpacings.xxs};
+  gap: ${Spacing.xxs};
   padding: 8px 12px;
   border-radius: 999px;
   border: 1px solid ${BackgroundColors.green.medium};
@@ -212,7 +212,7 @@ export const Fieldset = styled.fieldset`
   border: 0;
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.sm};
+  gap: ${Spacing.sm};
 `;
 
 export const TextArea = styled.textarea`
@@ -239,13 +239,13 @@ export const DisclaimerText = styled(FieldHint)`
 export const RadioGroup = styled.div`
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.xs};
+  gap: ${Spacing.xs};
 `;
 
 export const RadioOption = styled.label`
   display: flex;
   align-items: center;
-  gap: ${RedesignSpacings.xs};
+  gap: ${Spacing.xs};
   padding: 14px 16px;
   border: 1px solid ${GrayScale[300]};
   border-radius: ${Radius.lg};
@@ -257,7 +257,7 @@ export const RadioOption = styled.label`
 export const CheckboxRow = styled.label`
   display: flex;
   align-items: baseline;
-  gap: ${RedesignSpacings.xs};
+  gap: ${Spacing.xs};
   font-family: ${FontFamilies.primary};
   line-height: 1.4;
 `;
@@ -270,7 +270,7 @@ export const StandOptionPairToggle = styled(CheckboxRow)<{ $disabled: boolean }>
 export const ActionsRow = styled.div`
   display: flex;
   justify-content: space-between;
-  gap: ${RedesignSpacings.sm};
+  gap: ${Spacing.sm};
   flex-wrap: wrap;
 `;
 
@@ -289,13 +289,13 @@ export const HintEmphasis = styled.span`
 export const DownloadActions = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: ${RedesignSpacings.xs};
+  gap: ${Spacing.xs};
 `;
 
 export const SummaryList = styled.dl`
   display: grid;
   grid-template-columns: max-content 1fr;
-  gap: ${RedesignSpacings.xs} ${RedesignSpacings.sm};
+  gap: ${Spacing.xs} ${Spacing.sm};
   margin: 0;
   font-family: ${FontFamilies.primary};
 

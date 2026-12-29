@@ -1,6 +1,6 @@
 import { useMemo, type CSSProperties } from 'react';
 import styled from 'styled-components';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { ScreenSize } from '@/styles/screeen-size';
 import { Picture } from '@/components/Picture';
 import { Button } from '@/components/Button';
@@ -18,13 +18,13 @@ const Grid = styled.div`
   align-items: center;
   justify-content: center;
   align-content: center;
-  gap: ${RedesignSpacings.lg};
-  padding-top: ${RedesignSpacings.sm};
+  gap: ${Spacing.lg};
+  padding-top: ${Spacing.sm};
   flex-shrink: 0;
 
   @media (max-width: ${ScreenSize.phone}) {
-    gap: ${RedesignSpacings.sm};
-    padding: ${RedesignSpacings.lg} ${RedesignSpacings.sm};
+    gap: ${Spacing.sm};
+    padding: ${Spacing.lg} ${Spacing.sm};
   }
 `;
 

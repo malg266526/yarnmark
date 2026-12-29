@@ -3,7 +3,7 @@ import { Button } from '@/components/Button';
 import { Radius, DropShadow } from '@/styles/cards';
 import { FontSize } from '@/styles/font-size';
 import { ScreenSize } from '@/styles/screeen-size';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { BackgroundColors, BorderColors, Colors, FontFamilies, GrayScale, TextColors } from '@/styles/theme';
 
 export const AdminUsersPageStyled = styled.div`
@@ -14,7 +14,7 @@ export const UsersSection = styled.section`
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.md};
+  gap: ${Spacing.md};
 `;
 
 export const UsersMeta = styled.div`
@@ -26,7 +26,7 @@ export const UsersMeta = styled.div`
 export const UsersGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: ${RedesignSpacings.md};
+  gap: ${Spacing.md};
 
   @media (max-width: ${ScreenSize.tablet}) {
     grid-template-columns: minmax(0, 1fr);
@@ -36,8 +36,8 @@ export const UsersGrid = styled.div`
 export const UserCard = styled.article`
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.sm};
-  padding: ${RedesignSpacings.md};
+  gap: ${Spacing.sm};
+  padding: ${Spacing.md};
   border-radius: ${Radius.xl};
   background: ${Colors.white};
   box-shadow: ${DropShadow.card};
@@ -47,8 +47,8 @@ export const UserCard = styled.article`
 export const UserHeader = styled.header`
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.xxs};
-  padding-bottom: ${RedesignSpacings.xs};
+  gap: ${Spacing.xxs};
+  padding-bottom: ${Spacing.xs};
   border-bottom: 2px solid ${BackgroundColors.green.medium};
 `;
 
@@ -62,7 +62,7 @@ export const UserTitle = styled.h2`
 export const UserField = styled.div`
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.xxs};
+  gap: ${Spacing.xxs};
 `;
 
 export const UserFieldLabel = styled.div`
@@ -81,7 +81,7 @@ export const UserFieldValue = styled.div`
 export const UserPermissionOption = styled.label`
   display: flex;
   align-items: center;
-  gap: ${RedesignSpacings.xxs};
+  gap: ${Spacing.xxs};
   font-family: ${FontFamilies.primary};
   font-size: ${FontSize.md};
   color: ${TextColors.primary};
@@ -90,7 +90,7 @@ export const UserPermissionOption = styled.label`
 export const UserActionRow = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: ${RedesignSpacings.xs};
+  gap: ${Spacing.xs};
 `;
 
 const spin = keyframes`
@@ -112,8 +112,8 @@ export const UserActionButton = styled(Button)`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: ${RedesignSpacings.xxs};
-  padding: ${RedesignSpacings.xxs} ${RedesignSpacings.xs};
+  gap: ${Spacing.xxs};
+  padding: ${Spacing.xxs} ${Spacing.xs};
   border: 1px solid ${BackgroundColors.green.medium};
   border-radius: ${Radius.lg};
   background: ${Colors.white};
@@ -129,7 +129,7 @@ export const UserActionButton = styled(Button)`
 `;
 
 export const UsersEmpty = styled.div`
-  padding: ${RedesignSpacings.md};
+  padding: ${Spacing.md};
   border-radius: ${Radius.xl};
   background: ${Colors.white};
   box-shadow: ${DropShadow.card};

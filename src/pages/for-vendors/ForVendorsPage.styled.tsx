@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { ScreenSize } from '@/styles/screeen-size';
 import { BackgroundColors, Colors, FontFamilies } from '@/styles/theme';
 import { FontSize } from '@/styles/font-size';
@@ -7,7 +7,7 @@ import { FontSize } from '@/styles/font-size';
 export const PlainInfo = styled.div`
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.sm};
+  gap: ${Spacing.sm};
   width: 100%;
   min-height: 100px;
   text-align: justify;
@@ -50,7 +50,7 @@ export const HallWrapper = styled.div`
 export const NewsletterForm = styled.form`
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.sm};
+  gap: ${Spacing.sm};
   align-items: flex-start;
   width: 100%;
   max-width: 420px;

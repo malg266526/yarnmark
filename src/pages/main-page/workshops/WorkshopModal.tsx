@@ -2,7 +2,7 @@ import { Typography } from '@/components/Typography';
 import styled from 'styled-components';
 import { BackgroundColors, TextColors } from '@/styles/theme';
 import Modal from 'react-modal';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { DropShadow } from '@/styles/cards';
 import { WorkshopsEntry } from './workshops';
 import { FlexColumnLayout } from '@/components/FlexColumnLayout';
@@ -22,7 +22,7 @@ const WorkshopModalLayout = styled(Modal)`
   width: 800px;
   max-height: 100%;
   margin: auto;
-  padding: ${RedesignSpacings.md};
+  padding: ${Spacing.md};
   background-color: white;
   border-radius: 18px;
   box-shadow: ${DropShadow.md};
@@ -36,16 +36,16 @@ const Beam = styled(FlexColumnLayout)`
   border-bottom: 0.5px solid ${BackgroundColors.green.strong};
   background: ${BackgroundColors.green.strong};
   color: white;
-  padding: ${RedesignSpacings.xs} ${RedesignSpacings.sm};
+  padding: ${Spacing.xs} ${Spacing.sm};
   text-align: center;
-  gap: ${RedesignSpacings.xs};
+  gap: ${Spacing.xs};
 `;
 
 const ModalContent = styled.div`
   display: flex;
   flex-direction: column;
   flex: 1;
-  gap: ${RedesignSpacings.xxs};
+  gap: ${Spacing.xxs};
 `;
 
 const PriceInfo = styled.div`
@@ -56,7 +56,7 @@ const WorkshopDescription = styled.div`
   display: flex;
   width: 100%;
   justify-content: space-evenly;
-  gap: ${RedesignSpacings.xs};
+  gap: ${Spacing.xs};
 `;
 
 const WorkshopSectionTitle = styled(Typography)`

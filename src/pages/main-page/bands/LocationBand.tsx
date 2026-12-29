@@ -9,7 +9,7 @@ import styled from 'styled-components';
 import { Typography } from '@/components/Typography';
 import { BackgroundPicture } from '@/components/BackgroundPicture';
 import { BackgroundColors } from '@/styles/theme';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { DropShadow, Radius } from '@/styles/cards';
 import { ScreenSize } from '@/styles/screeen-size';
 import { useToggle } from '@/hooks/useToggle';
@@ -19,7 +19,7 @@ import { Icon } from '@/components/Icon';
 
 const MapIframeWrapper = styled.div`
   z-index: 1;
-  padding: ${RedesignSpacings.sm};
+  padding: ${Spacing.sm};
   background-color: white;
   border-radius: ${Radius.md};
   box-shadow: ${DropShadow.md};
@@ -36,7 +36,7 @@ const BusesSection = styled.div<{ $isOpen?: boolean }>`
   max-height: ${({ $isOpen }) => ($isOpen ? '200px' : '0px')};
   overflow-y: scroll;
   text-align: justify;
-  gap: ${RedesignSpacings.xs};
+  gap: ${Spacing.xs};
   font-family: 'Questrial', sans-serif;
   font-weight: 400;
   font-style: normal;
@@ -48,10 +48,10 @@ export const SecondaryButton = styled.button`
   flex-direction: row;
   align-items: center;
   cursor: pointer;
-  margin-top: ${RedesignSpacings.xs};
+  margin-top: ${Spacing.xs};
   background-color: transparent;
   border: none;
-  gap: ${RedesignSpacings.xs};
+  gap: ${Spacing.xs};
 `;
 
 const ChevronIcon = styled(Icon)`

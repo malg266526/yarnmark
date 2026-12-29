@@ -1,7 +1,7 @@
 import styled from 'styled-components';
 import { Typography } from '@/components/Typography';
 import { GrayScale, OrganizerColors } from '@/styles/theme';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { ScreenSize } from '@/styles/screeen-size';
 
 export const LayoutWithActiveOrganizer = styled.div`
@@ -9,20 +9,20 @@ export const LayoutWithActiveOrganizer = styled.div`
   width: 100%;
   align-items: flex-start;
   justify-content: center;
-  gap: ${RedesignSpacings.xxxl};
-  margin-top: ${RedesignSpacings.lg};
+  gap: ${Spacing.xxxl};
+  margin-top: ${Spacing.lg};
 
   @media (max-width: ${ScreenSize.tablet}) {
     flex-direction: column-reverse;
     align-items: center;
-    gap: ${RedesignSpacings.xl};
+    gap: ${Spacing.xl};
   }
 `;
 
 export const OrganizersGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  gap: ${RedesignSpacings.lg};
+  gap: ${Spacing.lg};
   flex: 1;
   max-width: 650px;
 
@@ -37,7 +37,7 @@ export const OrganizersGrid = styled.div`
   @media (max-width: ${ScreenSize.phone}) {
     grid-template-columns: repeat(4, 1fr);
     width: 100%;
-    gap: ${RedesignSpacings.md};
+    gap: ${Spacing.md};
 
     & > :nth-child(n) {
       grid-column: span 2;
@@ -57,7 +57,7 @@ export const AvatarButton = styled.button<{ $active: boolean }>`
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: ${RedesignSpacings.sm};
+  gap: ${Spacing.sm};
   transition: all 0.2s ease-in-out;
   padding: 0;
 
@@ -92,21 +92,21 @@ export const Separator = styled.hr`
   border: 0;
   height: 1px;
   background-color: ${GrayScale[200]};
-  margin: ${RedesignSpacings.xl} 0;
+  margin: ${Spacing.xl} 0;
 `;
 
 export const PartnersSectionWrapper = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: ${RedesignSpacings.md};
+  gap: ${Spacing.md};
 `;
 
 export const PartnersLogos = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: ${RedesignSpacings.xl};
+  gap: ${Spacing.xl};
   flex-wrap: wrap;
 `;
 

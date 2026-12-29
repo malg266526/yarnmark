@@ -1,5 +1,5 @@
 import styled, { css } from 'styled-components';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { ScreenSize } from '@/styles/screeen-size';
 
 export type Justify = 'center' | 'space-around' | 'space-between' | 'flex-start' | 'space-evenly' | 'flex-end';
@@ -16,13 +16,13 @@ const bandSizeToHeight: Record<BandSize, string> = {
 };
 
 export const BandRootLayout = styled.div<{
-  $padding?: keyof typeof RedesignSpacings;
+  $padding?: keyof typeof Spacing;
   $size?: BandSize;
   $justify?: Justify;
   $align?: Align;
   $direction?: 'column' | 'row';
   $maxWidth?: `${number}%` | `${number}px`;
-  $gap?: keyof typeof RedesignSpacings;
+  $gap?: keyof typeof Spacing;
   $overflow?: 'scroll' | 'auto';
 }>`
   width: 100%;
@@ -36,7 +36,7 @@ export const BandRootLayout = styled.div<{
 
   overflow: ${({ $overflow }) => $overflow || 'unset'};
 
-  gap: ${({ $gap }) => ($gap ? RedesignSpacings[$gap] : 'unset')};
+  gap: ${({ $gap }) => ($gap ? Spacing[$gap] : 'unset')};
 
   ${({ $size }) =>
     $size &&
@@ -48,7 +48,7 @@ export const BandRootLayout = styled.div<{
       }
     `};
 
-  padding: ${({ $padding }) => RedesignSpacings[$padding || 'xl']};
+  padding: ${({ $padding }) => Spacing[$padding || 'xl']};
 
   ${({ $maxWidth }) =>
     $maxWidth &&

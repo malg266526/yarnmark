@@ -4,7 +4,7 @@ import { usePhone } from '@/hooks/usePhone';
 import { BackgroundColors, TextColors } from '@/styles/theme';
 import styled from 'styled-components';
 import { ScreenSize } from '@/styles/screeen-size';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 
 interface BandTitleProps {
   children?: ReactNode;
@@ -48,7 +48,7 @@ const SecondaryTitleWrapper = styled.div`
   align-items: center;
   justify-content: center;
   background: ${BackgroundColors.ticketBand};
-  padding: ${RedesignSpacings.sm} 0;
+  padding: ${Spacing.sm} 0;
 `;
 
 export const SecondaryBandTitle = ({ children }: BandTitleProps) => (
@@ -64,7 +64,7 @@ const Beam = styled.div`
   background-color: ${BackgroundColors.green.strong};
   color: white;
   text-align: center;
-  padding: ${RedesignSpacings.xs};
+  padding: ${Spacing.xs};
 `;
 
 const BeamTypography = styled(Typography)`

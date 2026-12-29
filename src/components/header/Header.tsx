@@ -5,7 +5,7 @@ import { Typography } from '@/components/Typography';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { useToggle } from '@/hooks/useToggle';
 import styled, { createGlobalStyle } from 'styled-components';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { TextColors } from '@/styles/theme';
 import { Button } from '@/components/Button';
 import dotsVerticalIcon from '@/assets/figmaIcons/dots_vertical_icon.svg';
@@ -25,12 +25,12 @@ const MobileHeader = styled.header`
   z-index: 100;
   top: 0;
   position: sticky;
-  padding: ${RedesignSpacings.sm} 16px ${RedesignSpacings.xs} 16px;
+  padding: ${Spacing.sm} 16px ${Spacing.xs} 16px;
   color: ${TextColors.secondary};
   align-items: center;
   justify-content: center;
   background-color: white;
-  gap: ${RedesignSpacings.xs};
+  gap: ${Spacing.xs};
 `;
 
 const MenuRow = styled.div`

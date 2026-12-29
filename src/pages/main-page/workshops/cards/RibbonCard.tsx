@@ -2,7 +2,7 @@ import { Picture } from '@/components/Picture';
 import { Typography } from '@/components/Typography';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
 import styled from 'styled-components';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { WorkshopsEntry } from '../workshops';
 import { Ribbon } from './Ribbon';
 import { CtaButton } from '@/components/Button';
@@ -16,8 +16,8 @@ const InfoSection = styled.div`
 
   justify-content: space-around;
   align-items: center;
-  gap: ${RedesignSpacings.sm};
-  padding-top: ${RedesignSpacings.md};
+  gap: ${Spacing.sm};
+  padding-top: ${Spacing.md};
   text-align: center;
 `;
 

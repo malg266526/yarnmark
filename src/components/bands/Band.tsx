@@ -3,7 +3,7 @@ import { BandRootLayout, BandSize, Justify } from './BandRootLayout';
 import { BandTitle, BeamTitle, SecondaryBandTitle } from './BandTitle';
 import { BackgroundImageBand } from './BackgroundImageBand';
 import { SolidBackgroundBand } from './SolidBackgroundBand';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { usePhone } from '@/hooks/usePhone';
 
 interface WallpaperBand {
@@ -13,7 +13,7 @@ interface WallpaperBand {
   size?: BandSize;
   justify?: Justify;
   direction?: 'column' | 'row';
-  padding?: keyof typeof RedesignSpacings;
+  padding?: keyof typeof Spacing;
 }
 
 const WallPaperBand = (props: WallpaperBand) => <BackgroundImageBand padding="xl" align="center" {...props} />;
@@ -24,8 +24,8 @@ interface CenteredColumnBandProps {
   size?: BandSize;
   justify?: Justify;
   color: string;
-  padding?: keyof typeof RedesignSpacings;
-  gap?: keyof typeof RedesignSpacings;
+  padding?: keyof typeof Spacing;
+  gap?: keyof typeof Spacing;
   style?: React.CSSProperties;
 }
 
@@ -67,7 +67,7 @@ interface EmptyBandProps {
   children?: ReactNode;
   justify?: Justify;
   color?: string;
-  padding?: keyof typeof RedesignSpacings;
+  padding?: keyof typeof Spacing;
   overflow?: 'scroll' | 'auto';
 }
 

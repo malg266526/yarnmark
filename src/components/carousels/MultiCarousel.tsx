@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 import { forwardRef, ReactNode, useCallback, useEffect, useRef, useState } from 'react';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { ScreenSize } from '@/styles/screeen-size';
 import skeinIconSrc from '@/assets/images/yarnmark/indicator_skein_green.svg';
 import { Icon } from '../Icon';
@@ -13,7 +13,7 @@ const Root = styled.div`
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: ${RedesignSpacings.sm} ${RedesignSpacings.sm};
+  padding: ${Spacing.sm} ${Spacing.sm};
   background-color: white;
   overflow: hidden;
 
@@ -47,11 +47,11 @@ const Slides = styled.div<{ $padding: number; $gap: number }>`
   overflow: hidden;
   position: relative;
   top: 0;
-  left: ${RedesignSpacings.xs};
+  left: ${Spacing.xs};
   transition: all 0.1s linear;
 
   @media (max-width: ${ScreenSize.phone}) {
-    padding: ${RedesignSpacings.xs};
+    padding: ${Spacing.xs};
   }
 `;
 

@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { Theme } from '@/styles/theme';
 
 export const PageContent = styled.div<{
@@ -15,5 +15,5 @@ export const PageContent = styled.div<{
   align-self: center;
   align-items: center;
 
-  padding: ${({ $padding }) => ($padding === 'none' ? 0 : RedesignSpacings.xl)} 0;
+  padding: ${({ $padding }) => ($padding === 'none' ? 0 : Spacing.xl)} 0;
 `;

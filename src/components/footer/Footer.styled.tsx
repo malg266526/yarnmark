@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 import { ScreenSize } from '@/styles/screeen-size.ts';
-import { RedesignSpacings } from '@/styles/spacings.ts';
+import { Spacing } from '@/styles/spacings.ts';
 import { BackgroundColors, TextColors } from '@/styles/theme.ts';
 import { FontSize } from '../../styles/font-size';
 
@@ -30,7 +30,7 @@ export const LeftBackgroundImage = styled.img<{ src: string }>`
   height: 100%;
   max-height: 100%;
   opacity: 0.2;
-  padding: ${RedesignSpacings.xxl};
+  padding: ${Spacing.xxl};
   pointer-events: none;
 `;
 
@@ -50,7 +50,7 @@ export const FooterContacts = styled.div`
   flex-wrap: wrap-reverse;
   align-items: end;
   justify-content: flex-end;
-  gap: ${RedesignSpacings.xl};
+  gap: ${Spacing.xl};
   width: 100%;
 `;
 

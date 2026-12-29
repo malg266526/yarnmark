@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { Icon } from './Icon';
 import ellipseLight from '@/assets/figmaIcons/ellipse_light.svg';
 import ellipseMedium from '@/assets/figmaIcons/ellipse_medium.svg';
@@ -21,8 +21,8 @@ const DotsLayout = styled.div<{ $direction?: DotsProps['direction'] }>`
   display: flex;
   flex-direction: ${({ $direction }) => $direction || 'row'};
   align-items: center;
-  gap: ${RedesignSpacings.xs};
-  padding: ${RedesignSpacings.xs};
+  gap: ${Spacing.xs};
+  padding: ${Spacing.xs};
 `;
 
 export const Dots = ({ direction, onPrev, onNext }: DotsProps) => (

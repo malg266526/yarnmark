@@ -2,7 +2,7 @@ import styled from 'styled-components';
 import { Button } from '../Button';
 import { Radius } from '@/styles/cards';
 import { FontSize } from '@/styles/font-size';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { BackgroundColors, FontFamilies, GrayScale, TextColors } from '@/styles/theme';
 
 export type FieldRequirementType = 'required' | 'optional';
@@ -10,7 +10,7 @@ export type FieldRequirementType = 'required' | 'optional';
 export const FieldLabel = styled.label`
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.xxs};
+  gap: ${Spacing.xxs};
   font-size: ${FontSize.sm};
   font-family: ${FontFamilies.primary};
 `;
@@ -34,14 +34,14 @@ export const FieldHeading = styled.div`
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: ${RedesignSpacings.xs};
+  gap: ${Spacing.xs};
 `;
 
 export const FieldLabelText = styled.span`
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: ${RedesignSpacings.xs};
+  gap: ${Spacing.xs};
 `;
 
 export const FieldRequirementMark = styled.span`
@@ -68,7 +68,7 @@ export const LogoPreviewRow = styled.div`
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: ${RedesignSpacings.sm};
+  gap: ${Spacing.sm};
 `;
 
 export const LogoPreviewImage = styled.img`

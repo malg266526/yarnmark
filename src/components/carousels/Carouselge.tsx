@@ -11,7 +11,7 @@ import React, {
 import styled, { css } from 'styled-components';
 import { Icon as IconifyIcon } from '@iconify/react';
 import skeinIconSrc from '@/assets/images/yarnmark/skein3.svg';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { ScreenSize } from '@/styles/screeen-size';
 
 type VisibleIndex = {
@@ -38,7 +38,7 @@ const Footer = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: ${RedesignSpacings.sm};
+  gap: ${Spacing.sm};
   flex: 1 0;
 `;
 
@@ -234,12 +234,12 @@ const ItemRoot = styled.div<{ $icon?: boolean }>`
   min-height: 200px;
   background: white;
   box-shadow: 8px 8px 14px 0 rgba(66, 68, 90, 1);
-  padding: ${RedesignSpacings.md};
+  padding: ${Spacing.md};
   word-break: break-word;
   -webkit-backface-visibility: hidden;
 
   @media (max-width: ${ScreenSize.phone}) {
-    padding: ${RedesignSpacings.sm};
+    padding: ${Spacing.sm};
   }
 
   ${({ $icon }) =>
@@ -248,8 +248,8 @@ const ItemRoot = styled.div<{ $icon?: boolean }>`
       &:before {
         content: '';
         display: block;
-        left: ${RedesignSpacings.sm};
-        top: ${RedesignSpacings.sm};
+        left: ${Spacing.sm};
+        top: ${Spacing.sm};
         position: absolute;
         width: 20px;
         height: 20px;

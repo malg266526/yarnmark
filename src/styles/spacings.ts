@@ -1,4 +1,4 @@
-export const RedesignSpacings = {
+export const Spacing = {
   none: 0,
   xxs: '5px',
   xs: '10px',

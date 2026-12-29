@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 import Modal from 'react-modal';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { DropShadow } from '@/styles/cards';
 import { BackgroundColors, TextColors } from '@/styles/theme';
 import { CtaButton } from './Button';
@@ -16,8 +16,8 @@ const ConfirmModalLayout = styled(Modal)`
   width: 440px;
   max-width: 90vw;
   margin: auto;
-  padding: ${RedesignSpacings.md};
-  gap: ${RedesignSpacings.sm};
+  padding: ${Spacing.md};
+  gap: ${Spacing.sm};
   background-color: white;
   border-radius: 18px;
   box-shadow: ${DropShadow.md};
@@ -33,7 +33,7 @@ const ConfirmMessage = styled(Typography)`
 const Actions = styled.div`
   display: flex;
   justify-content: flex-end;
-  gap: ${RedesignSpacings.xs};
+  gap: ${Spacing.xs};
 `;
 
 const ConfirmButton = styled(CtaButton)<{ $variant: ConfirmVariant }>`
