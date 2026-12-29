@@ -12,7 +12,7 @@ import { WoolPicture } from '@/components/WoolPicture';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
 import { BackgroundColors } from '@/styles/theme';
 import { TicketCardBand } from './bands/ticket/TicketCardBand';
-import { PatternsBand } from './bands/PatternsBand';
+import { PatternsBand } from './bands/patterns/PatternsBand';
 import { WorkshopsDesktopBand } from './workshops/WorkshopsDesktopBand';
 import { FoodBand } from './FoodBand';
 import { BandsToggles } from '@/configs/toggles';

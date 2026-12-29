@@ -2,18 +2,11 @@ import { Band } from '@/components/bands/Band';
 import { BackgroundColors } from '@/styles/theme';
 import { usePhone, useTablet } from '@/hooks/usePhone';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
-import { YARNMARK_PATTERNS } from './patterns/patternsConfig';
-import { groupPatternsByEdition } from './patterns/patternsUtils';
-import { EDITION_PHOTOS } from './patterns/patternsPictures';
-import { PatternCredit } from './patterns/PatternCredit';
-import {
-  EditionKicker,
-  EditionPanel,
-  PanelBody,
-  PanelEntries,
-  PanelPhoto,
-  PanelsRow
-} from './patterns/PatternsBand.styled';
+import { YARNMARK_PATTERNS } from './patternsConfig';
+import { groupPatternsByEdition } from './patternsUtils';
+import { EDITION_PHOTOS } from './patternsPictures';
+import { PatternCredit } from './PatternCredit';
+import { EditionKicker, EditionPanel, PanelBody, PanelEntries, PanelPhoto, PanelsRow } from './PatternsBand.styled';
 
 type PatternsBandProps = {
   id: string;
