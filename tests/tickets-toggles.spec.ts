@@ -5,7 +5,7 @@ test('links buy ticket to the ticket shop when tickets are enabled', async ({ pa
 
   await page.goto('/home');
 
-  await expect(page.getByRole('link', { name: 'Buy a ticket', exact: true })).toHaveAttribute(
+  await expect(page.locator('#tickets').getByRole('link', { name: 'Buy a ticket', exact: true })).toHaveAttribute(
     'href',
     'https://wloczykijki.pl/pl/c/Krakoski-Yarnmark-bilety/357'
   );
@@ -25,7 +25,10 @@ test('keeps buy ticket straight when it was already clicked', async ({ page, set
 
   await page.goto('/home');
 
-  await expect(page.getByRole('link', { name: 'Buy a ticket', exact: true })).toHaveCSS('transform', 'none');
+  await expect(page.locator('#tickets').getByRole('link', { name: 'Buy a ticket', exact: true })).toHaveCSS(
+    'transform',
+    'none'
+  );
 });
 
 test('shows ticket price when tickets are enabled', async ({ page, setToggles }) => {

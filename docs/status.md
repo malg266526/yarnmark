@@ -26,7 +26,7 @@ Do decyzji:
 
 - [x] Przy wyłączonej sprzedaży tekst nadal zachęca „Kup bilet na targi lub wybierz opcję z warsztatami”. Decyzja (2026-12-29): tekst zostaje, a cały blok biletów (ikona i tekst) jest wyszarzony, jak w nawigacji na komputerze
 - [x] „Kup” ma 26×20px, a „Mapa hali” 66×22px. Decyzja (2026-12-29): klikalne są cała ikona i podpis (lokalizacja, bilety, mapa hali)
-- [ ] Opis dojazdu z bandu lokalizacji nie pokazuje się na telefonie: dodać go czy zostawić sam link do Google Maps?
+- [x] Opis dojazdu z bandu lokalizacji nie pokazuje się na telefonie: dodać go czy zostawić sam link do Google Maps? Decyzja (2026-12-29, na poleczenie użytkownika): zostaje sam link do Google Maps, bez zmian
 - [x] Mapa hali otwiera się na telefonie w tej samej karcie, a na komputerze w nowej. Decyzja (2026-12-29): wszędzie w tej samej karcie
 
 Kroki w kolejności wykonania, każdy osobno:
@@ -36,9 +36,9 @@ Kroki w kolejności wykonania, każdy osobno:
 - [x] Czytnik ekranu czyta „tickets” zamiast „Kup”: usunąć `aria-label="tickets"` (usunięte w `bands/core-info/CoreInfoBand.tsx`; czytnik czyta teraz tekst linku; test w `tests/tickets-toggles.spec.ts` dopasowany do nowej nazwy „Buy”)
 - [x] Wyłączone „Kup” nadal otwiera sklep z klawiatury (`pointer-events: none` blokuje tylko dotyk i mysz): zwykły tekst zamiast linku, gdy sprzedaż jest wyłączona
 - [x] Nazwa hali z klucza `welcomeBand.where`, link do biletów z `TICKETS_URL`, adres Google Maps do `configs/contacts.ts` (`t('welcomeBand.where')` w `bands/core-info/CoreInfoBand.tsx`, wartość klucza bez zmian; `GOOGLE_MAPS_URL` przeniesiony do `configs/contacts.ts`; link biletów już korzystał z `TICKETS_URL`)
-- [ ] Jeden wspólny komponent dla czterech bloków „ikona i podpis”
+- [x] Jeden wspólny komponent dla czterech bloków „ikona i podpis” (`bands/core-info/InfoBlock.tsx` – ikona, opcjonalny link na całym bloku, stan `disabled`; użyty we wszystkich czterech blokach `CoreInfoBand.tsx`)
 - [x] Przenieść plik do `bands/core-info/` (`src/pages/main-page/bands/core-info/CoreInfoBand.tsx`; pusty katalog `main-page/mobile/` usunięty; import w `MainPage.tsx` zaktualizowany; screeny bez zmian)
-- [ ] Sprawdzić, czy band ma testy jednostkowe i czy są w Vitest; jeśli są w `node:test`, przenieść je na Vitest
+- [x] Sprawdzić, czy band ma testy jednostkowe i czy są w Vitest; jeśli są w `node:test`, przenieść je na Vitest (sprawdzone 2026-12-29: `#coreInfo` nie ma żadnych testów jednostkowych w `src/` – jedyne testy bandu to Playwright `tests/core-info-band.spec.ts` i `tests/tickets-toggles.spec.ts`; migracja niepotrzebna)
 
 ## Do zrobienia: wyłączone bandy
 
