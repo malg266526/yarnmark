@@ -19,5 +19,7 @@ test('checks patterns band on phone', async ({ page, isMobile }) => {
 
   await page.evaluate(() => document.fonts.ready);
 
-  await expect(page.locator('#patterns')).toHaveScreenshot('patterns-band-phone.png');
+  await expect(page.locator('#patterns')).toHaveScreenshot('patterns-band-phone.png', {
+    stylePath: 'tests/styles/hide-header.css'
+  });
 });

@@ -6,7 +6,7 @@ Stan na 2026-12-28, gałąź `vendors-refactor`.
 
 Analiza z 2026-12-28 (Chromium, wersja angielska, 8 szerokości od 320 do 1920px). Pliki: `bands/PatternsBand.tsx`, `bands/patterns/`, `tests/patterns-band.spec.ts`. Kroki w kolejności wykonania, każdy osobno:
 
-- [ ] Test wizualny na telefonie: przyklejony nagłówek zasłania tytuł i część zdjęcia. Ukryć nagłówek i nagrać zrzut od nowa
+- [x] Test wizualny na telefonie: przyklejony nagłówek zasłania tytuł i część zdjęcia. Ukryć nagłówek i nagrać zrzut od nowa
 - [ ] Linki w `PatternEntry.tsx` mają 24px, a tekst „Autorstwa…” obok jest mniejszy. Decyzja (2026-12-28): wyrównać rozmiar linku do tekstu
 - [ ] Nazwa `@moracraft.handmade` wystaje poza kartę i jest ucięta: 37px przy 641px i 1025px, 6px przy 320px (z proporcji kart: ok. 641–708px i 1025–1158px). Wpisy pod sobą, gdy nie mieszczą się obok siebie, karty w kolumnie na wąskim tablecie; test e2e, że żaden link nie wystaje poza kartę. Robić razem z rozmiarem linków
 - [ ] Zdjęcia ładują się od razu, choć band jest nisko na stronie (AVIF: 460 KB i 212 KB): `loading="lazy"`, jak u wystawców
