@@ -26,8 +26,8 @@ Analiza z 2026-12-28 (Chromium, wersja angielska, 8 szerokości od 320 do 1920px
 - [x] Okrągłe zdjęcia nachodzą na siebie: ok. 18px przy 1025px (z wymiarów siatki: ok. 1025–1077px). Układ, w którym zdjęcia mieszczą się w kolumnach; test e2e, że na siebie nie nachodzą
 - [x] `alt` zdjęć w przyciskach to techniczne nazwy („malgo”), więc czytnik ekranu czyta imię dwa razy: pusty `alt` i `aria-pressed` na wybranej osobie
 - [x] Tytuły „Patroni medialni” i „Partnerzy włóczkowi” są zwykłym tekstem. Decyzja (2026-12-28): nagłówki `h3`, wygląd bez zmian
-- [ ] Białe tła logotypów (LoveKraków, Laine, La Bien Aimée, Muud) odcinają się od szarego tła bandu. Decyzja (2026-12-28): przezroczyste tła
-- [ ] Tytuły i opisy organizatorek w `en.tsx` są po polsku. Decyzja (2026-12-28): przetłumaczyć na angielski w osobnym, kolejnym PR; treść do zatwierdzenia przed wpisaniem
+- [x] Białe tła logotypów (LoveKraków, Laine, La Bien Aimée, Muud) odcinają się od szarego tła bandu. Decyzja (2026-12-28): przezroczyste tła
+- [x] Tytuły i opisy organizatorek w `en.tsx` są po polsku. Decyzja (2026-12-28): przetłumaczyć na angielski w osobnym, kolejnym PR; treść do zatwierdzenia przed wpisaniem. Zrobione dla pięciu wyświetlanych osób na gałęzi `team-brand-refactor`; opis Moni (niewyświetlana) został po polsku
 - [x] Podzielić `TeamAndPartnersBand.tsx` (317 linii) i przenieść do `bands/team-and-partners/`: osobno style, konfiguracja logotypów i komponenty. Poprawić ścieżki w `docs/edition-rollover-active.md`
 - [x] Kolor `#793b3b` wpisany 5 razy w dwóch plikach: zamienić na stałą w `theme`
 - [x] Test e2e, że kliknięcie osoby zmienia kartę

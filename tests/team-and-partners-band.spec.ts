@@ -107,7 +107,7 @@ test('shows the English title and description of Dagmara', async ({ page }) => {
   await expect(band.getByText('Treasurer & Mistress of Studies', { exact: true })).toHaveCount(2);
   await expect(
     band.getByText(
-      "She safeguards Yarnmark's gold, ensuring every coin is spent wisely and according to plan. As Mistress of Studies, she provides a place for apprentices and journeymen to learn, practice and master their craft.",
+      "She safeguards Yarnmark's gold, ensuring every coin is spent wisely and according to plan. As Mistress of Studies, she provides a place for apprentices and journeymen to learn, practise and master their craft.",
       { exact: true }
     )
   ).toBeVisible();
