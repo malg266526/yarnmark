@@ -13,6 +13,7 @@ import bagUrlWebp from '@/assets/images/last-edition/bag_webp.webp';
 import bagUrlAvif from '@/assets/images/last-edition/bag_avif.avif';
 import { RowLayout } from '@/components/RowLayout';
 import { usePhone } from '@/hooks/usePhone';
+import { BackgroundColors } from '@/styles/theme';
 
 const Root = styled(FlexColumnLayout)`
   padding: ${RedesignSpacings.xl} 0;
@@ -28,11 +29,15 @@ const LogoSection = styled.div`
   gap: ${RedesignSpacings.sm};
 `;
 
-export const LastEditionBand = () => {
+interface LastEditionBandProps {
+  id: string;
+}
+
+export const LastEditionBand = ({ id }: LastEditionBandProps) => {
   const t = useTypedTranslation();
   const isPhone = usePhone();
 
-  return (
+  const bandContent = (
     <Root $align="flex-start" $padding="none" $gap="lg">
       <Band.Title>{t('previousEdition.thankYou')}</Band.Title>
 
@@ -116,5 +121,19 @@ export const LastEditionBand = () => {
         )}
       </RowLayout>
     </Root>
+  );
+
+  if (isPhone) {
+    return (
+      <Band.Empty id={id} color={BackgroundColors.ticketBand} padding="sm">
+        {bandContent}
+      </Band.Empty>
+    );
+  }
+
+  return (
+    <Band.CenteredColumn id={id} color={BackgroundColors.lastEditionBand} padding="sm" gap="lg">
+      {bandContent}
+    </Band.CenteredColumn>
   );
 };

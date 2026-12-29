@@ -70,9 +70,7 @@ export const MainPage = () => {
 
           {BandsToggles.teamAndPartnersEnabled && <TeamAndPartnersBand id="teamAndPartners" />}
 
-          <Band.Empty id="lastEdition" color={BackgroundColors.ticketBand} padding="sm">
-            <LastEditionBand />
-          </Band.Empty>
+          <LastEditionBand id="lastEdition" />
         </>
       ) : (
         <>
@@ -104,9 +102,7 @@ export const MainPage = () => {
 
           {BandsToggles.teamAndPartnersEnabled && <TeamAndPartnersBand id="teamAndPartners" />}
 
-          <Band.CenteredColumn id="lastEdition" color={BackgroundColors.lastEditionBand} padding="sm" gap="lg">
-            <LastEditionBand />
-          </Band.CenteredColumn>
+          <LastEditionBand id="lastEdition" />
         </>
       )}
     </PageContent>
