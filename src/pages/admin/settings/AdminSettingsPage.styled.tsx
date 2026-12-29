@@ -2,11 +2,11 @@ import styled from 'styled-components';
 import { Button } from '@/components/Button';
 import { DropShadow, Radius } from '@/styles/cards';
 import { FontSize } from '@/styles/font-size';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { BackgroundColors, Colors, FontFamilies, TextColors } from '@/styles/theme';
 
 const SETTINGS_CONTROL_HEIGHT = '36px';
-const SETTINGS_CONTROL_INLINE_PADDING = RedesignSpacings.xs;
+const SETTINGS_CONTROL_INLINE_PADDING = Spacing.xs;
 const SETTINGS_RADIO_SIZE = '18px';
 
 export const AdminSettingsPanel = styled.section`
@@ -14,8 +14,8 @@ export const AdminSettingsPanel = styled.section`
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.md};
-  padding: ${RedesignSpacings.md};
+  gap: ${Spacing.md};
+  padding: ${Spacing.md};
   border-radius: ${Radius.xl};
   background: ${Colors.white};
   box-shadow: ${DropShadow.card};
@@ -31,7 +31,7 @@ export const SoundVariantFieldset = styled.fieldset`
 export const SoundVariantLegend = styled.legend`
   float: none;
   width: auto;
-  margin: 0 0 ${RedesignSpacings.xs};
+  margin: 0 0 ${Spacing.xs};
   padding: 0;
   font-family: ${FontFamilies.primary};
   font-size: ${FontSize.sm};
@@ -44,8 +44,8 @@ export const SoundVariantLegend = styled.legend`
 export const SoundVariantList = styled.ul`
   display: grid;
   grid-template-columns: max-content max-content;
-  column-gap: ${RedesignSpacings.sm};
-  row-gap: ${RedesignSpacings.xxs};
+  column-gap: ${Spacing.sm};
+  row-gap: ${Spacing.xxs};
   margin: 0;
   padding: 0;
   list-style: none;
@@ -61,7 +61,7 @@ export const SoundVariantOption = styled.li`
 export const SoundVariantLabel = styled.label`
   display: inline-flex;
   align-items: center;
-  gap: ${RedesignSpacings.xs};
+  gap: ${Spacing.xs};
   height: ${SETTINGS_CONTROL_HEIGHT};
   margin: 0;
   font-family: ${FontFamilies.primary};

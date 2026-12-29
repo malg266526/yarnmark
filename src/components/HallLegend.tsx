@@ -1,14 +1,14 @@
 import styled from 'styled-components';
 import { RowLayout } from './RowLayout';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { StandColorsMap } from './editor/StandProps';
 
 const LegendRoot = styled.div`
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  margin: ${RedesignSpacings.sm};
+  margin: ${Spacing.sm};
 `;
 
 const ColorSample = styled.div<{ $color: keyof typeof StandColorsMap }>`

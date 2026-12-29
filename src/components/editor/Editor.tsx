@@ -6,7 +6,7 @@ import { StandForm } from './StandForm';
 import { DefaultStand, useEditor } from './EditorContext';
 import { useMouseHandlers } from './utils/useMouseHandlers';
 import { useStandDrag } from './utils/useStandDrag';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { StandColorsMap, StandProps } from './StandProps';
 import { isWithinBox } from './utils/isWithinBox';
 import { CtaButton } from '../Button';
@@ -46,21 +46,21 @@ const EditorContainer = styled.div`
   align-items: flex-start;
   justify-content: center;
   width: 100%;
-  gap: ${RedesignSpacings.md};
+  gap: ${Spacing.md};
 `;
 
 const StandDetailsContainer = styled.div`
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: ${RedesignSpacings.md};
+  gap: ${Spacing.md};
 `;
 
 const GridSection = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: ${RedesignSpacings.sm};
+  gap: ${Spacing.sm};
   flex: 0 0 auto;
 `;
 
@@ -71,7 +71,7 @@ const HallSizeInfo = styled.div`
 const SectionGapsToggle = styled.label`
   display: inline-flex;
   align-items: center;
-  gap: ${RedesignSpacings.xs};
+  gap: ${Spacing.xs};
   font-size: 0.875rem;
   cursor: pointer;
 `;
@@ -164,7 +164,7 @@ const ClearAllButton = styled.button`
   cursor: pointer;
   background-color: #ef4444;
   color: white;
-  padding: ${RedesignSpacings.xxs} ${RedesignSpacings.sm} 3px ${RedesignSpacings.sm};
+  padding: ${Spacing.xxs} ${Spacing.sm} 3px ${Spacing.sm};
   border-radius: 999px;
   text-transform: uppercase;
   font-size: 0.875rem;

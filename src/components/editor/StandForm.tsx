@@ -3,7 +3,7 @@ import { Coordinate, StandColorsMap, StandProps, StandType } from './StandProps'
 import { Button, CtaButton } from '../Button';
 import { useEditor } from './EditorContext';
 import { useStandForm } from './useStandForm';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
 
 // Extra styled container for layout and background
@@ -51,7 +51,7 @@ const ButtonRow = styled.div`
   width: 100%;
   display: flex;
   justify-content: center;
-  gap: ${RedesignSpacings.md};
+  gap: ${Spacing.md};
 `;
 
 const RemoveStandButton = styled.button`

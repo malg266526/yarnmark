@@ -3,14 +3,14 @@ import { usePhone } from '@/hooks/usePhone';
 import { BackgroundColors } from '@/styles/theme';
 import { UtilityPageHeader } from '@/components/UtilityPageHeader';
 import { AdminPageBody, AdminPagePanel } from './AdminPageLayout.styled';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 
 interface AdminPageLayoutProps {
   children: ReactNode;
   kicker?: ReactNode;
   title: ReactNode;
   actions?: ReactNode;
-  desktopPadding?: keyof typeof RedesignSpacings;
+  desktopPadding?: keyof typeof Spacing;
   maxWidth?: `${number}%` | `${number}px`;
 }
 

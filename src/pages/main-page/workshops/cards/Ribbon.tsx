@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { BackgroundColors } from '@/styles/theme';
 import { ScreenSize } from '@/styles/screeen-size';
 
@@ -12,7 +12,7 @@ export const Ribbon = styled.div<{ $color?: string }>`
   background: ${({ $color }) => $color || BackgroundColors.green.strong}; /* the main color */
   width: 85%;
 
-  padding: ${RedesignSpacings.xs} 0;
+  padding: ${Spacing.xs} 0;
   text-align: center;
 
   @media (max-width: ${ScreenSize.phone}) {

@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { Radius, DropShadow } from '@/styles/cards';
 import { FontSize } from '@/styles/font-size';
 import { BackgroundColors, BorderColors, Colors, FontFamilies, WarningColors } from '@/styles/theme';
@@ -11,7 +11,7 @@ export const AdminLoginRoot = styled.div`
   align-items: center;
   justify-content: center;
   background: ${BackgroundColors.navigationBand};
-  padding: ${RedesignSpacings.md};
+  padding: ${Spacing.md};
 `;
 
 export const AdminLoginCard = styled.div`
@@ -19,8 +19,8 @@ export const AdminLoginCard = styled.div`
   max-width: 360px;
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.md};
-  padding: ${RedesignSpacings.xl};
+  gap: ${Spacing.md};
+  padding: ${Spacing.xl};
   border-radius: ${Radius.xl};
   background: ${Colors.white};
   box-shadow: ${DropShadow.card};

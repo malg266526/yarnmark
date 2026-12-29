@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { ReactNode } from 'react';
 
 export const RoundBorderWrapper = styled.div`
@@ -7,14 +7,14 @@ export const RoundBorderWrapper = styled.div`
   align-items: center;
   justify-content: center;
   border: 2px solid black;
-  padding: ${RedesignSpacings.xs};
+  padding: ${Spacing.xs};
   border-radius: 50%;
 `;
 
 export const Root = styled.div`
   flex-shrink: 0;
-  padding: ${RedesignSpacings.xxs};
-  padding-right: ${RedesignSpacings.xs};
+  padding: ${Spacing.xxs};
+  padding-right: ${Spacing.xs};
   border-radius: 50%;
   box-shadow: none;
   transition: all 150ms ease-in-out;

@@ -8,7 +8,7 @@ import { usePhone } from '@/hooks/usePhone';
 import { PlainInfo } from './for-vendors/ForVendorsPage.styled';
 import { UtilityPageHeader } from '@/components/UtilityPageHeader';
 import { Typography } from '@/components/Typography';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { Radius as CardRadius, DropShadow as CardShadow } from '@/styles/cards';
 
 const StatutesStack = styled.div`
@@ -16,13 +16,13 @@ const StatutesStack = styled.div`
   max-width: 1100px;
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.md};
+  gap: ${Spacing.md};
 `;
 
 const IntroRow = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: ${RedesignSpacings.xs};
+  gap: ${Spacing.xs};
 `;
 
 const IntroBadge = styled.div`
@@ -35,15 +35,15 @@ const IntroBadge = styled.div`
 const SectionCard = styled.section`
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.sm};
-  padding: ${RedesignSpacings.md};
+  gap: ${Spacing.sm};
+  padding: ${Spacing.md};
   background: ${Colors.white};
   border-radius: ${CardRadius.xl};
   box-shadow: ${CardShadow.card};
 `;
 
 const SectionHeading = styled.div`
-  padding-bottom: ${RedesignSpacings.xs};
+  padding-bottom: ${Spacing.xs};
   border-bottom: 1px solid ${BorderColors.subtleGreen};
 `;
 

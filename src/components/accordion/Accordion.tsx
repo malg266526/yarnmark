@@ -1,6 +1,6 @@
 import { ReactNode, useState } from 'react';
 import styled from 'styled-components';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { ScreenSize } from '@/styles/screeen-size';
 import { Typography } from '../Typography';
 import { BackgroundColors } from '@/styles/theme';
@@ -27,7 +27,7 @@ const AccordionHeader = styled.button`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: ${RedesignSpacings.md} ${RedesignSpacings.lg};
+  padding: ${Spacing.md} ${Spacing.lg};
   background: none;
   border: none;
   cursor: pointer;
@@ -56,11 +56,11 @@ const AccordionInner = styled.div`
 `;
 
 const AccordionBody = styled.div`
-  padding: ${RedesignSpacings.sm} ${RedesignSpacings.lg} ${RedesignSpacings.lg};
+  padding: ${Spacing.sm} ${Spacing.lg} ${Spacing.lg};
   display: flow-root;
 
   @media (max-width: ${ScreenSize.phone}) {
-    padding: ${RedesignSpacings.sm} ${RedesignSpacings.xs} ${RedesignSpacings.lg};
+    padding: ${Spacing.sm} ${Spacing.xs} ${Spacing.lg};
   }
 `;
 

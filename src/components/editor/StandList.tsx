@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import styled from 'styled-components';
 import { useEditor } from './EditorContext';
 import type { StandProps } from './StandProps';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
 import { getStandAreaM2, groupStandsByType } from './utils/standListUtils';
 
@@ -11,7 +11,7 @@ const LIST_MAX_HEIGHT_PX = 420;
 const ListContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.xs};
+  gap: ${Spacing.xs};
   width: 100%;
 `;
 
@@ -25,7 +25,7 @@ const SearchInput = styled.input`
 const ScrollArea = styled.div`
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.xs};
+  gap: ${Spacing.xs};
   max-height: ${LIST_MAX_HEIGHT_PX}px;
   overflow-y: auto;
 `;
@@ -41,7 +41,7 @@ const GroupHeading = styled.div`
   font-weight: 700;
   text-transform: uppercase;
   color: #6b7280;
-  padding-top: ${RedesignSpacings.xs};
+  padding-top: ${Spacing.xs};
 `;
 
 const EmptyMessage = styled.div`
@@ -58,7 +58,7 @@ const StandItem = styled.div<{ $selected?: boolean }>`
   border: 1px solid ${({ $selected }) => ($selected ? '#dc2626' : '#e5e7eb')};
   background-color: ${({ $selected }) => ($selected ? '#fef2f2' : '#fff')};
   cursor: pointer;
-  gap: ${RedesignSpacings.sm};
+  gap: ${Spacing.sm};
 
   &:hover {
     background-color: ${({ $selected }) => ($selected ? '#fee2e2' : '#f9fafb')};

@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { DropShadow, Radius } from '@/styles/cards';
 import { ScreenSize } from '@/styles/screeen-size';
 
@@ -11,9 +11,9 @@ export const CardLayout = styled.div<{ $isExpanded?: boolean }>`
   min-width: 320px;
   height: 470px;
 
-  padding: ${RedesignSpacings.md} ${RedesignSpacings.xs};
+  padding: ${Spacing.md} ${Spacing.xs};
 
-  gap: ${RedesignSpacings.sm};
+  gap: ${Spacing.sm};
 
   border-radius: ${Radius.lg};
   align-items: center;
@@ -27,7 +27,7 @@ export const CardLayout = styled.div<{ $isExpanded?: boolean }>`
     min-width: 100%;
     height: ${({ $isExpanded }) => ($isExpanded ? '100%' : '201px')};
 
-    padding: ${RedesignSpacings.sm};
+    padding: ${Spacing.sm};
 
     gap: 16px;
   }

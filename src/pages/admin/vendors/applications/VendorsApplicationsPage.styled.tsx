@@ -4,7 +4,7 @@ import { Button } from '@/components/Button';
 import { DropShadow, Radius } from '@/styles/cards';
 import { FontSize } from '@/styles/font-size';
 import { ScreenSize } from '@/styles/screeen-size';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import {
   BackgroundColors,
   BorderColors,
@@ -23,14 +23,14 @@ export const ApplicationsSection = styled.section`
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.md};
+  gap: ${Spacing.md};
 `;
 
 export const ProposalSection = styled.section`
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.sm};
-  padding: ${RedesignSpacings.md};
+  gap: ${Spacing.sm};
+  padding: ${Spacing.md};
   border-radius: ${Radius.xl};
   background: ${Colors.white};
   box-shadow: ${DropShadow.card};
@@ -45,10 +45,10 @@ export const ProposalSectionTitle = styled.h2`
 
 export const ProposalSectionDescription = styled.ol`
   margin: 0;
-  padding-left: ${RedesignSpacings.md};
+  padding-left: ${Spacing.md};
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.xs};
+  gap: ${Spacing.xs};
   font-family: ${FontFamilies.primary};
   font-size: ${FontSize.sm};
   color: ${TextColors.secondary};
@@ -58,7 +58,7 @@ export const ApplicationsToolbar = styled.div`
   display: flex;
   justify-content: flex-end;
   flex-wrap: wrap;
-  gap: ${RedesignSpacings.xs};
+  gap: ${Spacing.xs};
 `;
 
 const FILTER_CONTROL_HEIGHT = '38px';
@@ -80,8 +80,8 @@ const filterSelectArrow = encodeURIComponent(
 export const ApplicationsFilters = styled.div`
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.xs};
-  padding: ${RedesignSpacings.sm};
+  gap: ${Spacing.xs};
+  padding: ${Spacing.sm};
   border-radius: ${Radius.xl};
   background: ${Colors.white};
   box-shadow: ${DropShadow.card};
@@ -91,7 +91,7 @@ export const ApplicationsFilters = styled.div`
 export const ApplicationsStatusFilterRow = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: ${RedesignSpacings.xxs};
+  gap: ${Spacing.xxs};
 `;
 
 const countBadgeStyles = css`
@@ -122,7 +122,7 @@ export const ApplicationsFieldHint = styled.span`
 export const ApplicationsFilterRow = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: ${RedesignSpacings.xs};
+  gap: ${Spacing.xs};
   align-items: flex-end;
 `;
 
@@ -131,7 +131,7 @@ export const ApplicationsFilterField = styled.div`
   flex: 1 1 200px;
   min-width: 200px;
   flex-direction: column;
-  gap: ${RedesignSpacings.xxs};
+  gap: ${Spacing.xxs};
 `;
 
 export const ApplicationsFilterLabel = styled.label`
@@ -202,14 +202,14 @@ export const ApplicationsMeta = styled.div`
 export const ApplicationsMetaRow = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: ${RedesignSpacings.sm};
+  gap: ${Spacing.sm};
   align-items: baseline;
 `;
 
 export const ApplicationsGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: ${RedesignSpacings.md};
+  gap: ${Spacing.md};
 
   @media (max-width: ${ScreenSize.tablet}) {
     grid-template-columns: minmax(0, 1fr);
@@ -237,7 +237,7 @@ export const ApplicationsTableHeaderCell = styled.th`
   position: sticky;
   top: 0;
   z-index: 1;
-  padding: ${RedesignSpacings.xs};
+  padding: ${Spacing.xs};
   background: ${Colors.white};
   border-bottom: 2px solid ${BackgroundColors.green.medium};
   text-align: left;
@@ -263,7 +263,7 @@ export const ApplicationsTableRow = styled.tr<{ $isOpen: boolean }>`
 `;
 
 export const ApplicationsTableCell = styled.td`
-  padding: ${RedesignSpacings.xs};
+  padding: ${Spacing.xs};
   vertical-align: middle;
 `;
 
@@ -299,7 +299,7 @@ export const ApplicationsRowNameButton = styled(Button)`
 
 export const ApplicationsPreferenceList = styled.div`
   display: flex;
-  gap: ${RedesignSpacings.xxs};
+  gap: ${Spacing.xxs};
 `;
 
 export const ApplicationsPreferenceTag = styled.span<{ $isPair: boolean }>`
@@ -356,7 +356,7 @@ export const ApplicationsPreferenceCompetitors = styled.span`
 
 export const ApplicationFlagList = styled.div`
   display: flex;
-  gap: ${RedesignSpacings.xxs};
+  gap: ${Spacing.xxs};
 `;
 
 export const ApplicationFlagTag = styled.span`
@@ -390,14 +390,14 @@ export const ApplicationsStatusTag = styled.span`
 export const ApplicationsStack = styled.div`
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.md};
+  gap: ${Spacing.md};
 `;
 
 export const ApplicationCard = styled.article`
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.sm};
-  padding: ${RedesignSpacings.md};
+  gap: ${Spacing.sm};
+  padding: ${Spacing.md};
   border-radius: ${Radius.xl};
   background: ${Colors.white};
   box-shadow: ${DropShadow.card};
@@ -407,8 +407,8 @@ export const ApplicationCard = styled.article`
 export const ApplicationHeader = styled.header`
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.xxs};
-  padding-bottom: ${RedesignSpacings.xs};
+  gap: ${Spacing.xxs};
+  padding-bottom: ${Spacing.xs};
   border-bottom: 2px solid ${BackgroundColors.green.medium};
 `;
 
@@ -421,7 +421,7 @@ export const ApplicationTitle = styled.h2`
 export const ApplicationField = styled.div`
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.xxs};
+  gap: ${Spacing.xxs};
 `;
 
 export const ApplicationFieldLabel = styled.div`
@@ -440,7 +440,7 @@ export const ApplicationFieldValue = styled.div`
 export const ApplicationActionRow = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: ${RedesignSpacings.xs};
+  gap: ${Spacing.xs};
 `;
 
 export const ApplicationActionButton = styled(Button)`
@@ -448,7 +448,7 @@ export const ApplicationActionButton = styled(Button)`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: ${RedesignSpacings.xxs} ${RedesignSpacings.xs};
+  padding: ${Spacing.xxs} ${Spacing.xs};
   border: 1px solid ${BackgroundColors.green.medium};
   border-radius: ${Radius.lg};
   background: ${Colors.white};
@@ -470,7 +470,7 @@ export const ApplicationActionButton = styled(Button)`
 export const ApplicationsStatusFilterButton = styled(ApplicationActionButton)`
   height: ${FILTER_CONTROL_HEIGHT};
   padding: 0 ${FILTER_CONTROL_INLINE_PADDING};
-  gap: ${RedesignSpacings.xxs};
+  gap: ${Spacing.xxs};
   line-height: 1;
 `;
 
@@ -496,7 +496,7 @@ export const ApplicationsStandAssignmentButton = styled(ApplicationsFilterResetB
 export const ApplicationsStandAssignmentRow = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: ${RedesignSpacings.xs};
+  gap: ${Spacing.xs};
   align-items: center;
 
   select {
@@ -560,8 +560,8 @@ export const ApplicationDrawerHeader = styled.header`
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: ${RedesignSpacings.sm};
-  padding: ${RedesignSpacings.sm};
+  gap: ${Spacing.sm};
+  padding: ${Spacing.sm};
   border-bottom: 2px solid ${BackgroundColors.green.medium};
 `;
 
@@ -575,22 +575,22 @@ export const ApplicationDrawerCloseButton = styled(ApplicationActionButton)`
 export const ApplicationDrawerBody = styled.div`
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.sm};
-  padding: ${RedesignSpacings.sm};
+  gap: ${Spacing.sm};
+  padding: ${Spacing.sm};
   overflow-y: auto;
 `;
 
 export const ApplicationsUndoToast = styled.div`
   position: fixed;
   left: 50%;
-  bottom: ${RedesignSpacings.sm};
+  bottom: ${Spacing.sm};
   z-index: 20;
   transform: translateX(-50%);
   display: flex;
   align-items: center;
-  gap: ${RedesignSpacings.sm};
-  max-width: calc(100vw - ${RedesignSpacings.sm} * 2);
-  padding: ${RedesignSpacings.xs} ${RedesignSpacings.sm};
+  gap: ${Spacing.sm};
+  max-width: calc(100vw - ${Spacing.sm} * 2);
+  padding: ${Spacing.xs} ${Spacing.sm};
   border-radius: ${Radius.xl};
   background: ${TextColors.primary};
   box-shadow: ${DropShadow.md};
@@ -614,7 +614,7 @@ export const ApplicationsUndoToastButton = styled(ApplicationActionButton)`
 `;
 
 export const ApplicationsEmpty = styled.div`
-  padding: ${RedesignSpacings.md};
+  padding: ${Spacing.md};
   border-radius: ${Radius.xl};
   background: ${Colors.white};
   box-shadow: ${DropShadow.card};
@@ -625,7 +625,7 @@ export const ApplicationsMapLayout = styled.div`
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  gap: ${RedesignSpacings.md};
+  gap: ${Spacing.md};
 `;
 
 export const ApplicationsMapPanel = styled.section`
@@ -633,8 +633,8 @@ export const ApplicationsMapPanel = styled.section`
   flex: 0 0 auto;
   max-width: 100%;
   flex-direction: column;
-  gap: ${RedesignSpacings.sm};
-  padding: ${RedesignSpacings.sm};
+  gap: ${Spacing.sm};
+  padding: ${Spacing.sm};
   border-radius: ${Radius.xl};
   background: ${Colors.white};
   box-shadow: ${DropShadow.card};
@@ -656,20 +656,20 @@ export const ApplicationsMapSide = styled.div`
   flex: 1 1 320px;
   min-width: 320px;
   flex-direction: column;
-  gap: ${RedesignSpacings.sm};
+  gap: ${Spacing.sm};
 `;
 
 export const ApplicationsMapLegend = styled.div<{ $maxWidth: number }>`
   display: flex;
   flex-wrap: wrap;
-  gap: ${RedesignSpacings.xs};
+  gap: ${Spacing.xs};
   max-width: ${({ $maxWidth }) => $maxWidth}px;
 `;
 
 export const ApplicationsMapLegendItem = styled.span`
   display: inline-flex;
   align-items: center;
-  gap: ${RedesignSpacings.xxs};
+  gap: ${Spacing.xxs};
   font-family: ${FontFamilies.primary};
   font-size: ${FontSize.sm};
   color: ${TextColors.secondary};
@@ -769,7 +769,7 @@ export const ApplicationsMapStandMeta = styled.span`
 export const ApplicationsMapCoverage = styled.div<{ $maxWidth: number }>`
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.xxs};
+  gap: ${Spacing.xxs};
   max-width: ${({ $maxWidth }) => $maxWidth}px;
 `;
 
@@ -783,7 +783,7 @@ export const ApplicationsMapCoverageSummary = styled.p`
 export const ApplicationsMapCoverageList = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: ${RedesignSpacings.xxs};
+  gap: ${Spacing.xxs};
   align-items: center;
 `;
 
@@ -841,7 +841,7 @@ export const ApplicationsSplitLayout = styled.div`
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  gap: ${RedesignSpacings.sm};
+  gap: ${Spacing.sm};
 `;
 
 export const ApplicationsSplitList = styled.div`
@@ -849,17 +849,17 @@ export const ApplicationsSplitList = styled.div`
   flex: 1 1 520px;
   min-width: 0;
   flex-direction: column;
-  gap: ${RedesignSpacings.sm};
+  gap: ${Spacing.sm};
 `;
 
 export const ApplicationsSplitMap = styled.div`
   display: flex;
   flex: 0 0 auto;
   flex-direction: column;
-  gap: ${RedesignSpacings.sm};
+  gap: ${Spacing.sm};
   /* Keep the map visible while scrolling long lists */
   position: sticky;
-  top: ${RedesignSpacings.sm};
+  top: ${Spacing.sm};
   align-self: flex-start;
   /* Ensure it doesn't stretch and break sticky behavior */
   max-width: 100%;
@@ -881,14 +881,14 @@ export const ApplicationsMapHint = styled.p`
 export const StandGroups = styled.div`
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.md};
+  gap: ${Spacing.md};
 `;
 
 export const StandGroupCard = styled.article`
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.sm};
-  padding: ${RedesignSpacings.md};
+  gap: ${Spacing.sm};
+  padding: ${Spacing.md};
   border-radius: ${Radius.xl};
   background: ${Colors.white};
   box-shadow: ${DropShadow.card};
@@ -896,7 +896,7 @@ export const StandGroupCard = styled.article`
 `;
 
 export const StandGroupTitle = styled.h2`
-  padding-bottom: ${RedesignSpacings.xs};
+  padding-bottom: ${Spacing.xs};
   border-bottom: 2px solid ${BackgroundColors.green.medium};
   font-family: ${FontFamilies.primary};
   font-size: ${FontSize.xl};
@@ -906,7 +906,7 @@ export const StandGroupTitle = styled.h2`
 export const StandRequestList = styled.div`
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.sm};
+  gap: ${Spacing.sm};
 `;
 
 export const StandRequestItem = styled.div<{ $hasAction?: boolean }>`
@@ -915,9 +915,9 @@ export const StandRequestItem = styled.div<{ $hasAction?: boolean }>`
     $hasAction
       ? `minmax(0, 1fr) max-content max-content ${STAND_REQUEST_ACTION_WIDTH}`
       : 'minmax(0, 1fr) max-content max-content'};
-  gap: ${RedesignSpacings.sm};
+  gap: ${Spacing.sm};
   align-items: baseline;
-  padding-bottom: ${RedesignSpacings.xs};
+  padding-bottom: ${Spacing.xs};
   border-bottom: 1px solid ${BorderColors.subtleGreen};
 
   &:last-child {
@@ -941,7 +941,7 @@ export const StandRequestPair = styled.span`
   display: inline-flex;
   align-items: center;
   height: ${STAND_REQUEST_PAIR_SIZE};
-  margin-left: ${RedesignSpacings.xs};
+  margin-left: ${Spacing.xs};
   padding: 0 ${FILTER_COUNT_INLINE_PADDING};
   border-radius: ${Radius.xxl};
   background: ${BackgroundColors.green.medium};

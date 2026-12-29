@@ -3,7 +3,7 @@ import { Typography } from '@/components/Typography';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
 import styled, { css } from 'styled-components';
 import { Card } from '@/components/Card';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { GrayScale, TextColors } from '@/styles/theme';
 import { ScreenSize } from '@/styles/screeen-size';
 import { Radius } from '@/styles/cards';
@@ -21,8 +21,8 @@ const TICKET_CARD_MIN_HEIGHT = '500px';
 const TicketCardLayout = styled(Card)`
   width: ${TICKET_CARD_WIDTH};
   min-height: ${TICKET_CARD_MIN_HEIGHT};
-  padding: ${RedesignSpacings.md} ${RedesignSpacings.xs};
-  gap: ${RedesignSpacings.md};
+  padding: ${Spacing.md} ${Spacing.xs};
+  gap: ${Spacing.md};
   justify-content: center;
 
   @media (max-width: ${ScreenSize.phone}) {
@@ -31,7 +31,7 @@ const TicketCardLayout = styled(Card)`
 `;
 
 const TitleWrapper = styled.div`
-  padding: ${RedesignSpacings.sm} 0;
+  padding: ${Spacing.sm} 0;
 `;
 
 const TicketTitle = styled(Typography)`
@@ -46,7 +46,7 @@ const PriceWrapper = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: ${RedesignSpacings.xxs};
+  gap: ${Spacing.xxs};
 `;
 
 const OldPrice = styled(Typography)`

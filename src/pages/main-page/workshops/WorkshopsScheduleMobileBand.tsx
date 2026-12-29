@@ -7,7 +7,7 @@ import workshopsMapUrlWepb from '@/assets/archive/images/workshops/mapka_warszta
 import workshopsMapUrlAvif from '@/assets/archive/images/workshops/mapka_warsztaty.avif';
 import { Accordion } from '@/components/accordion/Accordion';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { BackgroundColors } from '@/styles/theme';
 
 type WorkshopsBandType = {
@@ -17,7 +17,7 @@ type WorkshopsBandType = {
 const AccordionsWrapper = styled.div`
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.md};
+  gap: ${Spacing.md};
   width: 100%;
 `;
 

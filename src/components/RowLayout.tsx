@@ -1,9 +1,9 @@
 import styled from 'styled-components';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 
 export const RowLayout = styled.div<{
   $wide?: boolean;
-  $gap?: keyof typeof RedesignSpacings;
+  $gap?: keyof typeof Spacing;
   $justify?: 'center' | 'space-evenly' | 'space-between' | 'flex-start';
   $align?: 'center' | 'flex-start';
 }>`
@@ -12,5 +12,5 @@ export const RowLayout = styled.div<{
   display: flex;
   align-items: ${({ $align }) => $align || 'center'};
   justify-content: ${({ $justify }) => $justify || 'space-evenly'};
-  gap: ${({ $gap }) => RedesignSpacings[$gap || 'sm']};
+  gap: ${({ $gap }) => Spacing[$gap || 'sm']};
 `;

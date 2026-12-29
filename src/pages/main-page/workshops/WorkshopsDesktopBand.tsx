@@ -12,7 +12,7 @@ import workshopsMapUrlWepb from '@/assets/archive/images/workshops/mapka_warszta
 import { Schedule } from './Schedule';
 import { Picture } from '@/components/Picture';
 import styled from 'styled-components';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { Accordion } from '@/components/accordion/Accordion';
 import { BandsToggles } from '@/configs/toggles';
 import { EDITION_TITLE_OPTIONS } from '@/configs/fairEditionConfig';
@@ -24,7 +24,7 @@ type WorkshopsBandType = {
 const AccordionsWrapper = styled.div`
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.md};
+  gap: ${Spacing.md};
   width: 100%;
   max-width: 1000px;
   margin: 0 auto;
@@ -34,7 +34,7 @@ const MapWrapper = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
-  padding-top: ${RedesignSpacings.md};
+  padding-top: ${Spacing.md};
 
   img {
     max-width: 100%;

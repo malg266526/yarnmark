@@ -1,7 +1,7 @@
 import styled from 'styled-components';
 import { DropShadow, Radius } from '@/styles/cards';
 import { FontSize } from '@/styles/font-size';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { BorderColors, Colors, FontFamilies, TextColors } from '@/styles/theme';
 
 export const AdminNewsletterPageStyled = styled.div`
@@ -12,7 +12,7 @@ export const SubscribersSection = styled.section`
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.md};
+  gap: ${Spacing.md};
 `;
 
 export const SubscribersMeta = styled.div`
@@ -38,8 +38,8 @@ export const SubscriberRow = styled.li`
   align-items: baseline;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: ${RedesignSpacings.xs};
-  padding: ${RedesignSpacings.sm} ${RedesignSpacings.md};
+  gap: ${Spacing.xs};
+  padding: ${Spacing.sm} ${Spacing.md};
   font-family: ${FontFamilies.primary};
 
   & + & {
@@ -59,7 +59,7 @@ export const SubscriberStatus = styled.span`
 `;
 
 export const SubscribersEmpty = styled.div`
-  padding: ${RedesignSpacings.md};
+  padding: ${Spacing.md};
   border-radius: ${Radius.xl};
   background: ${Colors.white};
   box-shadow: ${DropShadow.card};

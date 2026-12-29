@@ -1,7 +1,7 @@
 import React from 'react';
 import styled, { css } from 'styled-components';
 import knittingSvgUrl from '@/assets/images/yarnmark/skein3.svg';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { Colors } from '@/styles/theme';
 import { ScreenSize } from '@/styles/screeen-size';
 
@@ -41,7 +41,7 @@ const OuterRoot = styled.div`
 const Frame = styled.div<{
   $width?: FrameWidth;
   $height?: FrameWidth;
-  $padding: keyof typeof RedesignSpacings;
+  $padding: keyof typeof Spacing;
 }>`
   ${({ $width }) =>
     $width &&
@@ -53,7 +53,7 @@ const Frame = styled.div<{
     css`
       height: ${$height};
     `};
-  padding: ${({ $padding }) => RedesignSpacings[$padding]};
+  padding: ${({ $padding }) => Spacing[$padding]};
   background: white;
   position: relative;
   z-index: 1;
@@ -81,7 +81,7 @@ export interface FramedBoxProps {
   width?: FrameWidth;
   height?: FrameWidth;
   children?: React.ReactNode;
-  padding: keyof typeof RedesignSpacings;
+  padding: keyof typeof Spacing;
   id?: string;
 }
 

@@ -1,7 +1,7 @@
 import { WorkshopsConfig } from './workshops';
 import { MobileRibbonCard } from './cards/MobileRibbonCard';
 import styled from 'styled-components';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 
 const Container = styled.div`
   display: flex;
@@ -12,8 +12,8 @@ const Container = styled.div`
 
   overflow-y: scroll;
 
-  gap: ${RedesignSpacings.md};
-  padding: ${RedesignSpacings.sm} ${RedesignSpacings.xs};
+  gap: ${Spacing.md};
+  padding: ${Spacing.sm} ${Spacing.xs};
 `;
 
 export const WorkshopsMobileSchedule = () => {

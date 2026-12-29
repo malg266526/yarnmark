@@ -3,7 +3,7 @@ import { FlexColumnLayout } from '@/components/FlexColumnLayout';
 import { Band } from '@/components/bands/Band';
 import { Picture } from '@/components/Picture';
 import styled from 'styled-components';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { ScreenSize } from '@/styles/screeen-size';
 import bagUrlPng from '@/assets/images/last-edition/bag.png';
 import bagUrlWebp from '@/assets/images/last-edition/bag_webp.webp';
@@ -15,10 +15,10 @@ import { LogoLinksSection } from './LogoLinksSection';
 import { LastEditionGalleryLinks, LastEditionShopLinks } from './linksConfig';
 
 const Root = styled(FlexColumnLayout)`
-  padding: ${RedesignSpacings.xl} 0;
+  padding: ${Spacing.xl} 0;
 
   @media (max-width: ${ScreenSize.phone}) {
-    padding: ${RedesignSpacings.sm} 0;
+    padding: ${Spacing.sm} 0;
   }
 `;
 

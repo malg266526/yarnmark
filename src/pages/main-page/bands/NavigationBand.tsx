@@ -3,7 +3,7 @@ import { useTypedTranslation } from '@/translations/useTypedTranslation';
 import { Icon } from '@/components/Icon';
 import styled from 'styled-components';
 import { Typography } from '@/components/Typography';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { RowLayout } from '@/components/RowLayout';
 import redMapMarkerIconUrl from '@/assets/figmaIcons/red_map_marker_icon.svg';
 import blueTicketsIconUrl from '@/assets/figmaIcons/blue_tickets_icon.svg';
@@ -19,12 +19,12 @@ import { TICKETS_URL } from '@/configs/contacts';
 const InfoSectionWrapper = styled.div`
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.md};
+  gap: ${Spacing.md};
 `;
 
 const NavigationItems = styled(RowLayout)`
   flex-wrap: wrap;
-  row-gap: ${RedesignSpacings.md};
+  row-gap: ${Spacing.md};
 `;
 
 const NavigationItem = styled(Button)`

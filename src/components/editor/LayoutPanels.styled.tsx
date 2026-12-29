@@ -1,13 +1,13 @@
 import styled from 'styled-components';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 
 export const Panel = styled.section`
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.xs};
+  gap: ${Spacing.xs};
   width: 100%;
   box-sizing: border-box;
-  padding: ${RedesignSpacings.sm};
+  padding: ${Spacing.sm};
   background: #f9f9f9;
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);

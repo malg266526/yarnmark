@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import styled from 'styled-components';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import polandIcon from '@/assets/figmaIcons/poland_round_icon.svg';
 import greatBritainIcon from '@/assets/figmaIcons/great_britain_round_icon.svg';
 import { Icon } from '@/components/Icon';
@@ -15,7 +15,7 @@ import { LANGUAGE_STORAGE_KEY } from '@/translations/languageUtils';
 const Root = styled.div`
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.xs};
+  gap: ${Spacing.xs};
 `;
 
 const CurrentLanguageRow = styled.div<{ $justify?: 'center' | 'space-between' }>`
@@ -23,10 +23,10 @@ const CurrentLanguageRow = styled.div<{ $justify?: 'center' | 'space-between' }>
   align-items: center;
   justify-content: ${({ $justify }) => $justify || 'space-between'};
   cursor: pointer;
-  padding: ${RedesignSpacings.xxs};
+  padding: ${Spacing.xxs};
 
   @media (max-width: ${ScreenSize.phone}) {
-    gap: ${RedesignSpacings.xs};
+    gap: ${Spacing.xs};
   }
 `;
 
@@ -46,7 +46,7 @@ const Flags = styled.div<{ $isOpen?: boolean }>`
   max-height: ${({ $isOpen }) => ($isOpen ? '120px' : '0px')};
   transition: all 0.2s ease-in;
   overflow: hidden;
-  gap: ${RedesignSpacings.xxs};
+  gap: ${Spacing.xxs};
   background-color: ${BackgroundColors.ticketBand};
   border-radius: 6px;
 
@@ -56,7 +56,7 @@ const Flags = styled.div<{ $isOpen?: boolean }>`
     top: 100px;
     left: 10px;
     background-color: white;
-    padding: ${({ $isOpen }) => ($isOpen ? RedesignSpacings.xs : '0px')};
+    padding: ${({ $isOpen }) => ($isOpen ? Spacing.xs : '0px')};
     max-height: ${({ $isOpen }) => ($isOpen ? '180px' : '0px')};
   }
 `;

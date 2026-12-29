@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 import { FontSize } from '@/styles/font-size';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { BackgroundColors, Colors, FontFamilies, GrayScale, TextColors } from '@/styles/theme';
 
 export const SWITCH_TRACK_WIDTH_PX = 44;
@@ -12,7 +12,7 @@ const SWITCH_THUMB_TRAVEL_PX = SWITCH_TRACK_WIDTH_PX - SWITCH_THUMB_SIZE_PX - 2 
 export const SwitchLabel = styled.label`
   display: inline-flex;
   align-items: center;
-  gap: ${RedesignSpacings.xs};
+  gap: ${Spacing.xs};
   font-family: ${FontFamilies.primary};
   font-size: ${FontSize.md};
   color: ${TextColors.primary};

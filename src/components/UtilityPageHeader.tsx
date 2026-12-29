@@ -1,7 +1,7 @@
 import { ComponentProps, ReactNode } from 'react';
 import styled from 'styled-components';
 import { GrayScale } from '@/styles/theme';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { Typography } from './Typography';
 import { Kicker } from './Kicker';
 import { ScreenSize } from '@/styles/screeen-size';
@@ -10,12 +10,12 @@ const HeaderRoot = styled.div`
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.xxs};
-  padding: ${RedesignSpacings.xs} 0 ${RedesignSpacings.sm};
+  gap: ${Spacing.xxs};
+  padding: ${Spacing.xs} 0 ${Spacing.sm};
   border-bottom: 1px solid ${GrayScale[300]};
 
   @media (max-width: ${ScreenSize.phone}) {
-    padding: ${RedesignSpacings.xxs} 0 ${RedesignSpacings.sm};
+    padding: ${Spacing.xxs} 0 ${Spacing.sm};
   }
 `;
 
@@ -23,7 +23,7 @@ const TopRow = styled.div`
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: ${RedesignSpacings.xs};
+  gap: ${Spacing.xs};
 `;
 
 const HeaderActions = styled.div`

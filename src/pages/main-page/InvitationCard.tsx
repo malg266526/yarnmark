@@ -4,7 +4,7 @@ import { useTypedTranslation } from '@/translations/useTypedTranslation';
 import { Typography } from '@/components/Typography';
 import { FlexColumnLayout } from '@/components/FlexColumnLayout';
 import styled from 'styled-components';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { RowLayout } from '@/components/RowLayout';
 import { BackgroundColors, GrayScale } from '@/styles/theme';
 import { ScreenSize } from '@/styles/screeen-size';
@@ -15,7 +15,7 @@ import { FairEdition, UPCOMING_EDITION_NUMERAL } from '@/configs/fairEditionConf
 import { FAIR_CITY, FAIR_NAME, ORGANIZERS } from '@/configs/brand';
 
 const Content = styled(FlexColumnLayout)`
-  padding: ${RedesignSpacings.xl} ${RedesignSpacings.xxs} 0 ${RedesignSpacings.xxs};
+  padding: ${Spacing.xl} ${Spacing.xxs} 0 ${Spacing.xxs};
   background-color: ${BackgroundColors.card};
 
   @media (max-width: ${ScreenSize.phone}) {
@@ -25,12 +25,12 @@ const Content = styled(FlexColumnLayout)`
 `;
 
 const MiddleSection = styled(FlexColumnLayout)`
-  padding: ${RedesignSpacings.xl} ${RedesignSpacings.md} ${RedesignSpacings.xs} ${RedesignSpacings.md};
+  padding: ${Spacing.xl} ${Spacing.md} ${Spacing.xs} ${Spacing.md};
 `;
 
 const SignatureSection = styled(FlexColumnLayout)`
-  margin-bottom: ${RedesignSpacings.xl};
-  padding-left: ${RedesignSpacings.md};
+  margin-bottom: ${Spacing.xl};
+  padding-left: ${Spacing.md};
 `;
 
 const BottomSection = styled(RowLayout)`

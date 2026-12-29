@@ -1,7 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
 import { Button } from './Button';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { BackgroundColors } from '@/styles/theme';
 
 const GhostButtonLayout = styled(Button)`
@@ -11,7 +11,7 @@ const GhostButtonLayout = styled(Button)`
 
   justify-content: center;
   align-items: center;
-  gap: ${RedesignSpacings.xs};
+  gap: ${Spacing.xs};
 
   border-radius: 18px;
   border: 0.5px solid ${BackgroundColors.green.strong};

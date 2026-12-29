@@ -1,6 +1,6 @@
 import React from 'react';
 import styled, { css } from 'styled-components';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { BrownScale, Colors } from '@/styles/theme';
 import knittingSvgUrl from '@/assets/images/yarnmark/skein3.svg';
 
@@ -12,7 +12,7 @@ type FrameWidth = `${number}${'px' | '%'}`;
 interface RootProps {
   overflowSize: `${number}${'px' | '%'}`;
   overflowLength: `${number}${'px' | '%'}`;
-  marginTop?: keyof typeof RedesignSpacings;
+  marginTop?: keyof typeof Spacing;
 }
 
 interface AnimationFrameStyleProps {
@@ -69,7 +69,7 @@ const AnimationFrame = styled.div<AnimationFrameStyleProps>`
   z-index: 1;
   ${boxShadow};
   ${animationFrames};
-  margin-top: ${({ $marginTop }) => RedesignSpacings[$marginTop || 'none']};
+  margin-top: ${({ $marginTop }) => Spacing[$marginTop || 'none']};
 
   @media (max-width: ${ScreenSize.phone}) {
     max-width: 100%;
@@ -141,8 +141,8 @@ const AnimationFrame = styled.div<AnimationFrameStyleProps>`
 const PaperCard = styled.div<{
   $width?: FrameWidth;
   $height?: FrameWidth;
-  $padding: keyof typeof RedesignSpacings;
-  $gap?: keyof typeof RedesignSpacings;
+  $padding: keyof typeof Spacing;
+  $gap?: keyof typeof Spacing;
 }>`
   ${({ $width }) =>
     $width &&
@@ -155,8 +155,8 @@ const PaperCard = styled.div<{
       height: ${$height};
     `};
 
-  padding: ${({ $padding }) => RedesignSpacings[$padding]};
-  gap: ${({ $gap }) => RedesignSpacings[$gap || 'none']};
+  padding: ${({ $padding }) => Spacing[$padding]};
+  gap: ${({ $gap }) => Spacing[$gap || 'none']};
 
   background: ${BrownScale[50]};
   position: relative;
@@ -177,8 +177,8 @@ const PaperCard = styled.div<{
   &:before {
     content: '';
     position: absolute;
-    top: calc(${({ $padding }) => RedesignSpacings[$padding === 'none' ? 'md' : $padding]} / 2);
-    left: calc(${({ $padding }) => RedesignSpacings[$padding === 'none' ? 'md' : $padding]} / 2);
+    top: calc(${({ $padding }) => Spacing[$padding === 'none' ? 'md' : $padding]} / 2);
+    left: calc(${({ $padding }) => Spacing[$padding === 'none' ? 'md' : $padding]} / 2);
     width: 26px;
     height: 26px;
     background: url(${knittingSvgUrl}) no-repeat center;
@@ -191,9 +191,9 @@ export interface SlantingFrameBoxProps extends Partial<RootProps> {
   width?: FrameWidth;
   height?: FrameWidth;
   children?: React.ReactNode;
-  padding: keyof typeof RedesignSpacings;
-  marginTop?: keyof typeof RedesignSpacings;
-  gap?: keyof typeof RedesignSpacings;
+  padding: keyof typeof Spacing;
+  marginTop?: keyof typeof Spacing;
+  gap?: keyof typeof Spacing;
 }
 
 export const SlantedCornersBox = ({

@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router';
 import styled from 'styled-components';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { BorderColors, BrownScale, GrayScale, TextColors } from '@/styles/theme';
 import { ScreenSize } from '@/styles/screeen-size';
 
@@ -31,15 +31,15 @@ export const AdminSidebar = styled.aside`
   flex-direction: column;
   align-self: start;
   min-height: 100vh;
-  padding: ${RedesignSpacings.lg} ${RedesignSpacings.md};
+  padding: ${Spacing.lg} ${Spacing.md};
   background: linear-gradient(180deg, ${GrayScale[100]} 0%, ${GrayScale[50]} 100%);
   border-right: 1px solid ${BorderColors.subtleGreen};
-  gap: ${RedesignSpacings.lg};
+  gap: ${Spacing.lg};
 
   @media (max-width: ${ScreenSize.phone}) {
     position: static;
     min-height: auto;
-    padding: ${RedesignSpacings.sm};
+    padding: ${Spacing.sm};
     border-right: none;
     border-bottom: 1px solid ${BorderColors.subtleGreen};
   }
@@ -48,19 +48,19 @@ export const AdminSidebar = styled.aside`
 export const AdminBrand = styled.div`
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.xxs};
+  gap: ${Spacing.xxs};
 `;
 
 export const AdminNav = styled.nav`
   display: flex;
   flex-direction: column;
-  gap: ${RedesignSpacings.xs};
+  gap: ${Spacing.xs};
 `;
 
 export const AdminNavLink = styled(NavLink)`
   display: flex;
   align-items: center;
-  padding: ${RedesignSpacings.xs} ${RedesignSpacings.sm};
+  padding: ${Spacing.xs} ${Spacing.sm};
   border-radius: 10px;
   border: 1px solid transparent;
   color: ${BrownScale[900]};
@@ -87,7 +87,7 @@ export const AdminLogoutButton = styled.button`
   all: unset;
   cursor: pointer;
   margin-top: auto;
-  padding: ${RedesignSpacings.xs} ${RedesignSpacings.sm};
+  padding: ${Spacing.xs} ${Spacing.sm};
   border-radius: 10px;
   border: 1px solid ${BorderColors.subtleGreen};
   color: ${TextColors.secondary};
@@ -99,9 +99,9 @@ export const AdminLogoutButton = styled.button`
 
 export const AdminMain = styled.main`
   min-width: 0;
-  padding: ${RedesignSpacings.lg};
+  padding: ${Spacing.lg};
 
   @media (max-width: ${ScreenSize.phone}) {
-    padding: ${RedesignSpacings.sm};
+    padding: ${Spacing.sm};
   }
 `;

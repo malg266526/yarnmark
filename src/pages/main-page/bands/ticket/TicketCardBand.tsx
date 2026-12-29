@@ -2,7 +2,7 @@ import { Band } from '@/components/bands/Band';
 import { TicketCard } from './TicketCard';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
 import styled from 'styled-components';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { Typography } from '@/components/Typography';
 import { ScreenSize } from '@/styles/screeen-size';
 import { useTablet } from '@/hooks/usePhone';
@@ -20,12 +20,12 @@ const Content = styled.div`
   display: flex;
   width: 100%;
   align-items: center;
-  gap: ${RedesignSpacings.xxl};
+  gap: ${Spacing.xxl};
   justify-content: center;
 
   @media (max-width: ${ScreenSize.tablet}) {
     flex-direction: column;
-    gap: ${RedesignSpacings.md};
+    gap: ${Spacing.md};
   }
 `;
 
@@ -43,7 +43,7 @@ const TicketOrderDescription = styled.div`
   flex-direction: column;
   text-align: justify;
   max-width: 40%;
-  gap: ${RedesignSpacings.sm};
+  gap: ${Spacing.sm};
 
   @media (max-width: ${ScreenSize.tablet}) {
     max-width: 100%;

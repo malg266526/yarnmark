@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 import { BackgroundColors, GrayScale, TextColors } from '@/styles/theme';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
 import { Icon } from '@/components/Icon';
 import infoIcon from '@/assets/figmaIcons/menu/info_icon.svg';
@@ -43,8 +43,8 @@ const RootLayout = styled.nav<{ $isOpen?: boolean; $isVisible?: boolean }>`
   top: 0;
   border-radius: 0 12px 12px 0;
   background: ${BackgroundColors.menu.desktop};
-  gap: ${RedesignSpacings.lg};
-  padding: ${RedesignSpacings.xs} 0 ${RedesignSpacings.xl} 0;
+  gap: ${Spacing.lg};
+  padding: ${Spacing.xs} 0 ${Spacing.xl} 0;
   transition: all 0.1s linear;
   overflow-y: auto;
   overflow-x: hidden;
@@ -54,10 +54,10 @@ const RootLayout = styled.nav<{ $isOpen?: boolean; $isVisible?: boolean }>`
     top: 0;
     left: unset;
     z-index: 102;
-    right: -${RedesignSpacings.xs};
+    right: -${Spacing.xs};
     border-radius: 12px 0 0 12px;
-    padding: ${RedesignSpacings.xs} ${RedesignSpacings.xxs};
-    gap: ${RedesignSpacings.sm};
+    padding: ${Spacing.xs} ${Spacing.xxs};
+    gap: ${Spacing.sm};
     background: ${BackgroundColors.menu.mobile};
   }
 `;
@@ -66,11 +66,11 @@ const Section = styled.div<{ $isOpen?: boolean }>`
   display: flex;
   flex-direction: column;
   border-bottom: 0.25px solid #326213;
-  gap: ${RedesignSpacings.xs};
+  gap: ${Spacing.xs};
   padding-top: 0;
   padding-bottom: 15px;
-  padding-left: ${({ $isOpen }) => ($isOpen ? RedesignSpacings.xs : 0)};
-  padding-right: ${({ $isOpen }) => ($isOpen ? RedesignSpacings.xs : 0)};
+  padding-left: ${({ $isOpen }) => ($isOpen ? Spacing.xs : 0)};
+  padding-right: ${({ $isOpen }) => ($isOpen ? Spacing.xs : 0)};
 
   // overflow: hidden;
 
@@ -87,7 +87,7 @@ const LastSection = styled(Section)`
 
 const LanguageSection = styled(Section)`
   border: none;
-  padding: 0 ${RedesignSpacings.xs};
+  padding: 0 ${Spacing.xs};
 `;
 
 const MenuItem = styled.a<{ $isOpen?: boolean; $disabled?: boolean }>`
@@ -96,8 +96,8 @@ const MenuItem = styled.a<{ $isOpen?: boolean; $disabled?: boolean }>`
   height: 32px;
   align-items: center;
   align-self: center;
-  padding: ${RedesignSpacings.xxs} ${RedesignSpacings.xs};
-  gap: ${RedesignSpacings.sm};
+  padding: ${Spacing.xxs} ${Spacing.xs};
+  gap: ${Spacing.sm};
   text-decoration: none;
   border-radius: 6px;
 
@@ -136,10 +136,10 @@ const SwitchRow = styled.div<{ $isOpen?: boolean }>`
   display: flex;
   justify-content: ${({ $isOpen }) => ($isOpen ? 'space-between' : 'center')};
   align-items: center;
-  padding: ${RedesignSpacings.sm} ${RedesignSpacings.xxs};
+  padding: ${Spacing.sm} ${Spacing.xxs};
 
   @media (max-width: ${ScreenSize.phone}) {
-    padding: ${RedesignSpacings.xs} ${RedesignSpacings.xxs};
+    padding: ${Spacing.xs} ${Spacing.xxs};
   }
 `;
 

@@ -1,19 +1,19 @@
 import styled from 'styled-components';
 import { FlexColumnLayout } from './FlexColumnLayout';
 import { ScreenSize } from '@/styles/screeen-size';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { Trans } from 'react-i18next';
 
 const WorkshopUl = styled.ul`
   margin: 0;
-  padding: ${RedesignSpacings.sm};
+  padding: ${Spacing.sm};
   padding-bottom: 0;
 `;
 
 const Scrollable = styled.div`
   overflow-y: auto;
   max-height: 300px;
-  padding-left: ${RedesignSpacings.sm};
+  padding-left: ${Spacing.sm};
 
   @media (max-width: ${ScreenSize.phone}) {
     max-height: unset;
@@ -85,7 +85,7 @@ export const TextToListFormatter = ({ text }: TextToListFormatterProps) => {
 
       {/* Render text after the list */}
       {afterParagraphs.length > 0 && (
-        <FlexColumnLayout $padding="none" $align="flex-start" $gap="xs" style={{ paddingTop: RedesignSpacings.sm }}>
+        <FlexColumnLayout $padding="none" $align="flex-start" $gap="xs" style={{ paddingTop: Spacing.sm }}>
           {afterParagraphs.map((line, index) => (
             <p key={`after_${index}_line`}>
               <Trans>{line}</Trans>

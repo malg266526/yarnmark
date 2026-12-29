@@ -2,7 +2,7 @@ import styled, { keyframes } from 'styled-components';
 import { Typography } from '@/components/Typography';
 import { FlexColumnLayout } from '@/components/FlexColumnLayout';
 import { BackgroundColors, GrayScale, OrganizerColors } from '@/styles/theme';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { ScreenSize } from '@/styles/screeen-size';
 
 const fadeIn = keyframes`
@@ -25,7 +25,7 @@ export const DetailsWrapper = styled.div`
   min-width: 380px;
   height: 600px;
   background: ${BackgroundColors.card};
-  padding: ${RedesignSpacings.lg};
+  padding: ${Spacing.lg};
   border-radius: 32px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
   border: 1px solid ${GrayScale[100]};
@@ -42,7 +42,7 @@ export const DetailsWrapper = styled.div`
 
 export const DetailImageWrapper = styled.div`
   width: 100%;
-  margin-bottom: ${RedesignSpacings.md};
+  margin-bottom: ${Spacing.md};
   display: flex;
   justify-content: center;
 
@@ -61,14 +61,14 @@ export const DescriptionText = styled(Typography)`
   font-style: italic;
   line-height: 1.6;
   color: ${GrayScale[800]};
-  margin-top: ${RedesignSpacings.sm};
+  margin-top: ${Spacing.sm};
 `;
 
 export const InstagramLink = styled.a`
   text-decoration: none;
   color: ${OrganizerColors.accent};
   margin-top: auto;
-  padding-top: ${RedesignSpacings.md};
+  padding-top: ${Spacing.md};
 
   &:hover {
     text-decoration: underline;

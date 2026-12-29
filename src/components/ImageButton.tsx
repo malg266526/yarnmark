@@ -1,6 +1,6 @@
 import React, { forwardRef, ReactNode } from 'react';
 import styled, { css } from 'styled-components';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { DropShadow, Radius } from '@/styles/cards';
 import { RoundBorderIcon } from './RoundBorderIcon';
 
@@ -21,8 +21,8 @@ const activeCss = css`
 const ImageButtonLayout = styled.div<{ $active?: boolean }>`
   display: flex;
   align-items: center;
-  padding: ${RedesignSpacings.xs};
-  padding-right: ${RedesignSpacings.md};
+  padding: ${Spacing.xs};
+  padding-right: ${Spacing.md};
   border: 1px solid transparent;
   border-radius: ${Radius.lg};
   box-shadow: ${DropShadow.md};

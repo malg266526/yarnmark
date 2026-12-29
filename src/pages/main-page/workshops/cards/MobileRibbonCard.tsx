@@ -2,7 +2,7 @@ import { Picture } from '@/components/Picture';
 import { Typography } from '@/components/Typography';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
 import styled from 'styled-components';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 import { BackgroundColors, TextColors } from '@/styles/theme';
 import { WorkshopsEntry } from '../workshops';
 import { Ribbon } from './Ribbon';
@@ -25,7 +25,7 @@ const MobileCardLayout = styled(CardLayout)<{ $isExpanded?: boolean }>`
 `;
 
 const GoBackButtons = styled(RowLayout)`
-  margin-bottom: -${RedesignSpacings.xs};
+  margin-bottom: -${Spacing.xs};
 `;
 
 const InfoSection = styled.div<{ $isExpanded?: boolean }>`
@@ -36,7 +36,7 @@ const InfoSection = styled.div<{ $isExpanded?: boolean }>`
 
   justify-content: space-around;
   align-items: center;
-  gap: ${({ $isExpanded }) => ($isExpanded ? RedesignSpacings.sm : RedesignSpacings.xs)};
+  gap: ${({ $isExpanded }) => ($isExpanded ? Spacing.sm : Spacing.xs)};
   text-align: center;
 
   overflow: ${({ $isExpanded }) => ($isExpanded ? 'auto' : 'visible')};

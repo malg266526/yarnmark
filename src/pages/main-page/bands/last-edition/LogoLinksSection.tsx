@@ -5,12 +5,12 @@ import { Picture } from '@/components/Picture';
 import { Typography } from '@/components/Typography';
 import { yarnmarkLogoPictureConfig } from '@/assets/yarnmarkLogoPictureConfig';
 import styled from 'styled-components';
-import { RedesignSpacings } from '@/styles/spacings';
+import { Spacing } from '@/styles/spacings';
 
 const LogoSection = styled.div`
   display: flex;
   align-items: center;
-  gap: ${RedesignSpacings.sm};
+  gap: ${Spacing.sm};
 `;
 
 interface LogoLinksSectionLink {
