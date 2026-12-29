@@ -90,8 +90,8 @@ export const pl = {
       yarnmarkShop: 'Yarnmarkowe souveniry:',
       yarnmarkGallery: 'Yarnmarkowa Galeria:',
       yarnmarkBag: 'Plecako-torba',
-      photosBy: 'Fotki od',
-      savedStories: 'w relacji wyróżnionej',
+      photosBy: 'Fotki od {{handle}}',
+      photosBySavedStories: 'Fotki od {{handle}} w relacji wyróżnionej',
       bottle: 'Smocza Butelka'
     },
     patternsBand: {

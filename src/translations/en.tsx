@@ -143,8 +143,8 @@ export const en: TranslationsShape = {
       yarnmarkShop: 'Yarnmark souvenirs:',
       yarnmarkGallery: 'Yarnmark Gallery:',
       yarnmarkBag: 'Plecako-torba',
-      photosBy: 'Fotki od',
-      savedStories: 'w relacji wyróżnionej',
+      photosBy: 'Fotki od {{handle}}',
+      photosBySavedStories: 'Fotki od {{handle}} w relacji wyróżnionej',
       bottle: 'Dragon Bottle'
     },
     patternsBand: {

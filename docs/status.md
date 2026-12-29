@@ -14,7 +14,7 @@ Analiza z 2026-12-28 (Chromium, wersja angielska, 8 szerokości od 320 do 1920px
 - [x] Tytuły „Yarnmarkowe souveniry” i „Yarnmarkowa Galeria” są zwykłym tekstem. Decyzja (2026-12-28): nagłówki `h3`, wygląd bez zmian (`Typography as="h3"`, jak w `PatternCredit` i `PartnersSection`; obliczone style bez zmian: 20px / 600 / 22px, margines 0 z reboota; screeny bandu przeszły bez odświeżania)
 - [x] Tekst ankiety `previousEdition.fillTheSurvey` nie jest nigdzie wyświetlany. Decyzja (2026-12-29): usunąć z `pl.tsx`, `en.tsx` i `docs/edition-rollover-archive.md`; ankieta kiedyś wróci jako osobny band z nowymi tekstami
 - [x] Przenieść band do `bands/last-edition/`, linki do osobnej konfiguracji, jeden wspólny komponent dla sklepu i galerii (`last-edition/LastEditionBand.tsx`, `last-edition/linksConfig.ts`, `last-edition/LogoLinksSection.tsx`; ścieżka w `docs/edition-rollover-archive.md` zaktualizowana; screeny bandu przeszły bez odświeżania)
-- [ ] Podpisy zdjęć składać przez `{{value}}` zamiast sklejania tekstów
+- [x] Podpisy zdjęć składać przez `{{value}}` zamiast sklejania tekstów (`photosBy: 'Fotki od {{handle}}'` + nowy klucz `photosBySavedStories` z całą sentencją; `t(..., { handle })` w `last-edition/LastEditionBand.tsx`; w `en.tsx` lustrzane klucze z polskim brzmieniem bez zmian – do tłumaczenia w osobnym PR; screeny bandu przeszły bez odświeżania)
 - [ ] Teksty „Plecako-torba”, „Fotki od” i „w relacji wyróżnionej” w `en.tsx` są po polsku. Decyzja (2026-12-28): przetłumaczyć w tym samym, osobnym PR co teksty organizatorek; treść do zatwierdzenia przed wpisaniem
 - [ ] Sprawdzić, czy band ma testy jednostkowe i czy są w Vitest; jeśli są w `node:test`, przenieść je na Vitest
 

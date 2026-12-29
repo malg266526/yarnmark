@@ -48,9 +48,9 @@ export const LastEditionBand = ({ id }: LastEditionBandProps) => {
             title={t('previousEdition.yarnmarkGallery')}
             links={LastEditionGalleryLinks.map((link) => ({
               to: link.to,
-              label: link.savedStories
-                ? `${t('previousEdition.photosBy')} ${link.handle} ${t('previousEdition.savedStories')}`
-                : `${t('previousEdition.photosBy')} ${link.handle}`
+              label: t(link.savedStories ? 'previousEdition.photosBySavedStories' : 'previousEdition.photosBy', {
+                handle: link.handle
+              })
             }))}
           />
         </FlexColumnLayout>
