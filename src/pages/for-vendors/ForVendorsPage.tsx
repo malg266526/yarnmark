@@ -4,7 +4,7 @@ import { useTypedTranslation } from '@/translations/useTypedTranslation';
 import { Trans } from 'react-i18next';
 import { HallWrapper, PlainInfo, Separator } from './ForVendorsPage.styled';
 import { usePhone } from '@/hooks/usePhone';
-import { Header } from '../menu/Header';
+import { Header } from '@/components/header/Header';
 import { Typography } from '@/components/Typography';
 import { FlexColumnLayout } from '@/components/FlexColumnLayout';
 import { BandTitle } from '@/components/bands/BandTitle';

@@ -19,7 +19,7 @@ import { yarnmarkLogoPictureConfig } from '@/assets/yarnmarkLogoPictureConfig';
 import { useToggle } from '@/hooks/useToggle';
 import { Button } from '@/components/Button';
 import { Typography } from '@/components/Typography';
-import { LanguageSwitcher } from '../LanguageSwitcher';
+import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import contactIcon from '@/assets/figmaIcons/menu/contact_icon.svg';
 import { usePhone } from '@/hooks/usePhone';
 import { ScreenSize } from '@/styles/screeen-size';

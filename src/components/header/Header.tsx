@@ -2,7 +2,7 @@ import { usePhone } from '@/hooks/usePhone';
 import { Menu } from './Menu';
 import { Curtain } from '@/components/Curtain';
 import { Typography } from '@/components/Typography';
-import { LanguageSwitcher } from '../LanguageSwitcher';
+import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { useToggle } from '@/hooks/useToggle';
 import styled, { createGlobalStyle } from 'styled-components';
 import { RedesignSpacings } from '@/styles/spacings';
