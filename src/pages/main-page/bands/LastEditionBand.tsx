@@ -44,7 +44,7 @@ export const LastEditionBand = ({ id }: LastEditionBandProps) => {
       <RowLayout $wide $justify="space-between">
         <FlexColumnLayout $padding="none" $align="flex-start" $gap="lg">
           <LogoSection>
-            <Picture picture={yarnmarkLogoPictureConfig} alt="yarnmark_logo" width={45} height={60} />
+            <Picture picture={yarnmarkLogoPictureConfig} width={45} height={60} />
 
             <FlexColumnLayout $padding="none" $gap="xxs" $align="flex-start">
               <Typography $size="md" $weight="bold">
@@ -68,7 +68,7 @@ export const LastEditionBand = ({ id }: LastEditionBandProps) => {
           </LogoSection>
 
           <LogoSection>
-            <Picture picture={yarnmarkLogoPictureConfig} alt="yarnmark_logo" width={45} height={60} />
+            <Picture picture={yarnmarkLogoPictureConfig} width={45} height={60} />
 
             <FlexColumnLayout $padding="none" $gap="xxs" $align="flex-start">
               <Typography $size="md" $weight="bold">
@@ -114,7 +114,6 @@ export const LastEditionBand = ({ id }: LastEditionBandProps) => {
                 }
               ]
             }}
-            alt="yarnmark bag"
             width={126}
             height={196}
           />

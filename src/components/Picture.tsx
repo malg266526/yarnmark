@@ -8,7 +8,7 @@ export type PictureType = {
 type PictureProps = {
   width?: `${number}%` | `${number}px` | number;
   height?: number;
-  alt: string;
+  alt?: string;
   picture: PictureType;
   style?: CSSProperties;
   pictureStyle?: CSSProperties;
@@ -22,6 +22,6 @@ export const Picture = ({ width, alt, picture, style, height, pictureStyle, clas
       <source key={index} srcSet={url} type={type} />
     ))}
 
-    <img width={width} height={height} src={picture.fallbackUrl} alt={alt} style={style} loading={loading} />
+    <img width={width} height={height} src={picture.fallbackUrl} alt={alt ?? ''} style={style} loading={loading} />
   </picture>
 );
