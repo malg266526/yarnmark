@@ -29,5 +29,7 @@ test('checks team and partners band on phone', async ({ page, isMobile }) => {
 
   await page.evaluate(() => document.fonts.ready);
 
-  await expect(page.locator('#teamAndPartners')).toHaveScreenshot('team-and-partners-band-phone.png');
+  await expect(page.locator('#teamAndPartners')).toHaveScreenshot('team-and-partners-band-phone.png', {
+    stylePath: 'tests/styles/hide-header.css'
+  });
 });

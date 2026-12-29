@@ -3,6 +3,7 @@ import { Picture } from '@/components/Picture';
 import { Kicker } from '@/components/Kicker';
 import { Card } from '@/components/Card';
 import { Link, SecondaryLink } from '@/components/Link';
+import { Typography } from '@/components/Typography';
 import { FontSize } from '@/styles/font-size';
 import { ScreenSize } from '@/styles/screeen-size';
 import { RedesignSpacings } from '@/styles/spacings';
@@ -74,6 +75,10 @@ export const PanelEntries = styled.div`
       min-width: 0;
     }
   }
+`;
+
+export const PatternTitle = styled(Typography)`
+  margin: 0;
 `;
 
 export const PatternLink = styled(Link)`
