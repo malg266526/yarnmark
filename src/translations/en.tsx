@@ -44,44 +44,45 @@ export const en: TranslationsShape = {
         ewa: {
           name: 'Ewa',
           instagram: 'evvoola',
-          title: 'Kanclerzyni Praw i Paktów Wystawczych',
+          title: 'Chancellor of Law & Vendor Pacts',
           description:
-            'Strażniczka kodeksu i sprawiedliwości. To ona spisuje traktaty z kupcami i dba, by każdy postępował zgodnie z literą prawa.'
+            'Guardian of the code and justice. She draws up pacts with the vendors and ensures everyone abides by the letter of the law.'
         },
         monia: {
           name: 'Monia',
           instagram: 'made_me_knit',
-          title: 'Heroldka Grodzka i Mistrzyni Nauk',
+          title: 'Town Herald & Mistress of Studies',
           description:
             'To jej głos niesie się po murach miasta i w najdalsze krainy. Jako Opiekunka Nauk szykuje miejsce dla żaków i czeladników zgłębiających kunszt rzemiosła.'
         },
         karo: {
           name: 'Karo',
           instagram: 'pannaodszydelka',
-          title: 'Wielka Posłanka i Ochmistrzyni Biesiad',
+          title: 'Grand Envoy & Mistress of Feasts',
           description:
-            'Wysłanniczka Grodu, która w jednej dłoni dzierży sojusze z kramarzami, a w drugiej wieści niosące się w świat. Czuwa nad rynkowymi przymierzami i dba o to, by po trudach pracy nastała legendarna uczta.'
+            "The Keep's emissary, holding alliances with the stallholders in one hand and tidings carried out into the world in the other. She watches over the market's pacts and ensures that, after the day's labours, a legendary feast awaits."
         },
         malgo: {
           name: 'Małgo',
           instagram: 'malgo_tylkoknit',
-          title: 'Wielka Maesterka Cyfrowych Zwojów',
+          title: 'Grand Maester of Digital Scrolls',
           description:
-            'Włada technologiami, o których inni tylko szepczą. Dba o to, by cyfrowe serce Yarnmarku nigdy nie przestało bić.'
+            'She wields technologies of which others only whisper. She ensures that the digital heart of Yarnmark never stops beating.'
         },
         dagmara: {
           name: 'Dagmara',
           instagram: 'wloczykijki_sklep',
-          title: 'Podskarbini Krakowskiego Skarbca',
-          description: 'Trzyma pieczę nad złotem Yarnmarku, by każda moneta była wydana mądrze i zgodnie z planem.'
+          title: 'Treasurer & Mistress of Studies',
+          description:
+            "She safeguards Yarnmark's gold, ensuring every coin is spent wisely and according to plan. As Mistress of Studies, she provides a place for apprentices and journeymen to learn, practice and master their craft."
         },
 
         justyna: {
           name: 'Justyna',
           instagram: 'wloczykijki_sklep',
-          title: 'Włodarzyni Składów i Królewskich Traktów',
+          title: 'Steward of Storehouses & Royal Roads',
           description:
-            'Włodarzyni cechu kupieckiego, dbająca o dobrostan gołębi pocztowych i królewskie trakty. Szykuje pamiątkowe znaki, które u bram grodu czekają na każdego gościa.'
+            "Steward of the Merchants' Guild, she cares for the carrier pigeons and the royal roads. She prepares the keepsakes that await every guest at the gates of the Keep."
         }
       }
     },

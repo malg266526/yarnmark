@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 
 test('checks team and partners band', async ({ page, isMobile }) => {
   test.skip(isMobile, 'the phone layout is different');
@@ -46,4 +46,83 @@ test('shows the clicked organizer in the details card', async ({ page }) => {
   await band.getByRole('button', { name: /Karo/ }).click();
 
   await expect(cardInstagram).toHaveText('@pannaodszydelka');
+});
+
+const openTeamBand = async (page: Page) => {
+  await page.addInitScript(() => {
+    Math.random = () => 0;
+  });
+  await page.goto('/home');
+
+  return page.locator('#teamAndPartners');
+};
+
+test('shows the English title and description of Ewa', async ({ page }) => {
+  const band = await openTeamBand(page);
+
+  await band.getByRole('button', { name: /Ewa/ }).click();
+
+  await expect(band.getByText('Chancellor of Law & Vendor Pacts', { exact: true })).toHaveCount(2);
+  await expect(
+    band.getByText(
+      'Guardian of the code and justice. She draws up pacts with the vendors and ensures everyone abides by the letter of the law.',
+      { exact: true }
+    )
+  ).toBeVisible();
+});
+
+test('shows the English title and description of Karo', async ({ page }) => {
+  const band = await openTeamBand(page);
+
+  await band.getByRole('button', { name: /Karo/ }).click();
+
+  await expect(band.getByText('Grand Envoy & Mistress of Feasts', { exact: true })).toHaveCount(2);
+  await expect(
+    band.getByText(
+      "The Keep's emissary, holding alliances with the stallholders in one hand and tidings carried out into the world in the other. She watches over the market's pacts and ensures that, after the day's labours, a legendary feast awaits.",
+      { exact: true }
+    )
+  ).toBeVisible();
+});
+
+test('shows the English title and description of Małgo', async ({ page }) => {
+  const band = await openTeamBand(page);
+
+  await band.getByRole('button', { name: /Małgo/ }).click();
+
+  await expect(band.getByText('Grand Maester of Digital Scrolls', { exact: true })).toHaveCount(2);
+  await expect(
+    band.getByText(
+      'She wields technologies of which others only whisper. She ensures that the digital heart of Yarnmark never stops beating.',
+      { exact: true }
+    )
+  ).toBeVisible();
+});
+
+test('shows the English title and description of Dagmara', async ({ page }) => {
+  const band = await openTeamBand(page);
+
+  await band.getByRole('button', { name: /Dagmara/ }).click();
+
+  await expect(band.getByText('Treasurer & Mistress of Studies', { exact: true })).toHaveCount(2);
+  await expect(
+    band.getByText(
+      "She safeguards Yarnmark's gold, ensuring every coin is spent wisely and according to plan. As Mistress of Studies, she provides a place for apprentices and journeymen to learn, practice and master their craft.",
+      { exact: true }
+    )
+  ).toBeVisible();
+});
+
+test('shows the English title and description of Justyna', async ({ page }) => {
+  const band = await openTeamBand(page);
+
+  await band.getByRole('button', { name: /Justyna/ }).click();
+
+  await expect(band.getByText('Steward of Storehouses & Royal Roads', { exact: true })).toHaveCount(2);
+  await expect(
+    band.getByText(
+      "Steward of the Merchants' Guild, she cares for the carrier pigeons and the royal roads. She prepares the keepsakes that await every guest at the gates of the Keep.",
+      { exact: true }
+    )
+  ).toBeVisible();
 });
