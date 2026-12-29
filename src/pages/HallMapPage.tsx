@@ -2,7 +2,7 @@ import styled from 'styled-components';
 import { ScreenSize } from '@/styles/screeen-size';
 import { usePhone } from '@/hooks/usePhone';
 import { PageContent } from '@/components/PageContent';
-import { Header } from './menu/Header';
+import { Header } from '@/components/header/Header';
 import { Band } from '@/components/bands/Band';
 import { WoolPicture } from '@/components/WoolPicture';
 import { SlantedCornersBox } from '@/components/SlantedCornersBox';

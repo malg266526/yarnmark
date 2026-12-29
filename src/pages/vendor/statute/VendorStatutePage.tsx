@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 import { BackgroundColors, BorderColors, Colors, TextColors } from '@/styles/theme';
-import { Header } from '../../menu/Header';
+import { Header } from '@/components/header/Header';
 import { PageContent } from '@/components/PageContent';
 import { Band } from '@/components/bands/Band';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';

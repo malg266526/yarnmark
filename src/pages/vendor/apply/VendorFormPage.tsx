@@ -1,7 +1,7 @@
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
 import { VendorForm } from './components/VendorForm';
 import { AdminPageLayout } from '../../admin/AdminPageLayout';
-import { LanguageSwitcher } from '../../LanguageSwitcher';
+import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 
 export const VendorFormPage = () => {
   const t = useTypedTranslation();
