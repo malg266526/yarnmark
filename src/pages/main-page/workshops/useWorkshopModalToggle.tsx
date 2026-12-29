@@ -1,6 +1,6 @@
 import { useToggle } from '@/hooks/useToggle';
 import { useCallback, useState } from 'react';
-import { WorkshopsEntry } from './workshopsConfig';
+import { WorkshopsEntry } from './workshops';
 
 export const useWorkshopModalToggle = () => {
   const [isModalOpen, toggle, close] = useToggle();

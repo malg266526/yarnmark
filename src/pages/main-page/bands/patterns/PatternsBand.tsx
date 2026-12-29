@@ -2,7 +2,7 @@ import { Band } from '@/components/bands/Band';
 import { BackgroundColors } from '@/styles/theme';
 import { usePhone } from '@/hooks/usePhone';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
-import { YARNMARK_PATTERNS } from './patternsConfig';
+import { YARNMARK_PATTERNS } from './patterns';
 import { groupPatternsByEdition } from './patternsUtils';
 import { EDITION_PHOTOS } from './patternsPictures';
 import { PatternCredit } from './PatternCredit';

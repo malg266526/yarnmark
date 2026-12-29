@@ -5,7 +5,7 @@ import { getHallColorKey, HallColors } from '@/styles/theme';
 import { Typography } from '@/components/Typography';
 import { ScreenSize } from '@/styles/screeen-size';
 import { usePhone } from '@/hooks/usePhone';
-import { WorkshopsConfig, WorkshopsEntry } from './workshopsConfig';
+import { WorkshopsConfig, WorkshopsEntry } from './workshops';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
 
 const Table = styled.div<{ $columns: number }>`

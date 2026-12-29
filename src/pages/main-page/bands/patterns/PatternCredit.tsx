@@ -2,7 +2,7 @@ import { FlexColumnLayout } from '@/components/FlexColumnLayout';
 import { Typography } from '@/components/Typography';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
 import { PatternLink, PatternSecondaryLink, PatternTitle } from './PatternsBand.styled';
-import type { YarnmarkPattern } from './patternsConfig';
+import type { YarnmarkPattern } from './patterns';
 
 type PatternCreditProps = {
   pattern: YarnmarkPattern;

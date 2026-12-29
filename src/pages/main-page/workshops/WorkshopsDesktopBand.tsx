@@ -2,7 +2,7 @@ import { Band } from '@/components/bands/Band';
 import { BackgroundColors } from '@/styles/theme';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
 import { MultiCarousel } from '@/components/carousels/MultiCarousel';
-import { WorkshopsConfig } from './workshopsConfig';
+import { WorkshopsConfig } from './workshops';
 import { RibbonCard } from './cards/RibbonCard';
 import { WorkshopModal } from './WorkshopModal';
 import { useWorkshopModalToggle } from './useWorkshopModalToggle';
