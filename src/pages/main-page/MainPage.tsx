@@ -24,7 +24,7 @@ import { WorkshopsScheduleMobileBand } from './workshops/WorkshopsScheduleMobile
 import { AfterBand } from './bands/AfterBand';
 import { GoldenPretzelBand } from './bands/GoldenPretzelBand';
 import { WorkshopsMobileSchedule } from './workshops/WorkshopsMobileSchedule';
-import { TeamAndPartnersBand } from './bands/TeamAndPartnersBand';
+import { TeamAndPartnersBand } from './bands/team-and-partners/TeamAndPartnersBand';
 
 export const MainPage = () => {
   const isPhone = usePhone();

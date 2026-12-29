@@ -8,8 +8,8 @@ import { usePhone } from '@/hooks/usePhone';
 import { ScreenSize } from '@/styles/screeen-size';
 import { Picture } from '@/components/Picture';
 import { Typography } from '@/components/Typography';
-import { OrganizerDetailsCard } from '@/components/OrganizerDetailsCard';
-import { ORGANIZER_IMAGES, type OrganizerSlug } from '@/configs/organizers';
+import { OrganizerDetailsCard } from './OrganizerDetailsCard';
+import { ORGANIZER_IMAGES, organizerSlugs, type OrganizerSlug } from './organizersConfig';
 
 import loveKrakowPng from '@/assets/images/team-and-partners/love_krakow.png';
 import loveKrakowWebp from '@/assets/images/team-and-partners/love_krakow.webp';
@@ -219,8 +219,6 @@ const WOOL_PATRONS = [
     width: 150
   }
 ];
-
-const organizerSlugs = ['ewa', 'karo', 'malgo', 'dagmara', 'justyna'] as readonly OrganizerSlug[];
 
 interface TeamAndPartnersBandProps {
   id: string;

@@ -1,10 +1,10 @@
 import styled, { keyframes } from 'styled-components';
-import { Typography } from './Typography';
-import { Picture, type PictureType } from './Picture';
+import { Typography } from '@/components/Typography';
+import { Picture, type PictureType } from '@/components/Picture';
 import { BackgroundColors, GrayScale, TextColors } from '@/styles/theme';
 import { RedesignSpacings } from '@/styles/spacings';
 import { ScreenSize } from '@/styles/screeen-size';
-import { FlexColumnLayout } from './FlexColumnLayout';
+import { FlexColumnLayout } from '@/components/FlexColumnLayout';
 
 const fadeIn = keyframes`
   from {

@@ -19,7 +19,7 @@ Analiza z 2026-12-28 (Chromium, wersja angielska, 8 szerokości od 320 do 1920px
 
 ## Do zrobienia: band zespołu i partnerów (`#teamAndPartners`)
 
-Analiza z 2026-12-28 (Chromium, wersja angielska, 8 szerokości od 320 do 1920px). Pliki: `bands/TeamAndPartnersBand.tsx`, `components/OrganizerDetailsCard.tsx`, `configs/organizers.ts`, `tests/team-and-partners-band.spec.ts`. Kroki w kolejności wykonania, każdy osobno:
+Analiza z 2026-12-28 (Chromium, wersja angielska, 8 szerokości od 320 do 1920px). Pliki: `bands/team-and-partners/`, `tests/team-and-partners-band.spec.ts`. Kroki w kolejności wykonania, każdy osobno:
 
 - [x] Test wizualny na telefonie: przyklejony nagłówek zasłania Justynę. Ukryć nagłówek i nagrać zrzut od nowa, jak we wzorach
 - [ ] Zdjęcia organizatorek: ok. 2,2 MB w AVIF, cztery z pięciu mają ok. 4000×4000px, a wyświetlają się na 100–200px (zapasowe JPG razem ok. 42 MB). Wersje ok. 600×600px we wszystkich formatach i `loading="lazy"`, także dla logotypów
