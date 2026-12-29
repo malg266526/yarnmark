@@ -66,6 +66,9 @@ export const AvatarButton = styled.button<{ $active: boolean }>`
     border: 5px solid ${({ $active }) => ($active ? OrganizerColors.accent : GrayScale[100])};
     transition: all 0.3s ease;
     object-fit: cover;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
   }
 
   &:hover img {

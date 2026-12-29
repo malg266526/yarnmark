@@ -126,3 +126,29 @@ test('shows the English title and description of Justyna', async ({ page }) => {
     )
   ).toBeVisible();
 });
+
+test('organizer photos fit their columns and never overlap', async ({ page }) => {
+  const band = await openTeamBand(page);
+
+  for (const width of [320, 641, 768, 1025, 1077, 1280, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect(band.locator('button img')).toHaveCount(5);
+
+    const boxes = await band
+      .locator('button img')
+      .evaluateAll((imgs) => imgs.map((img) => img.getBoundingClientRect().toJSON()));
+
+    for (let first = 0; first < boxes.length; first++)
+      for (let second = first + 1; second < boxes.length; second++) {
+        const overlapX =
+          Math.min(boxes[first].x + boxes[first].width, boxes[second].x + boxes[second].width) -
+          Math.max(boxes[first].x, boxes[second].x);
+        const overlapY =
+          Math.min(boxes[first].y + boxes[first].height, boxes[second].y + boxes[second].height) -
+          Math.max(boxes[first].y, boxes[second].y);
+        expect(overlapX <= 0 || overlapY <= 0, `organizer photos overlap at ${width}px: ${overlapX}x${overlapY}`).toBe(
+          true
+        );
+      }
+  }
+});
