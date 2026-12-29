@@ -29,8 +29,7 @@ Automatycznie po tym kroku:
 
 ## 3. Ręcznie
 
-- [ ] Ankieta po targach: `previousEdition.fillTheSurvey` – rok i link do nowej ankiety
-- [ ] Pamiątki: linki do produktów w `src/pages/main-page/bands/LastEditionBand.tsx` (rok w URL)
+- [ ] Pamiątki: linki do produktów w `src/pages/main-page/bands/last-edition/linksConfig.ts` (rok w URL)
 - [ ] Tekst SEO: `src/App.tsx` (`TransparentText`) – rok
 
 **Nie** czyścimy w tym trybie wystawców, warsztatów ani partnerów – to archiwum minionej edycji.

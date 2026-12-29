@@ -12,8 +12,8 @@ Analiza z 2026-12-28 (Chromium, wersja angielska, 8 szerokości od 320 do 1920px
 - [x] AVIF torby nigdy się nie ładuje, bo WebP jest na liście przed nim: naprawione centralnie w `Picture` przez `sortPictureSources` z `src/utils/pictureSourcesUtils.ts` (test w Vitest), kolejność w torbie też zamieniona
 - [x] Link do galerii @czarnagrafka zawiera śledzący parametr `fbclid`: usunąć parametr (usunięty w `LastEditionBand.tsx`, jedyne wystąpienie w kodzie)
 - [x] Tytuły „Yarnmarkowe souveniry” i „Yarnmarkowa Galeria” są zwykłym tekstem. Decyzja (2026-12-28): nagłówki `h3`, wygląd bez zmian (`Typography as="h3"`, jak w `PatternCredit` i `PartnersSection`; obliczone style bez zmian: 20px / 600 / 22px, margines 0 z reboota; screeny bandu przeszły bez odświeżania)
-- [ ] Tekst ankiety `previousEdition.fillTheSurvey` nie jest nigdzie wyświetlany. Decyzja (2026-12-28): tekst zostaje, a w `docs/edition-rollover-archive.md` dopisać, że trzeba go też dodać do bandu
-- [ ] Przenieść band do `bands/last-edition/`, linki do osobnej konfiguracji, jeden wspólny komponent dla sklepu i galerii
+- [x] Tekst ankiety `previousEdition.fillTheSurvey` nie jest nigdzie wyświetlany. Decyzja (2026-12-29): usunąć z `pl.tsx`, `en.tsx` i `docs/edition-rollover-archive.md`; ankieta kiedyś wróci jako osobny band z nowymi tekstami
+- [x] Przenieść band do `bands/last-edition/`, linki do osobnej konfiguracji, jeden wspólny komponent dla sklepu i galerii (`last-edition/LastEditionBand.tsx`, `last-edition/linksConfig.ts`, `last-edition/LogoLinksSection.tsx`; ścieżka w `docs/edition-rollover-archive.md` zaktualizowana; screeny bandu przeszły bez odświeżania)
 - [ ] Podpisy zdjęć składać przez `{{value}}` zamiast sklejania tekstów
 - [ ] Teksty „Plecako-torba”, „Fotki od” i „w relacji wyróżnionej” w `en.tsx` są po polsku. Decyzja (2026-12-28): przetłumaczyć w tym samym, osobnym PR co teksty organizatorek; treść do zatwierdzenia przed wpisaniem
 - [ ] Sprawdzić, czy band ma testy jednostkowe i czy są w Vitest; jeśli są w `node:test`, przenieść je na Vitest

@@ -2,7 +2,7 @@ import { InvitationCardWrapper } from './MainPage.styled';
 import { PageContent } from '@/components/PageContent';
 import { NavigationBand } from './bands/NavigationBand';
 import { Header } from '@/components/header/Header';
-import { LastEditionBand } from './bands/LastEditionBand';
+import { LastEditionBand } from './bands/last-edition/LastEditionBand';
 import { InvitationCard } from './InvitationCard';
 import { LocationBand } from './bands/LocationBand';
 import { usePhone } from '@/hooks/usePhone';
