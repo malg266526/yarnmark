@@ -896,22 +896,10 @@ export const pl = {
     },
     foodBand: {
       whereToEat: 'Gdzie zjeść?',
-      lookHere: 'Zobacz tutaj',
-      checkMenu: 'Zobacz menu tutaj',
       bezogrodek: {
         description: 'Foodtruck park',
         discount:
           'W dniu wydarzenia, za okazaniem Yarnmarkowej opaski, otrzymujecie <strong>20%</strong> zniżki na bar oraz <strong>10%</strong> na wybrane foodtrucki.'
-      },
-      bistroblonia: {
-        description: 'Todo',
-        discount:
-          'W dniu wydarzenia zniżka dla osób z bransoletką Yarnmarku Wełny: <strong>-15%</strong> na wszystkie dania z karty.'
-      },
-      grandeAppetito: {
-        description: 'Kuchnia włoska',
-        discount:
-          'W dniu wydarzenia zniżka dla osób z bransoletką Yarnmarku Wełny: <strong>-10%</strong> na zamówienie.'
       },
       coffeehouse: {
         title: 'Kawiarnia na hali',

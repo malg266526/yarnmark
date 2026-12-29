@@ -10,8 +10,8 @@ Do decyzji:
 
 - [ ] Rejs i plebiscyt nie mają linku w menu: czy dodać?
 - [ ] Adres i Instagram Bezogródka są w danych, ale się nie wyświetlają: pokazać (propozycja) czy usunąć?
-- [ ] Nieużywane teksty `foodBand.bistroblonia`, `grandeAppetito`, `lookHere` i `checkMenu`: usunąć (propozycja)?
-- [ ] Czy rejs jest jeszcze planowany? Jeśli nie, usunąć band zamiast go poprawiać
+- [x] Nieużywane teksty `foodBand.bistroblonia`, `grandeAppetito`, `lookHere` i `checkMenu`: usunąć (propozycja)? Decyzja (2026-12-30): usunięte
+- [x] Czy rejs jest jeszcze planowany? Jeśli nie, usunąć band zamiast go poprawiać. Decyzja (2026-12-30): rejs zostaje za przełącznikiem
 
 ### Warsztaty (`#workshops`, `#schedule`)
 
@@ -32,7 +32,7 @@ Pliki: `main-page/workshops/`, `MainPage.tsx` (tytuł na telefonie), `tests/work
 
 Pliki: `bands/CruiseBand.tsx`, `bands/AfterBand.tsx`, `components/carousels/Carouselge.tsx`, `components/CruiseMap.tsx`, `components/AfterPartySection.tsx`. Wspólna karuzela, więc robić razem.
 
-- [ ] Testy wizualne obu bandów (teraz ich nie ma)
+- [x] Testy wizualne obu bandów (teraz ich nie ma) (`tests/cruise-band.spec.ts`, `tests/after-band.spec.ts`, pierwszy slajd)
 - [ ] Karuzela: strzałki i kropki mają działać z klawiatury
 - [ ] Karuzela: usunąć `console.info`, który wypisuje się przy każdym renderze
 - [ ] Zdjęcia After: ok. 5,2 MB w AVIF, sam `entry-ticket` 2,9 MB. Mniejsze wersje i `loading="lazy"`

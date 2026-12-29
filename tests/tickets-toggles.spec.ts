@@ -188,7 +188,9 @@ test('enables tickets link in core info when tickets are enabled', async ({ page
 
   await page.goto('/home');
 
-  await expect(page.locator('#coreInfo').getByRole('link', { name: /Buy tickets/ })).toBeEnabled();
+  const link = page.locator('#coreInfo').getByRole('link', { name: /Buy tickets/ });
+  await expect(link).toHaveAttribute('href', 'https://wloczykijki.pl/pl/c/Krakoski-Yarnmark-bilety/357');
+  await expect(link).toHaveAttribute('target', '_blank');
 });
 
 test('shows tickets text without a link in core info when tickets are disabled', async ({

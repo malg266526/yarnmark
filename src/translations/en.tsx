@@ -898,22 +898,10 @@ export const en: TranslationsShape = {
     },
     foodBand: {
       whereToEat: 'Where to eat?',
-      lookHere: 'See here',
-      checkMenu: 'See menu here',
       bezogrodek: {
         description: 'Foodtruck park',
         discount:
           'On the day of the event, upon showing your wristband, you will receive a <strong>20%</strong> discount on the bar and a <strong>10%</strong> discount on selected food trucks.'
-      },
-      bistroblonia: {
-        description: 'Todo',
-        discount:
-          'On the day of the event, a discount for people with a Yarnmark Wool bracelet: <strong>-15%</strong> on all dishes from the menu.'
-      },
-      grandeAppetito: {
-        description: 'Italian cuisine',
-        discount:
-          'On the day of the event, a discount for people with a Yarnmark Wool bracelet: <strong>-10%</strong> on order..'
       },
       coffeehouse: {
         title: 'Cafe on the hall',
