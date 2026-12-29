@@ -1,23 +1,14 @@
 import { useCallback, useRef, useState } from 'react';
 import { Band } from '@/components/bands/Band';
-import { BackgroundColors, TextColors } from '@/styles/theme';
+import { BackgroundColors } from '@/styles/theme';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
 import { usePhone } from '@/hooks/usePhone';
-import { Picture } from '@/components/Picture';
-import { Typography } from '@/components/Typography';
 import { OrganizerDetailsCard } from './OrganizerDetailsCard';
+import { OrganizerAvatar } from './OrganizerAvatar';
+import { PartnersSection } from './PartnersSection';
 import { ORGANIZER_IMAGES, organizerSlugs, type OrganizerSlug } from './organizers';
 import { PARTNERS, WOOL_PATRONS } from './partners';
-import {
-  LayoutWithActiveOrganizer,
-  OrganizersGrid,
-  AvatarButton,
-  NameGroup,
-  Separator,
-  PartnersSection,
-  PartnersLogos,
-  LogoWrapper
-} from './TeamAndPartnersBand.styled';
+import { LayoutWithActiveOrganizer, OrganizersGrid, Separator } from './TeamAndPartnersBand.styled';
 import { EDITION_TITLE_OPTIONS } from '@/configs/fairEditionConfig';
 
 interface TeamAndPartnersBandProps {
@@ -61,55 +52,27 @@ export const TeamAndPartnersBand = ({ id }: TeamAndPartnersBandProps) => {
 
         <OrganizersGrid>
           {organizerSlugs.map((slug) => (
-            <AvatarButton key={slug} $active={activeSlug === slug} onClick={() => onOrganizerClick(slug)}>
-              <Picture
-                picture={ORGANIZER_IMAGES[slug]}
-                alt={slug}
-                width={isPhone ? 100 : 150}
-                height={isPhone ? 100 : 150}
-              />
-              <NameGroup>
-                <Typography $size="md" $weight="bold">
-                  {t(`teamAndPartners.organizers.${slug}.name`)}
-                </Typography>
-                <Typography $size="md" $weight="regular" $color={TextColors.secondary}>
-                  {t(`teamAndPartners.organizers.${slug}.title`)}
-                </Typography>
-              </NameGroup>
-            </AvatarButton>
+            <OrganizerAvatar
+              key={slug}
+              name={t(`teamAndPartners.organizers.${slug}.name`)}
+              title={t(`teamAndPartners.organizers.${slug}.title`)}
+              image={ORGANIZER_IMAGES[slug]}
+              imageAlt={slug}
+              imageSize={isPhone ? 100 : 150}
+              isActive={activeSlug === slug}
+              onClick={() => onOrganizerClick(slug)}
+            />
           ))}
         </OrganizersGrid>
       </LayoutWithActiveOrganizer>
 
       <Separator />
 
-      <PartnersSection>
-        <Typography $size="lg" $weight="bold" $color={TextColors.secondary}>
-          {t('teamAndPartners.mediaPartners', EDITION_TITLE_OPTIONS)}
-        </Typography>
-        <PartnersLogos>
-          {PARTNERS.map((partner) => (
-            <LogoWrapper key={partner.name}>
-              <Picture picture={partner.logo} alt={partner.name} height={60} />
-            </LogoWrapper>
-          ))}
-        </PartnersLogos>
-      </PartnersSection>
+      <PartnersSection title={t('teamAndPartners.mediaPartners', EDITION_TITLE_OPTIONS)} partners={PARTNERS} />
 
       <Separator />
 
-      <PartnersSection>
-        <Typography $size="lg" $weight="bold" $color={TextColors.secondary}>
-          {t('teamAndPartners.woolPatrons', EDITION_TITLE_OPTIONS)}
-        </Typography>
-        <PartnersLogos>
-          {WOOL_PATRONS.map((partner) => (
-            <LogoWrapper key={partner.name} $width={partner.width ?? 100}>
-              <Picture picture={partner.logo} alt={partner.name} width={partner.width ?? 60} />
-            </LogoWrapper>
-          ))}
-        </PartnersLogos>
-      </PartnersSection>
+      <PartnersSection title={t('teamAndPartners.woolPatrons', EDITION_TITLE_OPTIONS)} partners={WOOL_PATRONS} />
     </Band.CenteredColumn>
   );
 };

@@ -92,7 +92,7 @@ export const Separator = styled.hr`
   margin: ${RedesignSpacings.xl} 0;
 `;
 
-export const PartnersSection = styled.div`
+export const PartnersSectionWrapper = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;

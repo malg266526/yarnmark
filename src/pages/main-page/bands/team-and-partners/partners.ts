@@ -19,7 +19,7 @@ import myakAvif from '@/assets/images/team-and-partners/wool/myak.avif';
 import rosariosWebp from '@/assets/images/team-and-partners/wool/rosarios.webp';
 import rosariosAvif from '@/assets/images/team-and-partners/wool/rosarios.avif';
 
-type Partner = {
+export type Partner = {
   name: string;
   logo: PictureType;
   width?: number;
@@ -39,7 +39,7 @@ export const PARTNERS: Partner[] = [
   }
 ];
 
-export const WOOL_PATRONS: Partner[] = [
+export const WOOL_PATRONS: Required<Partner>[] = [
   {
     name: 'Laine',
     logo: {
@@ -48,7 +48,8 @@ export const WOOL_PATRONS: Partner[] = [
         { type: 'image/avif', url: laineAvif },
         { type: 'image/webp', url: laineWebp }
       ]
-    }
+    },
+    width: 100
   },
   {
     name: 'LBA',
@@ -58,7 +59,8 @@ export const WOOL_PATRONS: Partner[] = [
         { type: 'image/avif', url: lbaAvif },
         { type: 'image/webp', url: lbaWebp }
       ]
-    }
+    },
+    width: 100
   },
   {
     name: 'Muud',
@@ -68,7 +70,8 @@ export const WOOL_PATRONS: Partner[] = [
         { type: 'image/avif', url: muudAvif },
         { type: 'image/webp', url: muudWebp }
       ]
-    }
+    },
+    width: 100
   },
   {
     name: 'Myak',

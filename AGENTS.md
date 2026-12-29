@@ -173,3 +173,4 @@ tabular-nums`.
   3. **Whether a unit test exists** — yes, with the test file name, or no, with the reason.
 - This applies to small fixes and to each step of a larger plan, not only to finished features.
 - For changes with no UI (utils, config, tooling), say so explicitly in line 2 and give the check to run instead.
+- When work is split into points or steps (a plan in chat or in a document such as `docs/status.md`), after each finished task list the points that remain, placed before the three closing lines.
