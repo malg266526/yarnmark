@@ -6,8 +6,6 @@ import { Link, SecondaryLink } from '@/components/Link';
 import { FontSize } from '@/styles/font-size';
 import { RedesignSpacings } from '@/styles/spacings';
 
-const VIVID_LINK_BACKGROUND = '#ff69b4';
-
 export const EditionKicker = styled(Kicker)`
   font-size: ${FontSize.sm};
   font-weight: 600;
@@ -61,9 +59,9 @@ export const PanelEntries = styled.div<{ $isStacked: boolean }>`
 `;
 
 export const PatternLink = styled(Link)`
-  background-color: ${VIVID_LINK_BACKGROUND};
+  font-size: ${FontSize.md};
 `;
 
 export const PatternSecondaryLink = styled(SecondaryLink)`
-  background-color: ${VIVID_LINK_BACKGROUND};
+  font-size: ${FontSize.md};
 `;

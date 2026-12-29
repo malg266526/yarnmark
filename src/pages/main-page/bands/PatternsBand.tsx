@@ -43,6 +43,7 @@ export const PatternsBand = ({ id }: PatternsBandProps) => {
               $ratio={EDITION_PHOTOS[year].ratio}
               picture={EDITION_PHOTOS[year].picture}
               alt={t(EDITION_PHOTOS[year].altKey)}
+              loading="lazy"
             />
             <PanelBody>
               <EditionKicker>{t('patternsBand.edition', { year })}</EditionKicker>
