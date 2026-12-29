@@ -53,7 +53,6 @@ export const UserHeader = styled.header`
 `;
 
 export const UserTitle = styled.h2`
-  margin: 0;
   font-family: ${FontFamilies.primary};
   font-size: ${FontSize.lg};
   color: ${TextColors.primary};

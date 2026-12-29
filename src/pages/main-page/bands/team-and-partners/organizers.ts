@@ -23,6 +23,8 @@ import justynaJpg from '@/assets/images/team-and-partners/justynka_face.jpg';
 
 export type OrganizerSlug = 'ewa' | 'karo' | 'malgo' | 'dagmara' | 'justyna';
 
+export const organizerSlugs = ['ewa', 'karo', 'malgo', 'dagmara', 'justyna'] as readonly OrganizerSlug[];
+
 export const ORGANIZER_IMAGES: Record<OrganizerSlug, PictureType> = {
   ewa: {
     fallbackUrl: ewaJpg,

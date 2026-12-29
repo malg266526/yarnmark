@@ -39,6 +39,10 @@ export const BorderColors = {
   subtleGreen: 'rgba(50, 98, 19, 0.18)'
 };
 
+export const OrganizerColors = {
+  accent: '#793b3b'
+};
+
 export const WarningColors = {
   background: '#fffbeb',
   badgeBackground: '#fff7ed',

@@ -150,8 +150,9 @@ export const pl = {
         dagmara: {
           name: 'Dagmara',
           instagram: 'wloczykijki_sklep',
-          title: 'Podskarbini Krakowskiego Skarbca',
-          description: 'Trzyma pieczę nad złotem Yarnmarku, by każda moneta była wydana mądrze i zgodnie z planem.'
+          title: 'Podskarbini Krakoskiego Skarbca i Mistrzyni Nauk',
+          description:
+            'Trzyma pieczę nad złotem Yarnmarku, by każda moneta była wydana mądrze i zgodnie z planem. Jako Mistrzyni Nauk szykuje miejsce, w którym żacy i czeladnicy mogą się uczyć, ćwiczyć i doskonalić swoje rzemiosło.'
         },
         justyna: {
           name: 'Justyna',

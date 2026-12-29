@@ -19,19 +19,19 @@ Analiza z 2026-12-28 (Chromium, wersja angielska, 8 szerokości od 320 do 1920px
 
 ## Do zrobienia: band zespołu i partnerów (`#teamAndPartners`)
 
-Analiza z 2026-12-28 (Chromium, wersja angielska, 8 szerokości od 320 do 1920px). Pliki: `bands/TeamAndPartnersBand.tsx`, `components/OrganizerDetailsCard.tsx`, `configs/organizers.ts`, `tests/team-and-partners-band.spec.ts`. Kroki w kolejności wykonania, każdy osobno:
+Analiza z 2026-12-28 (Chromium, wersja angielska, 8 szerokości od 320 do 1920px). Pliki: `bands/team-and-partners/`, `tests/team-and-partners-band.spec.ts`. Kroki w kolejności wykonania, każdy osobno:
 
 - [x] Test wizualny na telefonie: przyklejony nagłówek zasłania Justynę. Ukryć nagłówek i nagrać zrzut od nowa, jak we wzorach
-- [ ] Zdjęcia organizatorek: ok. 2,2 MB w AVIF, cztery z pięciu mają ok. 4000×4000px, a wyświetlają się na 100–200px (zapasowe JPG razem ok. 42 MB). Wersje ok. 600×600px we wszystkich formatach i `loading="lazy"`, także dla logotypów
-- [ ] Okrągłe zdjęcia nachodzą na siebie: ok. 18px przy 1025px (z wymiarów siatki: ok. 1025–1077px). Układ, w którym zdjęcia mieszczą się w kolumnach; test e2e, że na siebie nie nachodzą
-- [ ] `alt` zdjęć w przyciskach to techniczne nazwy („malgo”), więc czytnik ekranu czyta imię dwa razy: pusty `alt` i `aria-pressed` na wybranej osobie
-- [ ] Tytuły „Patroni medialni” i „Partnerzy włóczkowi” są zwykłym tekstem. Decyzja (2026-12-28): nagłówki `h3`, wygląd bez zmian
-- [ ] Białe tła logotypów (LoveKraków, Laine, La Bien Aimée, Muud) odcinają się od szarego tła bandu. Decyzja (2026-12-28): przezroczyste tła
-- [ ] Tytuły i opisy organizatorek w `en.tsx` są po polsku. Decyzja (2026-12-28): przetłumaczyć na angielski w osobnym, kolejnym PR; treść do zatwierdzenia przed wpisaniem
-- [ ] Podzielić `TeamAndPartnersBand.tsx` (317 linii) i przenieść do `bands/team-and-partners/`: osobno style, konfiguracja logotypów i komponenty. Poprawić ścieżki w `docs/edition-rollover-active.md`
-- [ ] Kolor `#793b3b` wpisany 5 razy w dwóch plikach: zamienić na stałą w `theme`
-- [ ] Test e2e, że kliknięcie osoby zmienia kartę
-- [ ] Sprawdzić, czy band ma testy jednostkowe i czy są w Vitest; jeśli są w `node:test`, przenieść je na Vitest
+- [x] Zdjęcia organizatorek: ok. 2,2 MB w AVIF, cztery z pięciu mają ok. 4000×4000px, a wyświetlają się na 100–200px (zapasowe JPG razem ok. 42 MB). Wersje ok. 600×600px we wszystkich formatach i `loading="lazy"`, także dla logotypów
+- [x] Okrągłe zdjęcia nachodzą na siebie: ok. 18px przy 1025px (z wymiarów siatki: ok. 1025–1077px). Układ, w którym zdjęcia mieszczą się w kolumnach; test e2e, że na siebie nie nachodzą
+- [x] `alt` zdjęć w przyciskach to techniczne nazwy („malgo”), więc czytnik ekranu czyta imię dwa razy: pusty `alt` i `aria-pressed` na wybranej osobie
+- [x] Tytuły „Patroni medialni” i „Partnerzy włóczkowi” są zwykłym tekstem. Decyzja (2026-12-28): nagłówki `h3`, wygląd bez zmian
+- [x] Białe tła logotypów (LoveKraków, Laine, La Bien Aimée, Muud) odcinają się od szarego tła bandu. Decyzja (2026-12-28): przezroczyste tła
+- [x] Tytuły i opisy organizatorek w `en.tsx` są po polsku. Decyzja (2026-12-28): przetłumaczyć na angielski w osobnym, kolejnym PR; treść do zatwierdzenia przed wpisaniem. Zrobione dla pięciu wyświetlanych osób na gałęzi `team-brand-refactor`; opis Moni (niewyświetlana) został po polsku
+- [x] Podzielić `TeamAndPartnersBand.tsx` (317 linii) i przenieść do `bands/team-and-partners/`: osobno style, konfiguracja logotypów i komponenty. Poprawić ścieżki w `docs/edition-rollover-active.md`
+- [x] Kolor `#793b3b` wpisany 5 razy w dwóch plikach: zamienić na stałą w `theme`
+- [x] Test e2e, że kliknięcie osoby zmienia kartę
+- [x] Sprawdzić, czy band ma testy jednostkowe i czy są w Vitest: band nie ma żadnych testów jednostkowych (ani w Vitest, ani w `node:test`), nie ma czego przenosić
 
 Nieużywane teksty `teamAndPartners.organizers.monia` zostają w obu językach, decyzja z 2026-12-28.
 

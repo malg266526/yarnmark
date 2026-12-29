@@ -1,8 +1,8 @@
 import { FlexColumnLayout } from '@/components/FlexColumnLayout';
 import { Typography } from '@/components/Typography';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
-import { PatternLink, PatternSecondaryLink, PatternTitle } from './PatternsBand.styled';
-import type { YarnmarkPattern } from './patternsConfig';
+import { PatternLink, PatternSecondaryLink } from './PatternsBand.styled';
+import type { YarnmarkPattern } from './patterns';
 
 type PatternCreditProps = {
   pattern: YarnmarkPattern;
@@ -14,9 +14,9 @@ export const PatternCredit = ({ pattern, isPhone }: PatternCreditProps) => {
 
   return (
     <FlexColumnLayout $padding="none" $gap="xxs">
-      <PatternTitle as="h3" $size={isPhone ? 'md' : 'lg'} $weight="bold">
+      <Typography as="h3" $size={isPhone ? 'md' : 'lg'} $weight="bold">
         {t(pattern.titleKey)}
-      </PatternTitle>
+      </Typography>
 
       {pattern.ravelryUrl && (
         <PatternLink to={pattern.ravelryUrl} target="_blank" rel="noreferrer">

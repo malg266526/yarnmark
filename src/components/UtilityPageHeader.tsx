@@ -30,6 +30,10 @@ const HeaderActions = styled.div`
   margin-left: auto;
 `;
 
+const HeaderTitle = styled(Typography)`
+  margin-bottom: 0.5rem;
+`;
+
 const Description = styled(Typography)`
   max-width: 720px;
 `;
@@ -62,9 +66,9 @@ export const UtilityPageHeader = ({
       </TopRow>
     ) : null}
 
-    <Typography $size={titleSize} $weight="bold" as="h1">
+    <HeaderTitle $size={titleSize} $weight="bold" as="h1">
       {title}
-    </Typography>
+    </HeaderTitle>
 
     {description ? <Description $size="md">{description}</Description> : null}
   </HeaderRoot>

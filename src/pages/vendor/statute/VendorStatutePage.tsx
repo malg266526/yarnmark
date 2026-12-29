@@ -59,7 +59,6 @@ const StatuteContent = styled(PlainInfo)`
 
 const CenteredH2 = styled.h3`
   text-align: center;
-  margin: 0;
 `;
 
 export const VendorStatutePage = () => {

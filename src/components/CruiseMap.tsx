@@ -8,7 +8,6 @@ import { usePhone } from '@/hooks/usePhone';
 export const TextH2 = styled.h2`
   font-size: ${FontSize.lg};
   font-weight: 600;
-  margin-bottom: 0;
 `;
 
 export const CruiseMap = () => {

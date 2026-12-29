@@ -8,8 +8,8 @@ Przegląd trybów i przełączników: [edition-rollover.md](./edition-rollover.m
 
 - [x] `src/configs/fairEditionConfig.ts` → `mode: 'active'` – tytuły Wystawcy, Warsztaty, Patroni medialni, Partnerzy włóczkowi tracą rok automatycznie
 - [ ] Wystawcy: `BandsToggles.vendorsEnabled = false`. W kodzie nie ma logotypów do czyszczenia: band pobiera z API wystawców z przypisanymi stoiskami
-- [ ] Warsztaty: `BandsToggles.workshopsEnabled = false`, potem wyczyść `WorkshopsConfig` w `src/pages/main-page/workshops/workshopsConfig.tsx` (i opisy warsztatów w tłumaczeniach)
-- [ ] Partnerzy: wyczyść `PARTNERS` i `WOOL_PATRONS` w `src/pages/main-page/bands/TeamAndPartnersBand.tsx` albo zostaw do czasu nowych logotypów
+- [ ] Warsztaty: `BandsToggles.workshopsEnabled = false`, potem wyczyść `WorkshopsConfig` w `src/pages/main-page/workshops/workshops.tsx` (i opisy warsztatów w tłumaczeniach)
+- [ ] Partnerzy: wyczyść `PARTNERS` i `WOOL_PATRONS` w `src/pages/main-page/bands/team-and-partners/partners.ts` albo zostaw do czasu nowych logotypów
 
 ## 2. Ogłoszenie daty
 
@@ -31,7 +31,7 @@ Przegląd trybów i przełączników: [edition-rollover.md](./edition-rollover.m
 
 ## 5. Partnerzy
 
-- [ ] Nowe logotypy w `PARTNERS` i `WOOL_PATRONS` (`TeamAndPartnersBand.tsx`)
+- [ ] Nowe logotypy w `PARTNERS` i `WOOL_PATRONS` (`partners.ts`)
 
 ## 6. Sprzedaż biletów
 

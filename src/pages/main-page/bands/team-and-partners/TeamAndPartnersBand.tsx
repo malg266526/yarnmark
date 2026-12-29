@@ -1,0 +1,62 @@
+import { Band } from '@/components/bands/Band';
+import { BackgroundColors } from '@/styles/theme';
+import { useTypedTranslation } from '@/translations/useTypedTranslation';
+import { usePhone } from '@/hooks/usePhone';
+import { OrganizerDetailsCard } from './OrganizerDetailsCard';
+import { OrganizerAvatar } from './OrganizerAvatar';
+import { PartnersSection } from './PartnersSection';
+import { ORGANIZER_IMAGES, organizerSlugs } from './organizers';
+import { PARTNERS, WOOL_PATRONS } from './partners';
+import { useActiveOrganizer } from './useActiveOrganizer';
+import { LayoutWithActiveOrganizer, OrganizersGrid, Separator } from './TeamAndPartnersBand.styled';
+import { EDITION_TITLE_OPTIONS } from '@/configs/fairEditionConfig';
+
+interface TeamAndPartnersBandProps {
+  id: string;
+}
+
+export const TeamAndPartnersBand = ({ id }: TeamAndPartnersBandProps) => {
+  const t = useTypedTranslation();
+  const isPhone = usePhone();
+  const { activeSlug, detailRef, onOrganizerClick } = useActiveOrganizer();
+
+  return (
+    <Band.CenteredColumn id={id} size="md" color={BackgroundColors.card} padding={isPhone ? 'lg' : 'xxxl'}>
+      <Band.Title>{t('teamAndPartners.title')}</Band.Title>
+
+      <LayoutWithActiveOrganizer>
+        <div ref={detailRef}>
+          <OrganizerDetailsCard
+            name={t(`teamAndPartners.organizers.${activeSlug}.name`)}
+            title={t(`teamAndPartners.organizers.${activeSlug}.title`)}
+            description={t(`teamAndPartners.organizers.${activeSlug}.description`)}
+            instagram={t(`teamAndPartners.organizers.${activeSlug}.instagram`)}
+            image={ORGANIZER_IMAGES[activeSlug]}
+          />
+        </div>
+
+        <OrganizersGrid>
+          {organizerSlugs.map((slug) => (
+            <OrganizerAvatar
+              key={slug}
+              name={t(`teamAndPartners.organizers.${slug}.name`)}
+              title={t(`teamAndPartners.organizers.${slug}.title`)}
+              image={ORGANIZER_IMAGES[slug]}
+              imageSize={isPhone ? 100 : 150}
+              isActive={activeSlug === slug}
+              onClick={() => onOrganizerClick(slug)}
+            />
+          ))}
+        </OrganizersGrid>
+      </LayoutWithActiveOrganizer>
+
+      <Separator />
+
+      <PartnersSection title={t('teamAndPartners.mediaPartners', EDITION_TITLE_OPTIONS)} partners={PARTNERS} />
+
+      <Separator />
+
+      <PartnersSection title={t('teamAndPartners.woolPatrons', EDITION_TITLE_OPTIONS)} partners={WOOL_PATRONS} />
+    </Band.CenteredColumn>
+  );
+};

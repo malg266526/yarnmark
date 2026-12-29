@@ -14,7 +14,6 @@ export const Panel = styled.section`
 `;
 
 export const Title = styled.h2`
-  margin: 0;
   font-size: 1rem;
   font-weight: 700;
 `;

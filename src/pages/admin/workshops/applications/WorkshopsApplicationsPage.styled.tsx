@@ -182,7 +182,6 @@ export const ApplicationHeader = styled.header`
 `;
 
 export const ApplicationTitle = styled.h2`
-  margin: 0;
   font-family: ${FontFamilies.primary};
   font-size: ${FontSize.xl};
   color: ${TextColors.primary};
