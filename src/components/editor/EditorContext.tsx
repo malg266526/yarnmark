@@ -75,11 +75,11 @@ export const EditorProvider = ({ children }: EditorProviderProps) => {
   };
 
   return (
-    <EditorContext.Provider
+    <EditorContext
       value={{ stands, addStand, currentStand, setCurrentStand, removeStand, updateStand, clearStands, replaceStands }}
     >
       {children}
-    </EditorContext.Provider>
+    </EditorContext>
   );
 };
 

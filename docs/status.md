@@ -2,54 +2,21 @@
 
 Stan na 2026-12-28, gałąź `vendors-refactor`.
 
-## Do zrobienia: band wzorów (`#patterns`)
-
-Analiza z 2026-12-28 (Chromium, wersja angielska, 8 szerokości od 320 do 1920px). Pliki: `bands/patterns/`, `tests/patterns-band.spec.ts`. Kroki w kolejności wykonania, każdy osobno:
-
-- [x] Test wizualny na telefonie: przyklejony nagłówek zasłania tytuł i część zdjęcia. Ukryć nagłówek i nagrać zrzut od nowa
-- [x] Linki w `PatternCredit.tsx` mają 24px, a tekst „Autorstwa…” obok jest mniejszy. Decyzja (2026-12-28): wyrównać rozmiar linku do tekstu
-- [x] Nazwa `@moracraft.handmade` wystaje poza kartę i jest ucięta: 37px przy 641px i 1025px, 6px przy 320px (z proporcji kart: ok. 641–708px i 1025–1158px). Wpisy pod sobą, gdy nie mieszczą się obok siebie, karty w kolumnie na wąskim tablecie; test e2e, że żaden link nie wystaje poza kartę. Robić razem z rozmiarem linków
-- [x] Zdjęcia ładują się od razu, choć band jest nisko na stronie (AVIF: 460 KB i 212 KB): `loading="lazy"`, jak u wystawców
-- [x] Zdjęcie La Gru Gru (`DSC04493.*`) ma 5748×3114px, a wyświetla się najwyżej na 624px szerokości: mniejsze wersje wszystkich trzech formatów, ok. 1600px szerokości
-- [x] Nazwy wzorów są zwykłym tekstem. Decyzja (2026-12-28): nagłówki `h3`, wygląd bez zmian
-- [x] Przenieść `PatternsBand.tsx` do `bands/patterns/`, jak bilety i wystawców
-- [x] Zmienić nazwę `PatternsBandType` na `PatternsBandProps`
-- [x] Usunąć nieużywane klucze `patternsBand.slides.*` z `pl.tsx` i `en.tsx`
-- [x] Sprawdzić, czy band ma testy jednostkowe i czy są w Vitest: `patterns/tests/patternsUtils.spec.ts` jest w Vitest
-
-## Do zrobienia: band zespołu i partnerów (`#teamAndPartners`)
-
-Analiza z 2026-12-28 (Chromium, wersja angielska, 8 szerokości od 320 do 1920px). Pliki: `bands/team-and-partners/`, `tests/team-and-partners-band.spec.ts`. Kroki w kolejności wykonania, każdy osobno:
-
-- [x] Test wizualny na telefonie: przyklejony nagłówek zasłania Justynę. Ukryć nagłówek i nagrać zrzut od nowa, jak we wzorach
-- [x] Zdjęcia organizatorek: ok. 2,2 MB w AVIF, cztery z pięciu mają ok. 4000×4000px, a wyświetlają się na 100–200px (zapasowe JPG razem ok. 42 MB). Wersje ok. 600×600px we wszystkich formatach i `loading="lazy"`, także dla logotypów
-- [x] Okrągłe zdjęcia nachodzą na siebie: ok. 18px przy 1025px (z wymiarów siatki: ok. 1025–1077px). Układ, w którym zdjęcia mieszczą się w kolumnach; test e2e, że na siebie nie nachodzą
-- [x] `alt` zdjęć w przyciskach to techniczne nazwy („malgo”), więc czytnik ekranu czyta imię dwa razy: pusty `alt` i `aria-pressed` na wybranej osobie
-- [x] Tytuły „Patroni medialni” i „Partnerzy włóczkowi” są zwykłym tekstem. Decyzja (2026-12-28): nagłówki `h3`, wygląd bez zmian
-- [x] Białe tła logotypów (LoveKraków, Laine, La Bien Aimée, Muud) odcinają się od szarego tła bandu. Decyzja (2026-12-28): przezroczyste tła
-- [x] Tytuły i opisy organizatorek w `en.tsx` są po polsku. Decyzja (2026-12-28): przetłumaczyć na angielski w osobnym, kolejnym PR; treść do zatwierdzenia przed wpisaniem. Zrobione dla pięciu wyświetlanych osób na gałęzi `team-brand-refactor`; opis Moni (niewyświetlana) został po polsku
-- [x] Podzielić `TeamAndPartnersBand.tsx` (317 linii) i przenieść do `bands/team-and-partners/`: osobno style, konfiguracja logotypów i komponenty. Poprawić ścieżki w `docs/edition-rollover-active.md`
-- [x] Kolor `#793b3b` wpisany 5 razy w dwóch plikach: zamienić na stałą w `theme`
-- [x] Test e2e, że kliknięcie osoby zmienia kartę
-- [x] Sprawdzić, czy band ma testy jednostkowe i czy są w Vitest: band nie ma żadnych testów jednostkowych (ani w Vitest, ani w `node:test`), nie ma czego przenosić
-
-Nieużywane teksty `teamAndPartners.organizers.monia` zostają w obu językach, decyzja z 2026-12-28.
-
 ## Do zrobienia: band minionej edycji (`#lastEdition`)
 
 Analiza z 2026-12-28 (Chromium, wersja angielska, 8 szerokości od 320 do 1920px). Pliki: `bands/LastEditionBand.tsx`, `MainPage.tsx` (tło i odstępy), `tests/last-edition-band.spec.ts`. Kroki w kolejności wykonania, każdy osobno:
 
-- [ ] Przenieść tło i odstępy z `MainPage` do bandu, z `id` jako propsem, jak u wystawców
-- [ ] Boczne menu (76px) zasłania początek tytułu i oba smoki na wąskim tablecie: przy 641px treść zaczyna się na 37px (z wymiarów: ok. 641–719px). Większy odstęp po bokach, jak w pozostałych bandach; test e2e, że menu nie zasłania tytułu
-- [ ] Ozdobne obrazki mają `alt="yarnmark_logo"` (dwa razy) i `alt="yarnmark bag"` wpisane w kodzie: pusty `alt`
-- [ ] AVIF torby nigdy się nie ładuje, bo WebP jest na liście przed nim: zamienić kolejność
-- [ ] Link do galerii @czarnagrafka zawiera śledzący parametr `fbclid`: usunąć parametr
-- [ ] Tytuły „Yarnmarkowe souveniry” i „Yarnmarkowa Galeria” są zwykłym tekstem. Decyzja (2026-12-28): nagłówki `h3`, wygląd bez zmian
-- [ ] Tekst ankiety `previousEdition.fillTheSurvey` nie jest nigdzie wyświetlany. Decyzja (2026-12-28): tekst zostaje, a w `docs/edition-rollover-archive.md` dopisać, że trzeba go też dodać do bandu
-- [ ] Przenieść band do `bands/last-edition/`, linki do osobnej konfiguracji, jeden wspólny komponent dla sklepu i galerii
-- [ ] Podpisy zdjęć składać przez `{{value}}` zamiast sklejania tekstów
-- [ ] Teksty „Plecako-torba”, „Fotki od” i „w relacji wyróżnionej” w `en.tsx` są po polsku. Decyzja (2026-12-28): przetłumaczyć w tym samym, osobnym PR co teksty organizatorek; treść do zatwierdzenia przed wpisaniem
-- [ ] Sprawdzić, czy band ma testy jednostkowe i czy są w Vitest; jeśli są w `node:test`, przenieść je na Vitest
+- [x] Przenieść tło i odstępy z `MainPage` do bandu, z `id` jako propsem, jak u wystawców
+- [x] Boczne menu (76px) zasłania początek tytułu i oba smoki na wąskim tablecie: przy 641px treść zaczyna się na 37px (z wymiarów: ok. 641–719px). Większy odstęp po bokach, jak w pozostałych bandach; test e2e, że menu nie zasłania tytułu
+- [x] Ozdobne obrazki mają `alt="yarnmark_logo"` (dwa razy) i `alt="yarnmark bag"` wpisane w kodzie: pusty `alt`
+- [x] AVIF torby nigdy się nie ładuje, bo WebP jest na liście przed nim: naprawione centralnie w `Picture` przez `sortPictureSources` z `src/utils/pictureSourcesUtils.ts` (test w Vitest), kolejność w torbie też zamieniona
+- [x] Link do galerii @czarnagrafka zawiera śledzący parametr `fbclid`: usunąć parametr (usunięty w `LastEditionBand.tsx`, jedyne wystąpienie w kodzie)
+- [x] Tytuły „Yarnmarkowe souveniry” i „Yarnmarkowa Galeria” są zwykłym tekstem. Decyzja (2026-12-28): nagłówki `h3`, wygląd bez zmian (`Typography as="h3"`, jak w `PatternCredit` i `PartnersSection`; obliczone style bez zmian: 20px / 600 / 22px, margines 0 z reboota; screeny bandu przeszły bez odświeżania)
+- [x] Tekst ankiety `previousEdition.fillTheSurvey` nie jest nigdzie wyświetlany. Decyzja (2026-12-29): usunąć z `pl.tsx`, `en.tsx` i `docs/edition-rollover-archive.md`; ankieta kiedyś wróci jako osobny band z nowymi tekstami
+- [x] Przenieść band do `bands/last-edition/`, linki do osobnej konfiguracji, jeden wspólny komponent dla sklepu i galerii (`last-edition/LastEditionBand.tsx`, `last-edition/linksConfig.ts`, `last-edition/LogoLinksSection.tsx`; ścieżka w `docs/edition-rollover-archive.md` zaktualizowana; screeny bandu przeszły bez odświeżania)
+- [x] Podpisy zdjęć składać przez `{{value}}` zamiast sklejania tekstów (`photosBy: 'Fotki od {{handle}}'` + nowy klucz `photosBySavedStories` z całą sentencją; `t(..., { handle })` w `last-edition/LastEditionBand.tsx`; w `en.tsx` lustrzane klucze z polskim brzmieniem bez zmian – do tłumaczenia w osobnym PR; screeny bandu przeszły bez odświeżania)
+- [x] Teksty „Plecako-torba”, „Fotki od” i „w relacji wyróżnionej” w `en.tsx` są po polsku. Decyzja (2026-12-28): przetłumaczyć w tym samym, osobnym PR co teksty organizatorek; treść do zatwierdzenia przed wpisaniem (zatwierdzone 2026-12-29: `photosBy: 'Photos by {{handle}}'`, `photosBySavedStories: 'Photos by {{handle}} in featured stories'`, `yarnmarkBag: 'Backpack tote'`; baseline'y bandu odświeżone celowo – widoczna zmiana tekstu EN; teksty organizatorek zostają w osobnym PR)
+- [x] Sprawdzić, czy band ma testy jednostkowe i czy są w Vitest; jeśli są w `node:test`, przenieść je na Vitest (sprawdzone 2026-12-29: band nie ma żadnych testów jednostkowych w `src/` – brak plików `*.test.ts`/`*.spec.ts` odnoszących się do `last-edition/`; jedynymi testami bandu są Playwright `tests/last-edition-band.spec.ts`; migracja niepotrzebna)
 
 ## Do zrobienia: podstawowe informacje na telefonie (`#coreInfo`)
 

@@ -2,7 +2,7 @@ import { InvitationCardWrapper } from './MainPage.styled';
 import { PageContent } from '@/components/PageContent';
 import { NavigationBand } from './bands/NavigationBand';
 import { Header } from '@/components/header/Header';
-import { LastEditionBand } from './bands/LastEditionBand';
+import { LastEditionBand } from './bands/last-edition/LastEditionBand';
 import { InvitationCard } from './InvitationCard';
 import { LocationBand } from './bands/LocationBand';
 import { usePhone } from '@/hooks/usePhone';
@@ -70,9 +70,7 @@ export const MainPage = () => {
 
           {BandsToggles.teamAndPartnersEnabled && <TeamAndPartnersBand id="teamAndPartners" />}
 
-          <Band.Empty id="lastEdition" color={BackgroundColors.ticketBand} padding="sm">
-            <LastEditionBand />
-          </Band.Empty>
+          <LastEditionBand id="lastEdition" />
         </>
       ) : (
         <>
@@ -104,9 +102,7 @@ export const MainPage = () => {
 
           {BandsToggles.teamAndPartnersEnabled && <TeamAndPartnersBand id="teamAndPartners" />}
 
-          <Band.CenteredColumn id="lastEdition" color={BackgroundColors.lastEditionBand} padding="sm" gap="lg">
-            <LastEditionBand />
-          </Band.CenteredColumn>
+          <LastEditionBand id="lastEdition" />
         </>
       )}
     </PageContent>

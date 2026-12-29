@@ -140,12 +140,11 @@ export const en: TranslationsShape = {
     },
     previousEdition: {
       thankYou: 'Thank you for your presence at Yarnmark!',
-      fillTheSurvey: 'We kindly invite you to share your opinion about Yarnmark 2024 in the <0>survey</0>',
       yarnmarkShop: 'Yarnmark souvenirs:',
       yarnmarkGallery: 'Yarnmark Gallery:',
-      yarnmarkBag: 'Plecako-torba',
-      photosBy: 'Fotki od',
-      savedStories: 'w relacji wyróżnionej',
+      yarnmarkBag: 'Backpack tote',
+      photosBy: 'Photos by {{handle}}',
+      photosBySavedStories: 'Photos by {{handle}} in featured stories',
       bottle: 'Dragon Bottle'
     },
     patternsBand: {

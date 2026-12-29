@@ -506,7 +506,7 @@ export const Carouselge = Object.assign(
           onMouseUp({ button: 0, screenX: e.changedTouches[0].screenX, screenY: e.changedTouches[0].screenY })
         }
       >
-        <ItemDataContext.Provider value={{ getStyle, activeIndex: selectedIndex }}>
+        <ItemDataContext value={{ getStyle, activeIndex: selectedIndex }}>
           <OuterWrapper>
             <ClickElement
               $side="left"
@@ -536,7 +536,7 @@ export const Carouselge = Object.assign(
               {children}
             </ChildrenWrapper>
           </OuterWrapper>
-        </ItemDataContext.Provider>
+        </ItemDataContext>
         {indicators && (
           <Footer>
             {Array(childrenCount)
