@@ -24,7 +24,7 @@ Analiza z 2026-12-28 (Chromium, polski i angielski, 4 szerokości od 320 do 640p
 
 Do decyzji:
 
-- [ ] Przy wyłączonej sprzedaży tekst nadal zachęca „Kup bilet na targi lub wybierz opcję z warsztatami”: pokazać wtedy istniejący `tickets.currentlyUnavailable` (propozycja)?
+- [x] Przy wyłączonej sprzedaży tekst nadal zachęca „Kup bilet na targi lub wybierz opcję z warsztatami”. Decyzja (2026-12-29): tekst zostaje, a cały blok biletów (ikona i tekst) jest wyszarzony, jak w nawigacji na komputerze
 - [ ] „Kup” ma 26×20px, a „Mapa hali” 66×22px: czy klikalne mają być cała ikona i podpis, jak na komputerze (propozycja)?
 - [ ] Opis dojazdu z bandu lokalizacji nie pokazuje się na telefonie: dodać go czy zostawić sam link do Google Maps?
 - [ ] Mapa hali otwiera się na telefonie w tej samej karcie, a na komputerze w nowej: zostawić tak, jak jest (propozycja)?
@@ -34,10 +34,10 @@ Kroki w kolejności wykonania, każdy osobno:
 - [ ] Test wizualny na telefonie (teraz go nie ma)
 - [ ] Pierwszy link w menu („Co? Gdzie? Jak?”) prowadzi na telefonie do nieistniejącego `#navigation` i nie zamyka menu: kierować do `#coreInfo`, zamykać menu po kliknięciu; test e2e
 - [ ] Czytnik ekranu czyta „tickets” zamiast „Kup”: usunąć `aria-label="tickets"`
-- [ ] Wyłączone „Kup” nadal otwiera sklep z klawiatury (`pointer-events: none` blokuje tylko dotyk i mysz): zwykły tekst zamiast linku, gdy sprzedaż jest wyłączona
+- [x] Wyłączone „Kup” nadal otwiera sklep z klawiatury (`pointer-events: none` blokuje tylko dotyk i mysz): zwykły tekst zamiast linku, gdy sprzedaż jest wyłączona
 - [ ] Nazwa hali z klucza `welcomeBand.where`, link do biletów z `TICKETS_URL`, adres Google Maps do `configs/contacts.ts`
 - [ ] Jeden wspólny komponent dla czterech bloków „ikona i podpis”
-- [ ] Przenieść plik do `bands/core-info/`
+- [x] Przenieść plik do `bands/core-info/` (`src/pages/main-page/bands/core-info/CoreInfoBand.tsx`; pusty katalog `main-page/mobile/` usunięty; import w `MainPage.tsx` zaktualizowany; screeny bez zmian)
 - [ ] Sprawdzić, czy band ma testy jednostkowe i czy są w Vitest; jeśli są w `node:test`, przenieść je na Vitest
 
 ## Do zrobienia: wyłączone bandy

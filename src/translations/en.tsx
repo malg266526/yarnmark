@@ -87,7 +87,7 @@ export const en: TranslationsShape = {
       }
     },
     tickets: {
-      buyTicketsAndWorkshops: '<0>Buy</0> ticket to the fair or choose the workshops option',
+      buyTicketsAndWorkshops: '<0>Buy</0> tickets to the fair and workshops',
       cruiseTicketHere: 'You can find a ticket for the Knitting-ship <0>here</0>',
       buyTicket: 'Buy a ticket',
       clickHere: 'Kliknij tu',

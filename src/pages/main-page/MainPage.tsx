@@ -6,7 +6,7 @@ import { LastEditionBand } from './bands/last-edition/LastEditionBand';
 import { InvitationCard } from './InvitationCard';
 import { LocationBand } from './bands/LocationBand';
 import { usePhone } from '@/hooks/usePhone';
-import { CoreInfoBand } from './mobile/CoreInfoBand';
+import { CoreInfoBand } from './bands/core-info/CoreInfoBand';
 import { Band } from '@/components/bands/Band';
 import { WoolPicture } from '@/components/WoolPicture';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';

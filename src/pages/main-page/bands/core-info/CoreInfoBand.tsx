@@ -5,7 +5,7 @@ import { Icon } from '@/components/Icon';
 import redMapMarkerIconUrl from '@/assets/figmaIcons/red_map_marker_icon.svg';
 import blueTicketsIconUrl from '@/assets/figmaIcons/blue_tickets_icon.svg';
 import calendarIconUrl from '@/assets/figmaIcons/calendar_icon.svg';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import { GrayScale, TextColors } from '@/styles/theme';
 import { Band } from '@/components/bands/Band';
 import mapIcon from '@/assets/figmaIcons/map_icon.svg';
@@ -17,6 +17,16 @@ import { FairEdition } from '@/configs/fairEditionConfig';
 
 const InfoColumn = styled(FlexColumnLayout)`
   text-align: center;
+`;
+
+const TicketsColumn = styled(FlexColumnLayout)<{ $disabled: boolean }>`
+  ${({ $disabled }) =>
+    $disabled &&
+    css`
+      cursor: not-allowed;
+      color: ${GrayScale[600]};
+      filter: grayscale(1);
+    `}
 `;
 
 const Link = styled.a`
@@ -57,24 +67,21 @@ export const CoreInfoBand = ({ id }: CoreInfoBandProps) => {
           </Typography>
         </FlexColumnLayout>
 
-        <FlexColumnLayout $gap="xs" $padding="none">
+        <TicketsColumn $gap="xs" $padding="none" $disabled={!TicketsToggles.enabled}>
           <Icon $size="lg" $zIndex={0} $src={blueTicketsIconUrl} />
           <Typography $size="sm">
             <Trans
               i18nKey="tickets.buyTicketsAndWorkshops"
               components={[
-                <Link
-                  key="tickets_url"
-                  target="_blank"
-                  href={TICKETS_URL}
-                  aria-label="tickets"
-                  aria-disabled={!TicketsToggles.enabled}
-                  style={TicketsToggles.enabled ? undefined : { pointerEvents: 'none', color: GrayScale[500] }}
-                />
+                TicketsToggles.enabled ? (
+                  <Link key="tickets_url" target="_blank" href={TICKETS_URL} aria-label="tickets" />
+                ) : (
+                  <span key="tickets_url" />
+                )
               ]}
             />
           </Typography>
-        </FlexColumnLayout>
+        </TicketsColumn>
 
         {BandsToggles.hallMapEnabled && (
           <FlexColumnLayout $gap="xs" $padding="none">

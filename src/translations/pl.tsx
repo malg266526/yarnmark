@@ -35,7 +35,7 @@ export const pl = {
       paragraph3: 'Głosowanie trwa do godz. 15:00, a zwycięzcę wyłaniamy o godz. 16:00.'
     },
     tickets: {
-      buyTicketsAndWorkshops: '<0>Kup</0> bilet na targi lub wybierz opcję z warsztatami',
+      buyTicketsAndWorkshops: '<0>Kup</0> bilety na targi i warsztaty',
       cruiseTicketHere: 'Bilet na dziergostatek znajdziesz <0>tu</0>',
       buyTicket: 'Kup bilet',
       clickHere: 'Kliknij tu',
