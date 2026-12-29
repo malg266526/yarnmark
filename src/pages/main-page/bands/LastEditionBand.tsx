@@ -47,7 +47,7 @@ export const LastEditionBand = ({ id }: LastEditionBandProps) => {
             <Picture picture={yarnmarkLogoPictureConfig} width={45} height={60} />
 
             <FlexColumnLayout $padding="none" $gap="xxs" $align="flex-start">
-              <Typography $size="md" $weight="bold">
+              <Typography as="h3" $size="md" $weight="bold">
                 {t('previousEdition.yarnmarkShop')}
               </Typography>
               <SecondaryLink
@@ -71,11 +71,11 @@ export const LastEditionBand = ({ id }: LastEditionBandProps) => {
             <Picture picture={yarnmarkLogoPictureConfig} width={45} height={60} />
 
             <FlexColumnLayout $padding="none" $gap="xxs" $align="flex-start">
-              <Typography $size="md" $weight="bold">
+              <Typography as="h3" $size="md" $weight="bold">
                 {t('previousEdition.yarnmarkGallery')}
               </Typography>
               <SecondaryLink
-                to="https://drive.google.com/drive/folders/1GUiZ03Em63k1AHeFiba1KZcAHoB1sm-W?fbclid=IwAR0YPaNF3SeNgZIUctnh1qyyPaOED3RjLUeDnimHs-iHiQKMbCIZgBII_4o"
+                to="https://drive.google.com/drive/folders/1GUiZ03Em63k1AHeFiba1KZcAHoB1sm-W"
                 target="_blank"
                 rel="noreferrer"
               >
