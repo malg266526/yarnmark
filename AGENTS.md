@@ -161,6 +161,7 @@ tabular-nums`.
 - Do not stop at a passing `test` run if `lint` or `typecheck` still report errors or warnings in touched code.
 - Treat ESLint warnings in touched files as work to fix, not as acceptable leftovers.
 - After changing a main-page band's content or data (`src/pages/main-page/bands/`, its configs, or the translation keys it renders), run that band's Playwright spec (`npm run e2e -- tests/<band>.spec.ts`; specs are named after their band, e.g. `tests/navigation-band.spec.ts`).
+- Styling added only for debugging (e.g. a temporary highlight color to see elements) is not a test change: never re-record snapshot baselines or edit specs for it. Leave the baselines as they are and report the expected visual diff the debug styling causes.
 - In the change summary, report Playwright status per touched band: if no spec exists for the band, say so explicitly; if one exists, say whether a visual (`toHaveScreenshot`) test exists for the band and whether it passed.
 - Before declaring done, review your own `git diff` and confirm every changed file is intentional and in scope. Remove stray debug and unrelated edits.
 

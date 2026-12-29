@@ -4,23 +4,24 @@ Stan na 2026-12-28, gałąź `vendors-refactor`.
 
 ## Do zrobienia: band wzorów (`#patterns`)
 
-Analiza z 2026-12-28 (Chromium, wersja angielska, 8 szerokości od 320 do 1920px). Pliki: `bands/PatternsBand.tsx`, `bands/patterns/`, `tests/patterns-band.spec.ts`. Kroki w kolejności wykonania, każdy osobno:
+Analiza z 2026-12-28 (Chromium, wersja angielska, 8 szerokości od 320 do 1920px). Pliki: `bands/patterns/`, `tests/patterns-band.spec.ts`. Kroki w kolejności wykonania, każdy osobno:
 
-- [ ] Test wizualny na telefonie: przyklejony nagłówek zasłania tytuł i część zdjęcia. Ukryć nagłówek i nagrać zrzut od nowa
-- [ ] Linki w `PatternEntry.tsx` mają 24px, a tekst „Autorstwa…” obok jest mniejszy. Decyzja (2026-12-28): wyrównać rozmiar linku do tekstu
-- [ ] Nazwa `@moracraft.handmade` wystaje poza kartę i jest ucięta: 37px przy 641px i 1025px, 6px przy 320px (z proporcji kart: ok. 641–708px i 1025–1158px). Wpisy pod sobą, gdy nie mieszczą się obok siebie, karty w kolumnie na wąskim tablecie; test e2e, że żaden link nie wystaje poza kartę. Robić razem z rozmiarem linków
-- [ ] Zdjęcia ładują się od razu, choć band jest nisko na stronie (AVIF: 460 KB i 212 KB): `loading="lazy"`, jak u wystawców
-- [ ] Zdjęcie La Gru Gru (`DSC04493.*`) ma 5748×3114px, a wyświetla się najwyżej na 624px szerokości: mniejsze wersje wszystkich trzech formatów, ok. 1600px szerokości
-- [ ] Nazwy wzorów są zwykłym tekstem. Decyzja (2026-12-28): nagłówki `h3`, wygląd bez zmian
-- [ ] Przenieść `PatternsBand.tsx` do `bands/patterns/`, jak bilety i wystawców
-- [ ] Zmienić nazwę `PatternsBandType` na `PatternsBandProps`
-- [ ] Usunąć nieużywane klucze `patternsBand.slides.*` z `pl.tsx` i `en.tsx`
+- [x] Test wizualny na telefonie: przyklejony nagłówek zasłania tytuł i część zdjęcia. Ukryć nagłówek i nagrać zrzut od nowa
+- [x] Linki w `PatternCredit.tsx` mają 24px, a tekst „Autorstwa…” obok jest mniejszy. Decyzja (2026-12-28): wyrównać rozmiar linku do tekstu
+- [x] Nazwa `@moracraft.handmade` wystaje poza kartę i jest ucięta: 37px przy 641px i 1025px, 6px przy 320px (z proporcji kart: ok. 641–708px i 1025–1158px). Wpisy pod sobą, gdy nie mieszczą się obok siebie, karty w kolumnie na wąskim tablecie; test e2e, że żaden link nie wystaje poza kartę. Robić razem z rozmiarem linków
+- [x] Zdjęcia ładują się od razu, choć band jest nisko na stronie (AVIF: 460 KB i 212 KB): `loading="lazy"`, jak u wystawców
+- [x] Zdjęcie La Gru Gru (`DSC04493.*`) ma 5748×3114px, a wyświetla się najwyżej na 624px szerokości: mniejsze wersje wszystkich trzech formatów, ok. 1600px szerokości
+- [x] Nazwy wzorów są zwykłym tekstem. Decyzja (2026-12-28): nagłówki `h3`, wygląd bez zmian
+- [x] Przenieść `PatternsBand.tsx` do `bands/patterns/`, jak bilety i wystawców
+- [x] Zmienić nazwę `PatternsBandType` na `PatternsBandProps`
+- [x] Usunąć nieużywane klucze `patternsBand.slides.*` z `pl.tsx` i `en.tsx`
+- [x] Sprawdzić, czy band ma testy jednostkowe i czy są w Vitest: `patterns/tests/patternsUtils.spec.ts` jest w Vitest
 
 ## Do zrobienia: band zespołu i partnerów (`#teamAndPartners`)
 
 Analiza z 2026-12-28 (Chromium, wersja angielska, 8 szerokości od 320 do 1920px). Pliki: `bands/TeamAndPartnersBand.tsx`, `components/OrganizerDetailsCard.tsx`, `configs/organizers.ts`, `tests/team-and-partners-band.spec.ts`. Kroki w kolejności wykonania, każdy osobno:
 
-- [ ] Test wizualny na telefonie: przyklejony nagłówek zasłania Justynę. Ukryć nagłówek i nagrać zrzut od nowa, jak we wzorach
+- [x] Test wizualny na telefonie: przyklejony nagłówek zasłania Justynę. Ukryć nagłówek i nagrać zrzut od nowa, jak we wzorach
 - [ ] Zdjęcia organizatorek: ok. 2,2 MB w AVIF, cztery z pięciu mają ok. 4000×4000px, a wyświetlają się na 100–200px (zapasowe JPG razem ok. 42 MB). Wersje ok. 600×600px we wszystkich formatach i `loading="lazy"`, także dla logotypów
 - [ ] Okrągłe zdjęcia nachodzą na siebie: ok. 18px przy 1025px (z wymiarów siatki: ok. 1025–1077px). Układ, w którym zdjęcia mieszczą się w kolumnach; test e2e, że na siebie nie nachodzą
 - [ ] `alt` zdjęć w przyciskach to techniczne nazwy („malgo”), więc czytnik ekranu czyta imię dwa razy: pusty `alt` i `aria-pressed` na wybranej osobie
@@ -30,6 +31,7 @@ Analiza z 2026-12-28 (Chromium, wersja angielska, 8 szerokości od 320 do 1920px
 - [ ] Podzielić `TeamAndPartnersBand.tsx` (317 linii) i przenieść do `bands/team-and-partners/`: osobno style, konfiguracja logotypów i komponenty. Poprawić ścieżki w `docs/edition-rollover-active.md`
 - [ ] Kolor `#793b3b` wpisany 5 razy w dwóch plikach: zamienić na stałą w `theme`
 - [ ] Test e2e, że kliknięcie osoby zmienia kartę
+- [ ] Sprawdzić, czy band ma testy jednostkowe i czy są w Vitest; jeśli są w `node:test`, przenieść je na Vitest
 
 Nieużywane teksty `teamAndPartners.organizers.monia` zostają w obu językach, decyzja z 2026-12-28.
 
@@ -47,6 +49,7 @@ Analiza z 2026-12-28 (Chromium, wersja angielska, 8 szerokości od 320 do 1920px
 - [ ] Przenieść band do `bands/last-edition/`, linki do osobnej konfiguracji, jeden wspólny komponent dla sklepu i galerii
 - [ ] Podpisy zdjęć składać przez `{{value}}` zamiast sklejania tekstów
 - [ ] Teksty „Plecako-torba”, „Fotki od” i „w relacji wyróżnionej” w `en.tsx` są po polsku. Decyzja (2026-12-28): przetłumaczyć w tym samym, osobnym PR co teksty organizatorek; treść do zatwierdzenia przed wpisaniem
+- [ ] Sprawdzić, czy band ma testy jednostkowe i czy są w Vitest; jeśli są w `node:test`, przenieść je na Vitest
 
 ## Do zrobienia: podstawowe informacje na telefonie (`#coreInfo`)
 
@@ -68,6 +71,7 @@ Kroki w kolejności wykonania, każdy osobno:
 - [ ] Nazwa hali z klucza `welcomeBand.where`, link do biletów z `TICKETS_URL`, adres Google Maps do `configs/contacts.ts`
 - [ ] Jeden wspólny komponent dla czterech bloków „ikona i podpis”
 - [ ] Przenieść plik do `bands/core-info/`
+- [ ] Sprawdzić, czy band ma testy jednostkowe i czy są w Vitest; jeśli są w `node:test`, przenieść je na Vitest
 
 ## Do zrobienia: wyłączone bandy
 
@@ -93,6 +97,7 @@ Pliki: `main-page/workshops/`, `MainPage.tsx` (tytuł na telefonie), `tests/work
 - [ ] AVIF mapy sal nigdy się nie ładuje, bo WebP jest na liście przed nim: zamienić kolejność
 - [ ] Przenieść do `bands/workshops/`, wspólny komponent mapy, sortowanie godzin do `*Utils.ts` z testem jednostkowym
 - [ ] Test wizualny na telefonie
+- [ ] Sprawdzić, czy band ma testy jednostkowe i czy są w Vitest; jeśli są w `node:test`, przenieść je na Vitest
 
 ### Rejs (`#cruise`) i After (`#after`)
 
@@ -105,6 +110,7 @@ Pliki: `bands/CruiseBand.tsx`, `bands/AfterBand.tsx`, `components/carousels/Caro
 - [ ] After przy 320px: slajd z biletami przewija się wewnątrz karty (o 12px), tekst ma się mieścić
 - [ ] Tytuły bandów jako `h2`; w rejsie jedynym nagłówkiem jest „Trasa:”
 - [ ] Ceny (130 zł, 80 zł), godziny i miejsce rejsu przenieść z komponentów do konfiguracji
+- [ ] Sprawdzić, czy bandy mają testy jednostkowe i czy są w Vitest; jeśli są w `node:test`, przenieść je na Vitest
 
 ### Gdzie zjeść (`#food`)
 
@@ -115,6 +121,7 @@ Pliki: `main-page/FoodBand.tsx`, `components/ImageButton.tsx`, `tests/food-band.
 - [ ] „Kawiarnia na hali” i „Bike Cafee” (literówka) wpisane w kodzie: przenieść do tłumaczeń, treść do zatwierdzenia
 - [ ] AVIF logotypów nigdy się nie ładuje, bo WebP jest na liście przed nim: zamienić kolejność
 - [ ] Przenieść do `bands/food/`, podzielić na style, dane i widok; test wizualny na telefonie
+- [ ] Sprawdzić, czy band ma testy jednostkowe i czy są w Vitest; jeśli są w `node:test`, przenieść je na Vitest
 
 ### Plebiscyt (`#goldenPretzel`)
 
@@ -123,9 +130,10 @@ Pliki: `bands/GoldenPretzelBand.tsx`, `tests/golden-pretzel-band.spec.ts`.
 - [ ] Rok w tytule z `FairEdition.upcomingEditionYear` przez `{{year}}` zamiast wpisanego 2026; poprawić `docs/edition-rollover-active.md`
 - [ ] Style z JSX do pliku stylów, kolor `#FFF8E1` do `theme`
 - [ ] Ikony precla, strzałek karuzeli i kawy pobierają się z `api.iconify.design`: trzymać je w projekcie
+- [ ] Sprawdzić, czy band ma testy jednostkowe i czy są w Vitest; jeśli są w `node:test`, przenieść je na Vitest
 
 ## Odłożone na później
 
-- [ ] `TICKETS_URL` wpisany na sztywno w `AfterBand` i `Menu`
+- [x] `TICKETS_URL` wpisany na sztywno w `AfterBand` i `Menu`
 - [ ] Format daty niespójny między pl i en
 - [ ] Stara cena i kod promocyjny: dalsze zmiany później

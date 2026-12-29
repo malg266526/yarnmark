@@ -3,6 +3,11 @@ export type PatternsEditionGroup<TPattern extends { editionYear: number }> = {
   patterns: TPattern[];
 };
 
+export const toChronologicalEditions = <TPattern extends { editionYear: number }>(
+  groups: Map<number, TPattern[]>
+): PatternsEditionGroup<TPattern>[] =>
+  [...groups.entries()].sort(([yearA], [yearB]) => yearA - yearB).map(([year, patterns]) => ({ year, patterns }));
+
 export const groupPatternsByEdition = <TPattern extends { editionYear: number }>(
   patterns: TPattern[]
 ): PatternsEditionGroup<TPattern>[] => {
@@ -12,5 +17,5 @@ export const groupPatternsByEdition = <TPattern extends { editionYear: number }>
     groups.set(pattern.editionYear, [...(groups.get(pattern.editionYear) ?? []), pattern]);
   });
 
-  return [...groups.entries()].sort(([a], [b]) => a - b).map(([year, grouped]) => ({ year, patterns: grouped }));
+  return toChronologicalEditions(groups);
 };

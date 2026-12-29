@@ -98,12 +98,6 @@ export const pl = {
     patternsBand: {
       title: 'Wzory Yarnmarkowe',
       viewOnRavelry: 'Zobacz wzór na Ravelry',
-      slides: {
-        waterAlt: 'woda',
-        wineAlt: 'kieliszek wina',
-        ticketAlt: 'bilet',
-        mapAlt: 'mapa'
-      },
       patterns: {
         naPoleTee: { title: 'Na Pole Tee' },
         atropa: { title: 'Atropa' },
