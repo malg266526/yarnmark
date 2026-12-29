@@ -32,7 +32,7 @@ Do decyzji:
 Kroki w kolejności wykonania, każdy osobno:
 
 - [ ] Test wizualny na telefonie (teraz go nie ma)
-- [ ] Pierwszy link w menu („Co? Gdzie? Jak?”) prowadzi na telefonie do nieistniejącego `#navigation` i nie zamyka menu: kierować do `#coreInfo`, zamykać menu po kliknięciu; test e2e
+- [x] Pierwszy link w menu („Co? Gdzie? Jak?”) prowadzi na telefonie do nieistniejącego `#navigation` i nie zamyka menu: kierować do `#coreInfo`, zamykać menu po kliknięciu; test e2e (na telefonie `href="/home#coreInfo"`, na komputerze bez zmian `#navigation`; `onClick={closeMenu}` jak w pozostałych linkach; test w `tests/menu.spec.ts`)
 - [ ] Czytnik ekranu czyta „tickets” zamiast „Kup”: usunąć `aria-label="tickets"`
 - [x] Wyłączone „Kup” nadal otwiera sklep z klawiatury (`pointer-events: none` blokuje tylko dotyk i mysz): zwykły tekst zamiast linku, gdy sprzedaż jest wyłączona
 - [ ] Nazwa hali z klucza `welcomeBand.where`, link do biletów z `TICKETS_URL`, adres Google Maps do `configs/contacts.ts`

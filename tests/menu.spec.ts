@@ -15,6 +15,21 @@ test('opens the terms from the menu', async ({ page, isMobile }) => {
   await expect(page.getByText('Krakoski Yarnmark regulations')).toBeVisible();
 });
 
+test('sends the first menu link to the core info band and closes the phone menu', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'the core info band replaces the navigation band on phones only');
+
+  await page.goto('/home');
+
+  await page.getByRole('button', { name: 'Menu' }).click();
+  await page.getByRole('link', { name: 'What? Where? How?' }).click();
+
+  await expect(page).toHaveURL(/\/home#coreInfo$/);
+  await expect(page.locator('#coreInfo')).toBeInViewport();
+  await expect
+    .poll(async () => (await page.getByRole('navigation').boundingBox())?.x ?? 0)
+    .toBeGreaterThanOrEqual(page.viewportSize()!.width);
+});
+
 test('checks collapsed menu', async ({ page, isMobile }) => {
   test.skip(isMobile, 'the phone menu has a different layout');
   test.skip(!!process.env.CI, 'fedora vs ubuntu differences');
