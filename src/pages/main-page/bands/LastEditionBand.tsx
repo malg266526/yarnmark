@@ -132,7 +132,7 @@ export const LastEditionBand = ({ id }: LastEditionBandProps) => {
   }
 
   return (
-    <Band.CenteredColumn id={id} color={BackgroundColors.lastEditionBand} padding="sm" gap="lg">
+    <Band.CenteredColumn id={id} color={BackgroundColors.lastEditionBand} padding="xxxl" gap="lg">
       {bandContent}
     </Band.CenteredColumn>
   );

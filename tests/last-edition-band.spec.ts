@@ -31,3 +31,23 @@ test('checks last edition band on phone', async ({ page, isMobile }) => {
 
   await expect(page.locator('#lastEdition')).toHaveScreenshot('last-edition-band-phone.png');
 });
+
+test('keeps the side menu from covering the title on a narrow tablet', async ({ page }) => {
+  await page.setViewportSize({ width: 641, height: 900 });
+
+  await page.goto('/home');
+
+  await page.evaluate(() => document.fonts.ready);
+
+  const band = page.locator('#lastEdition');
+  await band.scrollIntoViewIfNeeded();
+
+  const menuBox = await page.locator('nav').first().boundingBox();
+  const titleBox = await band.locator('h2').boundingBox();
+
+  if (!menuBox || !titleBox) {
+    throw new Error('side menu or band title not found');
+  }
+
+  expect(menuBox.x + menuBox.width).toBeLessThanOrEqual(titleBox.x);
+});
