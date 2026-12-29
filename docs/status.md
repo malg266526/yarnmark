@@ -13,8 +13,8 @@ Analiza z 2026-12-28 (Chromium, wersja angielska, 8 szerokości od 320 do 1920px
 - [ ] Zdjęcie La Gru Gru (`DSC04493.*`) ma 5748×3114px, a wyświetla się najwyżej na 624px szerokości: mniejsze wersje wszystkich trzech formatów, ok. 1600px szerokości
 - [ ] Nazwy wzorów są zwykłym tekstem. Decyzja (2026-12-28): nagłówki `h3`, wygląd bez zmian
 - [ ] Przenieść `PatternsBand.tsx` do `bands/patterns/`, jak bilety i wystawców
-- [ ] Zmienić nazwę `PatternsBandType` na `PatternsBandProps`
-- [ ] Usunąć nieużywane klucze `patternsBand.slides.*` z `pl.tsx` i `en.tsx`
+- [x] Zmienić nazwę `PatternsBandType` na `PatternsBandProps`
+- [x] Usunąć nieużywane klucze `patternsBand.slides.*` z `pl.tsx` i `en.tsx`
 
 ## Do zrobienia: band zespołu i partnerów (`#teamAndPartners`)
 

@@ -15,11 +15,11 @@ import {
   PanelsRow
 } from './patterns/PatternsBand.styled';
 
-type PatternsBandType = {
+type PatternsBandProps = {
   id: string;
 };
 
-export const PatternsBand = ({ id }: PatternsBandType) => {
+export const PatternsBand = ({ id }: PatternsBandProps) => {
   const t = useTypedTranslation();
   const isPhone = usePhone();
   const isTablet = useTablet();

@@ -150,12 +150,6 @@ export const en: TranslationsShape = {
     patternsBand: {
       title: 'Yarnmark Patterns',
       viewOnRavelry: 'See pattern on Ravelry',
-      slides: {
-        waterAlt: 'water',
-        wineAlt: 'glass of wine',
-        ticketAlt: 'ticket',
-        mapAlt: 'map'
-      },
       patterns: {
         naPoleTee: { title: 'Na Pole Tee' },
         atropa: { title: 'Atropa' },
