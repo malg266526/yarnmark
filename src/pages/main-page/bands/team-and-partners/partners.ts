@@ -22,13 +22,15 @@ import rosariosAvif from '@/assets/images/team-and-partners/wool/rosarios.avif';
 export type Partner = {
   name: string;
   logo: PictureType;
+  ratio: number;
   width?: number;
 };
 
 export const PARTNERS: Partner[] = [
-  { name: 'Radio Eska', logo: { fallbackUrl: eskaSvg, sources: [] } },
+  { name: 'Radio Eska', logo: { fallbackUrl: eskaSvg, sources: [] }, ratio: 450 / 155 },
   {
     name: 'LoveKraków',
+    ratio: 3425 / 1400,
     logo: {
       fallbackUrl: loveKrakowPng,
       sources: [
@@ -42,6 +44,7 @@ export const PARTNERS: Partner[] = [
 export const WOOL_PATRONS: Required<Partner>[] = [
   {
     name: 'Laine',
+    ratio: 300 / 168,
     logo: {
       fallbackUrl: lainePng,
       sources: [
@@ -53,6 +56,7 @@ export const WOOL_PATRONS: Required<Partner>[] = [
   },
   {
     name: 'LBA',
+    ratio: 232 / 217,
     logo: {
       fallbackUrl: lbaPng,
       sources: [
@@ -64,6 +68,7 @@ export const WOOL_PATRONS: Required<Partner>[] = [
   },
   {
     name: 'Muud',
+    ratio: 435 / 116,
     logo: {
       fallbackUrl: muudPng,
       sources: [
@@ -75,6 +80,7 @@ export const WOOL_PATRONS: Required<Partner>[] = [
   },
   {
     name: 'Myak',
+    ratio: 500 / 218,
     logo: {
       fallbackUrl: myakWebp,
       sources: [{ type: 'image/avif', url: myakAvif }]
@@ -83,6 +89,7 @@ export const WOOL_PATRONS: Required<Partner>[] = [
   },
   {
     name: 'Rosarios 4',
+    ratio: 512 / 134,
     logo: {
       fallbackUrl: rosariosWebp,
       sources: [{ type: 'image/avif', url: rosariosAvif }]

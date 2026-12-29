@@ -7,23 +7,14 @@ type OrganizerAvatarProps = {
   name: string;
   title: string;
   image: PictureType;
-  imageAlt: string;
   imageSize: number;
   isActive: boolean;
   onClick: () => void;
 };
 
-export const OrganizerAvatar = ({
-  name,
-  title,
-  image,
-  imageAlt,
-  imageSize,
-  isActive,
-  onClick
-}: OrganizerAvatarProps) => (
-  <AvatarButton $active={isActive} onClick={onClick}>
-    <Picture picture={image} alt={imageAlt} width={imageSize} height={imageSize} />
+export const OrganizerAvatar = ({ name, title, image, imageSize, isActive, onClick }: OrganizerAvatarProps) => (
+  <AvatarButton $active={isActive} aria-pressed={isActive} onClick={onClick}>
+    <Picture picture={image} alt="" width={imageSize} height={imageSize} loading="lazy" />
     <NameGroup>
       <Typography $size="md" $weight="bold">
         {name}

@@ -22,9 +22,9 @@ Analiza z 2026-12-28 (Chromium, wersja angielska, 8 szerokości od 320 do 1920px
 Analiza z 2026-12-28 (Chromium, wersja angielska, 8 szerokości od 320 do 1920px). Pliki: `bands/team-and-partners/`, `tests/team-and-partners-band.spec.ts`. Kroki w kolejności wykonania, każdy osobno:
 
 - [x] Test wizualny na telefonie: przyklejony nagłówek zasłania Justynę. Ukryć nagłówek i nagrać zrzut od nowa, jak we wzorach
-- [ ] Zdjęcia organizatorek: ok. 2,2 MB w AVIF, cztery z pięciu mają ok. 4000×4000px, a wyświetlają się na 100–200px (zapasowe JPG razem ok. 42 MB). Wersje ok. 600×600px we wszystkich formatach i `loading="lazy"`, także dla logotypów
+- [x] Zdjęcia organizatorek: ok. 2,2 MB w AVIF, cztery z pięciu mają ok. 4000×4000px, a wyświetlają się na 100–200px (zapasowe JPG razem ok. 42 MB). Wersje ok. 600×600px we wszystkich formatach i `loading="lazy"`, także dla logotypów
 - [ ] Okrągłe zdjęcia nachodzą na siebie: ok. 18px przy 1025px (z wymiarów siatki: ok. 1025–1077px). Układ, w którym zdjęcia mieszczą się w kolumnach; test e2e, że na siebie nie nachodzą
-- [ ] `alt` zdjęć w przyciskach to techniczne nazwy („malgo”), więc czytnik ekranu czyta imię dwa razy: pusty `alt` i `aria-pressed` na wybranej osobie
+- [x] `alt` zdjęć w przyciskach to techniczne nazwy („malgo”), więc czytnik ekranu czyta imię dwa razy: pusty `alt` i `aria-pressed` na wybranej osobie
 - [ ] Tytuły „Patroni medialni” i „Partnerzy włóczkowi” są zwykłym tekstem. Decyzja (2026-12-28): nagłówki `h3`, wygląd bez zmian
 - [ ] Białe tła logotypów (LoveKraków, Laine, La Bien Aimée, Muud) odcinają się od szarego tła bandu. Decyzja (2026-12-28): przezroczyste tła
 - [ ] Tytuły i opisy organizatorek w `en.tsx` są po polsku. Decyzja (2026-12-28): przetłumaczyć na angielski w osobnym, kolejnym PR; treść do zatwierdzenia przed wpisaniem

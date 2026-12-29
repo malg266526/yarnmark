@@ -17,9 +17,15 @@ export const PartnersSection = ({ title, partners }: PartnersSectionProps) => (
       {title}
     </Typography>
     <PartnersLogos>
-      {partners.map(({ name, logo, width }) => (
+      {partners.map(({ name, logo, ratio, width }) => (
         <LogoWrapper key={name} $width={width}>
-          <Picture picture={logo} alt={name} width={width} height={width ? undefined : LOGO_HEIGHT} />
+          <Picture
+            picture={logo}
+            alt={name}
+            width={width ?? Math.round(LOGO_HEIGHT * ratio)}
+            height={width ? Math.round(width / ratio) : LOGO_HEIGHT}
+            loading="lazy"
+          />
         </LogoWrapper>
       ))}
     </PartnersLogos>

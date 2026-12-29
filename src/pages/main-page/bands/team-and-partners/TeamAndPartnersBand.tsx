@@ -42,7 +42,6 @@ export const TeamAndPartnersBand = ({ id }: TeamAndPartnersBandProps) => {
               name={t(`teamAndPartners.organizers.${slug}.name`)}
               title={t(`teamAndPartners.organizers.${slug}.title`)}
               image={ORGANIZER_IMAGES[slug]}
-              imageAlt={slug}
               imageSize={isPhone ? 100 : 150}
               isActive={activeSlug === slug}
               onClick={() => onOrganizerClick(slug)}
