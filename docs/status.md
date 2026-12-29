@@ -9,7 +9,7 @@ Analiza z 2026-12-28 (Chromium, wersja angielska, 8 szerokości od 320 do 1920px
 - [x] Przenieść tło i odstępy z `MainPage` do bandu, z `id` jako propsem, jak u wystawców
 - [x] Boczne menu (76px) zasłania początek tytułu i oba smoki na wąskim tablecie: przy 641px treść zaczyna się na 37px (z wymiarów: ok. 641–719px). Większy odstęp po bokach, jak w pozostałych bandach; test e2e, że menu nie zasłania tytułu
 - [x] Ozdobne obrazki mają `alt="yarnmark_logo"` (dwa razy) i `alt="yarnmark bag"` wpisane w kodzie: pusty `alt`
-- [ ] AVIF torby nigdy się nie ładuje, bo WebP jest na liście przed nim: zamienić kolejność
+- [x] AVIF torby nigdy się nie ładuje, bo WebP jest na liście przed nim: naprawione centralnie w `Picture` przez `sortPictureSources` z `src/utils/pictureSourcesUtils.ts` (test w Vitest), kolejność w torbie też zamieniona
 - [ ] Link do galerii @czarnagrafka zawiera śledzący parametr `fbclid`: usunąć parametr
 - [ ] Tytuły „Yarnmarkowe souveniry” i „Yarnmarkowa Galeria” są zwykłym tekstem. Decyzja (2026-12-28): nagłówki `h3`, wygląd bez zmian
 - [ ] Tekst ankiety `previousEdition.fillTheSurvey` nie jest nigdzie wyświetlany. Decyzja (2026-12-28): tekst zostaje, a w `docs/edition-rollover-archive.md` dopisać, że trzeba go też dodać do bandu

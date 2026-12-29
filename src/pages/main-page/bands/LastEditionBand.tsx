@@ -105,12 +105,12 @@ export const LastEditionBand = ({ id }: LastEditionBandProps) => {
               fallbackUrl: bagUrlPng,
               sources: [
                 {
-                  type: 'image/webp',
-                  url: bagUrlWebp
-                },
-                {
                   type: 'image/avif',
                   url: bagUrlAvif
+                },
+                {
+                  type: 'image/webp',
+                  url: bagUrlWebp
                 }
               ]
             }}

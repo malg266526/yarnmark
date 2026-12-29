@@ -1,8 +1,9 @@
 import { CSSProperties } from 'react';
+import { PictureSource, sortPictureSources } from '@/utils/pictureSourcesUtils';
 
 export type PictureType = {
   fallbackUrl: string;
-  sources?: { type: string; url: string }[];
+  sources?: PictureSource[];
 };
 
 type PictureProps = {
@@ -18,7 +19,7 @@ type PictureProps = {
 
 export const Picture = ({ width, alt, picture, style, height, pictureStyle, className, loading }: PictureProps) => (
   <picture style={pictureStyle} className={className}>
-    {picture.sources?.map(({ type, url }, index) => (
+    {sortPictureSources(picture.sources ?? []).map(({ type, url }, index) => (
       <source key={index} srcSet={url} type={type} />
     ))}
 
