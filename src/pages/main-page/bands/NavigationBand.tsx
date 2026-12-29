@@ -93,7 +93,7 @@ export const NavigationBand = ({ id }: NavigationBandProps) => {
         </NavigationItem>
 
         {BandsToggles.hallMapEnabled && (
-          <NavigationItem as="a" href="/hall" target="_blank" rel="noopener noreferrer">
+          <NavigationItem as="a" href="/hall">
             <Icon $size="xl" $zIndex={0} $src={mapIcon} />
             <Typography $size="sm">{t('hallMap.title')}</Typography>
           </NavigationItem>

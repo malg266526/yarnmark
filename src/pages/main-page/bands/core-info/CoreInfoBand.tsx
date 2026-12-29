@@ -11,7 +11,7 @@ import { Band } from '@/components/bands/Band';
 import mapIcon from '@/assets/figmaIcons/map_icon.svg';
 
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
-import { TICKETS_URL } from '@/configs/contacts';
+import { TICKETS_URL, GOOGLE_MAPS_URL } from '@/configs/contacts';
 import { BandsToggles, TicketsToggles } from '@/configs/toggles';
 import { FairEdition } from '@/configs/fairEditionConfig';
 
@@ -19,7 +19,17 @@ const InfoColumn = styled(FlexColumnLayout)`
   text-align: center;
 `;
 
-const TicketsColumn = styled(FlexColumnLayout)<{ $disabled: boolean }>`
+const BlockColumn = styled(FlexColumnLayout)`
+  color: inherit;
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 2px solid ${TextColors.accent};
+    outline-offset: 2px;
+  }
+`;
+
+const TicketsColumn = styled(BlockColumn)<{ $disabled: boolean }>`
   ${({ $disabled }) =>
     $disabled &&
     css`
@@ -29,9 +39,8 @@ const TicketsColumn = styled(FlexColumnLayout)<{ $disabled: boolean }>`
     `}
 `;
 
-const Link = styled.a`
+const Accent = styled.span`
   color: ${TextColors.accent};
-  text-decoration: none;
 `;
 
 interface CoreInfoBandProps {
@@ -49,47 +58,39 @@ export const CoreInfoBand = ({ id }: CoreInfoBandProps) => {
           <Typography $size="sm">{t('navigationBand.when', { date: FairEdition.upcomingEditionDate })}</Typography>
         </FlexColumnLayout>
 
-        <FlexColumnLayout $gap="xs" $padding="none">
+        <BlockColumn as="a" href={GOOGLE_MAPS_URL} target="_blank" rel="noreferrer" $gap="xs" $padding="none">
           <Icon $size="lg" $zIndex={0} $src={redMapMarkerIconUrl} />
-          <Typography $size="sm">Hala 100-lecia KS Cracovia</Typography>
+          <Typography $size="sm">{t('welcomeBand.where')}</Typography>
           <Typography $size="sm">
-            <Trans
-              i18nKey="location.findUsOnMaps"
-              components={[
-                <Link
-                  key="google_maps"
-                  target="_blank"
-                  href="https://www.google.pl/maps/place/Hala+100-lecia+KS+Cracovia+wraz+z+Centrum+Sportu+Niepe%C5%82nosprawnych/@50.0570728,19.9078517,17z/data=!3m1!4b1!4m6!3m5!1s0x47165bdbabf291a1:0x3a0607d5947b7ef2!8m2!3d50.0570694!4d19.9104266!16s%2Fg%2F11f5t43046?entry=ttu"
-                  rel="noreferrer"
-                />
-              ]}
-            />
+            <Trans i18nKey="location.findUsOnMaps" components={[<Accent key="google_maps" />]} />
           </Typography>
-        </FlexColumnLayout>
+        </BlockColumn>
 
-        <TicketsColumn $gap="xs" $padding="none" $disabled={!TicketsToggles.enabled}>
+        <TicketsColumn
+          as={TicketsToggles.enabled ? 'a' : 'div'}
+          href={TicketsToggles.enabled ? TICKETS_URL : undefined}
+          target={TicketsToggles.enabled ? '_blank' : undefined}
+          rel={TicketsToggles.enabled ? 'noreferrer' : undefined}
+          $gap="xs"
+          $padding="none"
+          $disabled={!TicketsToggles.enabled}
+        >
           <Icon $size="lg" $zIndex={0} $src={blueTicketsIconUrl} />
           <Typography $size="sm">
             <Trans
               i18nKey="tickets.buyTicketsAndWorkshops"
-              components={[
-                TicketsToggles.enabled ? (
-                  <Link key="tickets_url" target="_blank" href={TICKETS_URL} aria-label="tickets" />
-                ) : (
-                  <span key="tickets_url" />
-                )
-              ]}
+              components={[TicketsToggles.enabled ? <Accent key="tickets_url" /> : <span key="tickets_url" />]}
             />
           </Typography>
         </TicketsColumn>
 
         {BandsToggles.hallMapEnabled && (
-          <FlexColumnLayout $gap="xs" $padding="none">
+          <BlockColumn as="a" href="/hall" $gap="xs" $padding="none">
             <Icon $size="lg" $zIndex={0} $src={mapIcon} />
-            <Link href="/hall">
-              <Typography $size="sm">{t('hallMap.title')}</Typography>
-            </Link>
-          </FlexColumnLayout>
+            <Typography $size="sm" $color={TextColors.accent}>
+              {t('hallMap.title')}
+            </Typography>
+          </BlockColumn>
         )}
       </InfoColumn>
     </Band.NarrowColumn>

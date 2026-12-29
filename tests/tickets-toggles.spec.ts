@@ -185,7 +185,7 @@ test('enables tickets link in core info when tickets are enabled', async ({ page
 
   await page.goto('/home');
 
-  await expect(page.getByRole('link', { name: 'tickets', exact: true })).toBeEnabled();
+  await expect(page.locator('#coreInfo').getByRole('link', { name: /Buy tickets/ })).toBeEnabled();
 });
 
 test('shows tickets text without a link in core info when tickets are disabled', async ({
@@ -201,5 +201,5 @@ test('shows tickets text without a link in core info when tickets are disabled',
 
   const band = page.locator('#coreInfo');
   await expect(band.getByText('Buy tickets to the fair and workshops')).toBeVisible();
-  await expect(band.getByRole('link', { name: 'tickets', exact: true })).toHaveCount(0);
+  await expect(band.getByRole('link', { name: /Buy tickets/ })).toHaveCount(0);
 });

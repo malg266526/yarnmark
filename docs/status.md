@@ -25,17 +25,17 @@ Analiza z 2026-12-28 (Chromium, polski i angielski, 4 szerokości od 320 do 640p
 Do decyzji:
 
 - [x] Przy wyłączonej sprzedaży tekst nadal zachęca „Kup bilet na targi lub wybierz opcję z warsztatami”. Decyzja (2026-12-29): tekst zostaje, a cały blok biletów (ikona i tekst) jest wyszarzony, jak w nawigacji na komputerze
-- [ ] „Kup” ma 26×20px, a „Mapa hali” 66×22px: czy klikalne mają być cała ikona i podpis, jak na komputerze (propozycja)?
+- [x] „Kup” ma 26×20px, a „Mapa hali” 66×22px. Decyzja (2026-12-29): klikalne są cała ikona i podpis (lokalizacja, bilety, mapa hali)
 - [ ] Opis dojazdu z bandu lokalizacji nie pokazuje się na telefonie: dodać go czy zostawić sam link do Google Maps?
-- [ ] Mapa hali otwiera się na telefonie w tej samej karcie, a na komputerze w nowej: zostawić tak, jak jest (propozycja)?
+- [x] Mapa hali otwiera się na telefonie w tej samej karcie, a na komputerze w nowej. Decyzja (2026-12-29): wszędzie w tej samej karcie
 
 Kroki w kolejności wykonania, każdy osobno:
 
-- [ ] Test wizualny na telefonie (teraz go nie ma)
+- [x] Test wizualny na telefonie (teraz go nie ma) (`tests/core-info-band.spec.ts`, baseline `core-info-band-phone-mobile-linux.png` nagrany; drugi przebieg bez odświeżania)
 - [x] Pierwszy link w menu („Co? Gdzie? Jak?”) prowadzi na telefonie do nieistniejącego `#navigation` i nie zamyka menu: kierować do `#coreInfo`, zamykać menu po kliknięciu; test e2e (na telefonie `href="/home#coreInfo"`, na komputerze bez zmian `#navigation`; `onClick={closeMenu}` jak w pozostałych linkach; test w `tests/menu.spec.ts`)
-- [ ] Czytnik ekranu czyta „tickets” zamiast „Kup”: usunąć `aria-label="tickets"`
+- [x] Czytnik ekranu czyta „tickets” zamiast „Kup”: usunąć `aria-label="tickets"` (usunięte w `bands/core-info/CoreInfoBand.tsx`; czytnik czyta teraz tekst linku; test w `tests/tickets-toggles.spec.ts` dopasowany do nowej nazwy „Buy”)
 - [x] Wyłączone „Kup” nadal otwiera sklep z klawiatury (`pointer-events: none` blokuje tylko dotyk i mysz): zwykły tekst zamiast linku, gdy sprzedaż jest wyłączona
-- [ ] Nazwa hali z klucza `welcomeBand.where`, link do biletów z `TICKETS_URL`, adres Google Maps do `configs/contacts.ts`
+- [x] Nazwa hali z klucza `welcomeBand.where`, link do biletów z `TICKETS_URL`, adres Google Maps do `configs/contacts.ts` (`t('welcomeBand.where')` w `bands/core-info/CoreInfoBand.tsx`, wartość klucza bez zmian; `GOOGLE_MAPS_URL` przeniesiony do `configs/contacts.ts`; link biletów już korzystał z `TICKETS_URL`)
 - [ ] Jeden wspólny komponent dla czterech bloków „ikona i podpis”
 - [x] Przenieść plik do `bands/core-info/` (`src/pages/main-page/bands/core-info/CoreInfoBand.tsx`; pusty katalog `main-page/mobile/` usunięty; import w `MainPage.tsx` zaktualizowany; screeny bez zmian)
 - [ ] Sprawdzić, czy band ma testy jednostkowe i czy są w Vitest; jeśli są w `node:test`, przenieść je na Vitest
