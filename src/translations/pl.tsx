@@ -894,6 +894,11 @@ export const pl = {
         accepted: 'zaakceptowane'
       }
     },
+    carousel: {
+      previousSlide: 'Poprzedni slajd',
+      nextSlide: 'Następny slajd',
+      slide: 'Slajd {{number}} z {{total}}'
+    },
     foodBand: {
       whereToEat: 'Gdzie zjeść?',
       bezogrodek: {

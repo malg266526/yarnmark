@@ -13,6 +13,7 @@ import { Icon as IconifyIcon } from '@iconify/react';
 import skeinIconSrc from '@/assets/images/yarnmark/skein3.svg';
 import { Spacing } from '@/styles/spacings';
 import { ScreenSize } from '@/styles/screeen-size';
+import { useTypedTranslation } from '@/translations/useTypedTranslation';
 
 type VisibleIndex = {
   index: number;
@@ -42,8 +43,11 @@ const Footer = styled.div`
   flex: 1 0;
 `;
 
-const ClickElement = styled.div<{ $side: 'left' | 'right'; $visible?: boolean }>`
+const ClickElement = styled.button<{ $side: 'left' | 'right'; $visible?: boolean }>`
   position: absolute;
+  border: none;
+  background: transparent;
+  padding: 0;
   ${({ $side }) =>
     $side === 'left'
       ? css`
@@ -64,6 +68,16 @@ const ClickElement = styled.div<{ $side: 'left' | 'right'; $visible?: boolean }>
   pointer-events: ${({ $visible }) => ($visible ? 'auto' : 'none')};
   cursor: pointer;
   transition: all 150ms ease-in-out;
+
+  &:focus-visible {
+    outline: none;
+    opacity: 1;
+
+    > svg {
+      outline: 2px solid black;
+      border-radius: 4px;
+    }
+  }
 `;
 
 const ItemBackground = styled.picture<{ $background?: string; $variant?: 'covering' | 'bottom' }>`
@@ -128,7 +142,9 @@ interface IndicatorRootProps {
   color: IndicatorColor;
 }
 
-const IndicatorRoot = styled.div<{ $active?: boolean; $color: IndicatorColor }>`
+const IndicatorRoot = styled.button<{ $active?: boolean; $color: IndicatorColor }>`
+  border: none;
+  background: transparent;
   cursor: pointer;
   padding: 12px;
   width: ${INACTIVE_INDICATOR_SIZE}px;
@@ -142,6 +158,11 @@ const IndicatorRoot = styled.div<{ $active?: boolean; $color: IndicatorColor }>`
   ${({ $color }) => css`
     filter: ${colorToFilter[$color]};
   `};
+
+  &:focus-visible {
+    outline: 2px solid black;
+    border-radius: 50%;
+  }
 
   &:before {
     position: absolute;
@@ -167,17 +188,16 @@ const IndicatorRoot = styled.div<{ $active?: boolean; $color: IndicatorColor }>`
         opacity: 0;
       }
 
-      background: transparent;
-      border-color: transparent;
-
       &:before {
         opacity: 1;
       }
     `};
 `;
 
-const Indicator = ({ active, color, ...rest }: IndicatorRootProps & { className?: string; onClick?: () => void }) => (
-  <IndicatorRoot $active={active} $color={color} {...rest}>
+type IndicatorProps = IndicatorRootProps & { className?: string; onClick?: () => void; 'aria-label': string };
+
+const Indicator = ({ active, color, ...rest }: IndicatorProps) => (
+  <IndicatorRoot type="button" aria-current={active} $active={active} $color={color} {...rest}>
     <IndicatorBall />
   </IndicatorRoot>
 );
@@ -413,6 +433,7 @@ const MINIMUM_MOUSE_MOVE_TO_TRIGGER_CHANGE = 100;
 // TODO add linked variant
 export const Carouselge = Object.assign(
   styled(({ onChange, indicators, selectedIndex, children, width, height, ...rest }: CarouselgeProps) => {
+    const t = useTypedTranslation();
     const childrenCount = useMemo(() => React.Children.count(children), [children]);
     const childrenWrapperRef = useRef<HTMLDivElement>(null);
     const sizeRef = useRef({ width: 0, height: 0, left: 0, top: 0 });
@@ -438,7 +459,6 @@ export const Carouselge = Object.assign(
     const mouseDownDataRef = useRef<{ x: number; y: number } | undefined>(undefined);
     const areCardBeingDragged = useMemo(() => xDragPercentage !== 0, [xDragPercentage]);
     const transitionTime = useMemo(() => (areCardBeingDragged ? 'none' : 150), [areCardBeingDragged]);
-    console.info('xDragPercentage', xDragPercentage);
 
     const isIndexValid = useCallback((index: number) => index <= childrenCount - 1 && index > -1, [childrenCount]);
 
@@ -509,6 +529,9 @@ export const Carouselge = Object.assign(
         <ItemDataContext value={{ getStyle, activeIndex: selectedIndex }}>
           <OuterWrapper>
             <ClickElement
+              type="button"
+              disabled={!isIndexValid(selectedIndex - 1)}
+              aria-label={t('carousel.previousSlide')}
               $side="left"
               $visible={isIndexValid(selectedIndex - 1)}
               onClick={(e) => {
@@ -521,6 +544,9 @@ export const Carouselge = Object.assign(
               <IconifyIcon icon="mdi:arrow-left" width="50" />
             </ClickElement>
             <ClickElement
+              type="button"
+              disabled={!isIndexValid(selectedIndex + 1)}
+              aria-label={t('carousel.nextSlide')}
               $side="right"
               $visible={isIndexValid(selectedIndex + 1)}
               onClick={(e) => {
@@ -544,6 +570,7 @@ export const Carouselge = Object.assign(
               .map((value, index) => (
                 <Indicator
                   onClick={() => onChange(index)}
+                  aria-label={t('carousel.slide', { number: index + 1, total: childrenCount })}
                   color={indicators}
                   key={index}
                   active={index === selectedIndex}

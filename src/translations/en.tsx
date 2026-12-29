@@ -896,6 +896,11 @@ export const en: TranslationsShape = {
         accepted: 'accepted'
       }
     },
+    carousel: {
+      previousSlide: 'Previous slide',
+      nextSlide: 'Next slide',
+      slide: 'Slide {{number}} of {{total}}'
+    },
     foodBand: {
       whereToEat: 'Where to eat?',
       bezogrodek: {

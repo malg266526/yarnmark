@@ -33,8 +33,8 @@ Pliki: `main-page/workshops/`, `MainPage.tsx` (tytuł na telefonie), `tests/work
 Pliki: `bands/CruiseBand.tsx`, `bands/AfterBand.tsx`, `components/carousels/Carouselge.tsx`, `components/CruiseMap.tsx`, `components/AfterPartySection.tsx`. Wspólna karuzela, więc robić razem.
 
 - [x] Testy wizualne obu bandów (teraz ich nie ma) (`tests/cruise-band.spec.ts`, `tests/after-band.spec.ts`, pierwszy slajd)
-- [ ] Karuzela: strzałki i kropki mają działać z klawiatury
-- [ ] Karuzela: usunąć `console.info`, który wypisuje się przy każdym renderze
+- [x] Karuzela: strzałki i kropki mają działać z klawiatury
+- [x] Karuzela: usunąć `console.info`, który wypisuje się przy każdym renderze
 - [ ] Zdjęcia After: ok. 5,2 MB w AVIF, sam `entry-ticket` 2,9 MB. Mniejsze wersje i `loading="lazy"`
 - [ ] After przy 320px: slajd z biletami przewija się wewnątrz karty (o 12px), tekst ma się mieścić
 - [ ] Tytuły bandów jako `h2`; w rejsie jedynym nagłówkiem jest „Trasa:”
