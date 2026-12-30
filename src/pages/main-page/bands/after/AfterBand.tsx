@@ -1,11 +1,11 @@
 import { FlexColumnLayout } from '@/components/FlexColumnLayout';
 import { Trans } from 'react-i18next';
-import { AfterPartySection } from '@/components/AfterPartySection';
+import { AfterPartySection } from './AfterPartySection';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
 import { Typography } from '@/components/Typography';
 import { usePhone } from '@/hooks/usePhone';
 import { Link } from '@/components/Link';
-import { LinkWrapper } from '../common.styled';
+import { LinkWrapper } from '../../common.styled';
 import tapsJpgSrc from '@/assets/images/after/taps_wide.jpg';
 import tapsAvifSrc from '@/assets/images/after/taps_wide.avif';
 import tapsWebpSrc from '@/assets/images/after/taps_wide.webp';
@@ -24,10 +24,11 @@ import raveWebpSrc from '@/assets/images/after/rave2.webp';
 import { TICKETS_URL } from '@/configs/contacts';
 import { TicketsToggles } from '@/configs/toggles';
 import styled from 'styled-components';
-import { CarouselBand } from './carousel-band/CarouselBand';
-import { CarouselBandSlide } from './carousel-band/CarouselBandSlide';
-import { CarouselBandTitle } from './carousel-band/CarouselBandTitle';
-import { BandImage } from './carousel-band/bandImage';
+import { CarouselBand } from '../carousel-band/CarouselBand';
+import { CarouselBandSlide } from '../carousel-band/CarouselBandSlide';
+import { CarouselBandTitle } from '../carousel-band/CarouselBandTitle';
+import { BandImage } from '../carousel-band/bandImage';
+import { AfterParty } from './afterData';
 
 type CruiseBandType = {
   id: string;
@@ -93,7 +94,7 @@ export const AfterBand = ({ id }: CruiseBandType) => {
           <FlexColumnLayout $gap={ticketGap} $padding="none" $align="flex-start">
             <CarouselBandTitle>{t('cashmereTicketsBand.map.price')}:</CarouselBandTitle>
             <Typography $size="md" $weight="bold">
-              80 zł
+              {t('tickets.priceAmount', { price: AfterParty.ticketPrice })}
             </Typography>
             <Typography $size={ticketTextSize}>
               <Trans i18nKey="after.priceIncluded" />
