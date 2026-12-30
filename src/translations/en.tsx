@@ -896,6 +896,11 @@ export const en: TranslationsShape = {
         accepted: 'accepted'
       }
     },
+    languageSwitcher: {
+      choose: 'Choose language',
+      pl: 'Polski',
+      en: 'English'
+    },
     carousel: {
       previousSlide: 'Previous slide',
       nextSlide: 'Next slide',

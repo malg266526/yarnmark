@@ -19,15 +19,15 @@ Każda nowa lub zmieniona nazwa (`aria-label`, `alt`, komunikat) wymaga zatwierd
   - linki na ukrytych slajdach karuzeli w rejsie i After (`src/components/carousels/Carouselge.tsx`),
   - przycisk zamykania w zamkniętym menu na telefonie (`src/components/header/Menu.tsx`),
   - z kodu: flagi w zwiniętym przełączniku języka (`src/components/LanguageSwitcher.tsx:41`, ukryte tylko przez `max-height: 0`).
-- [ ] **Przełącznik języka otwiera się tylko myszą** (`LanguageSwitcher.tsx:97`, klikalny `div`).
+- [x] **Przełącznik języka otwiera się tylko myszą** (`LanguageSwitcher.tsx:97`, klikalny `div`).
 - [x] **`<html lang="en">` nigdy się nie zmienia** (`index.html:2`): po polsku czytnik ekranu czyta tekst z angielską wymową.
 
 ## Średni priorytet – czytnik ekranu i czytelność
 
 ### Nazwy kontrolek
 
-- [ ] Techniczne nazwy wpisane w kodzie: `change_language_to_pl` / `en` (`LanguageSwitcher.tsx:111`, `:114`), `applicationFormPage` (`ForVendorsPage.tsx:77`), `applicationForm` (`VendorStatutePage.tsx:110`), `WorkshopModal` (`WorkshopModal.tsx:85`)
-- [ ] Nazwy tylko po angielsku, poza tłumaczeniami: `prev button` / `next button` (`Dots.tsx:30`, `:38`), `go back` / `go next` (`MultiCarousel.tsx:140`, `:162`), `open tickets page` (`WorkshopModal.tsx:169`), `open workshops tickets` (`RibbonCard.tsx:52`, `MobileRibbonCard.tsx:160`)
+- [ ] Techniczne nazwy wpisane w kodzie: `change_language_to_pl` / `en` (`LanguageSwitcher.tsx:111`, `:114`), `applicationFormPage` (`ForVendorsPage.tsx:77`), `applicationForm` (`VendorStatutePage.tsx:110`), `WorkshopModal` (`WorkshopModal.tsx:85`). Flagi języka zrobione (2026-12-30), reszta otwarta
+- [x] Nazwy tylko po angielsku, poza tłumaczeniami: `prev button` / `next button` (`Dots.tsx:30`, `:38`), `go back` / `go next` (`MultiCarousel.tsx:140`, `:162`), `open tickets page` (`WorkshopModal.tsx:169`), `open workshops tickets` (`RibbonCard.tsx:52`, `MobileRibbonCard.tsx:160`)
 - [ ] Przycisk zamykania menu na telefonie nie ma nazwy (`Menu.tsx`, sam `Icon`)
 - [ ] Pole „Dodatkowe informacje” nie ma etykiety, tylko `placeholder` (`WorkshopFormAdditionalInfoSection.tsx:21`)
 - [ ] Przycisk „Menu” na telefonie nie mówi, czy menu jest otwarte: brak `aria-expanded` (`Header.tsx:72`)
@@ -55,7 +55,7 @@ Każda nowa lub zmieniona nazwa (`aria-label`, `alt`, komunikat) wymaga zatwierd
 - [ ] `/hall` i `/info-for-vendors` nie mają `h1`; `/vendor/statute` przeskakuje z `h1` na `h3`
 - [ ] Powtórzone `id`: `info-section` ×13 na telefonie (`MobileRibbonCard.tsx:125`), `hall` ×2 (`ForVendorsPage.tsx:100`, `Hall.tsx:73`), `accordion_header` i `accordion_body` (`Accordion.tsx:72`, `:83`)
 - [ ] `prefers-reduced-motion` obejmuje tylko płynne przewijanie (`reboot.ts:10`), nie animacje i przejścia
-- [ ] Małe obszary kliknięcia (poniżej 24px): link „Bielany - Kazimierz” w rejsie (15px wysokości), „link” w regulaminie wystawcy (23×16), linki w formularzu wystawcy (12–16px), boczne menu na telefonie (20px szerokości)
+- [x] Małe obszary kliknięcia (poniżej 24px): link „Bielany - Kazimierz” w rejsie (15px wysokości), „link” w regulaminie wystawcy (23×16), linki w formularzu wystawcy (12–16px), boczne menu na telefonie (20px szerokości)
 
 ## Już w porządku
 

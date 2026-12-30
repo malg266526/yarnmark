@@ -280,6 +280,7 @@ export const ActionsSpacer = styled.span`
 
 export const InlineLink = styled.a`
   color: ${TextColors.accent};
+  padding-block: 4px;
 `;
 
 export const HintEmphasis = styled.span`

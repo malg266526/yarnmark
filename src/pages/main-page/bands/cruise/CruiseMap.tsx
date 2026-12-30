@@ -1,8 +1,15 @@
+import styled from 'styled-components';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
 import { FlexColumnLayout } from '@/components/FlexColumnLayout';
 import { Typography } from '@/components/Typography';
 import { Cruise } from './cruiseData';
 import { CarouselBandTitle } from '../carousel-band/CarouselBandTitle';
+
+const RouteLink = styled.a`
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+`;
 
 export const CruiseMap = () => {
   const t = useTypedTranslation();
@@ -25,9 +32,9 @@ export const CruiseMap = () => {
 
       <FlexColumnLayout $gap="sm" $padding="none" $align="flex-start">
         <CarouselBandTitle as="h2">{t('cashmereTicketsBand.map.route')}</CarouselBandTitle>
-        <a href="https://rejsy.krakow.pl/bielany-i-kazimierz/" target="_blank" rel="noreferrer">
+        <RouteLink href="https://rejsy.krakow.pl/bielany-i-kazimierz/" target="_blank" rel="noreferrer">
           Bielany - Kazimierz
-        </a>
+        </RouteLink>
       </FlexColumnLayout>
     </FlexColumnLayout>
   );

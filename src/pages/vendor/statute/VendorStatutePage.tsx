@@ -15,6 +15,7 @@ import { Trans } from 'react-i18next';
 const Link = styled.a`
   color: ${TextColors.accent};
   text-decoration: none;
+  padding: 4px 1px;
 `;
 
 const StatuteStack = styled.div`

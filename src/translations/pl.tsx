@@ -894,6 +894,11 @@ export const pl = {
         accepted: 'zaakceptowane'
       }
     },
+    languageSwitcher: {
+      choose: 'Wybierz język',
+      pl: 'Polski',
+      en: 'English'
+    },
     carousel: {
       previousSlide: 'Poprzedni slajd',
       nextSlide: 'Następny slajd',

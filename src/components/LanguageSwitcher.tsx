@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { useTypedTranslation } from '@/translations/useTypedTranslation';
 import styled, { css } from 'styled-components';
 import { KeyboardEvent, useId, useRef } from 'react';
 import { Spacing } from '@/styles/spacings';
@@ -92,6 +93,7 @@ export const LanguageSwitcher = ({ isOpen }: LanguageSwitcherProps) => {
   const isPhone = usePhone();
 
   const [, i18n] = useTranslation('common');
+  const t = useTypedTranslation();
 
   const { language, changeLanguage } = i18n;
 
@@ -127,6 +129,7 @@ export const LanguageSwitcher = ({ isOpen }: LanguageSwitcherProps) => {
       <CurrentLanguageRow
         ref={toggleRef}
         type="button"
+        aria-label={t('languageSwitcher.choose')}
         aria-expanded={isLanguageSwitchOpen}
         aria-controls={flagsId}
         onClick={toggleLanguageSwitch}
@@ -147,14 +150,14 @@ export const LanguageSwitcher = ({ isOpen }: LanguageSwitcherProps) => {
       <Flags id={flagsId} $isOpen={isLanguageSwitchOpen} inert={!isLanguageSwitchOpen}>
         <FlagButton
           onClick={() => onChangeLanguageClicked('pl')}
-          aria-label="change_language_to_pl"
+          aria-label={t('languageSwitcher.pl')}
           aria-current={language === 'pl'}
         >
           <Icon $size={flagIconSize} $src={polandIcon} />
         </FlagButton>
         <FlagButton
           onClick={() => onChangeLanguageClicked('en')}
-          aria-label="change_language_to_en"
+          aria-label={t('languageSwitcher.en')}
           aria-current={language === 'en'}
         >
           <Icon $size={flagIconSize} $src={greatBritainIcon} />
