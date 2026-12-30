@@ -5,7 +5,7 @@ test('links buy ticket to the ticket shop when tickets are enabled', async ({ pa
 
   await page.goto('/home');
 
-  await expect(page.getByRole('link', { name: 'Buy a ticket', exact: true })).toHaveAttribute(
+  await expect(page.locator('#tickets').getByRole('link', { name: 'Buy a ticket', exact: true })).toHaveAttribute(
     'href',
     'https://wloczykijki.pl/pl/c/Krakoski-Yarnmark-bilety/357'
   );
@@ -25,7 +25,10 @@ test('keeps buy ticket straight when it was already clicked', async ({ page, set
 
   await page.goto('/home');
 
-  await expect(page.getByRole('link', { name: 'Buy a ticket', exact: true })).toHaveCSS('transform', 'none');
+  await expect(page.locator('#tickets').getByRole('link', { name: 'Buy a ticket', exact: true })).toHaveCSS(
+    'transform',
+    'none'
+  );
 });
 
 test('shows ticket price when tickets are enabled', async ({ page, setToggles }) => {
@@ -185,15 +188,23 @@ test('enables tickets link in core info when tickets are enabled', async ({ page
 
   await page.goto('/home');
 
-  await expect(page.getByRole('link', { name: 'tickets', exact: true })).toBeEnabled();
+  const link = page.locator('#coreInfo').getByRole('link', { name: /Buy tickets/ });
+  await expect(link).toHaveAttribute('href', 'https://wloczykijki.pl/pl/c/Krakoski-Yarnmark-bilety/357');
+  await expect(link).toHaveAttribute('target', '_blank');
 });
 
-test('disables tickets link in core info when tickets are disabled', async ({ page, isMobile, setToggles }) => {
+test('shows tickets text without a link in core info when tickets are disabled', async ({
+  page,
+  isMobile,
+  setToggles
+}) => {
   test.skip(!isMobile, 'the core info band is rendered on phones only');
 
   await setToggles({ tickets: { enabled: false } });
 
   await page.goto('/home');
 
-  await expect(page.getByRole('link', { name: 'tickets', exact: true })).toBeDisabled();
+  const band = page.locator('#coreInfo');
+  await expect(band.getByText('Buy tickets to the fair and workshops')).toBeVisible();
+  await expect(band.getByRole('link', { name: /Buy tickets/ })).toHaveCount(0);
 });

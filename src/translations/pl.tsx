@@ -35,7 +35,7 @@ export const pl = {
       paragraph3: 'Głosowanie trwa do godz. 15:00, a zwycięzcę wyłaniamy o godz. 16:00.'
     },
     tickets: {
-      buyTicketsAndWorkshops: '<0>Kup</0> bilet na targi lub wybierz opcję z warsztatami',
+      buyTicketsAndWorkshops: '<0>Kup</0> bilety na targi i warsztaty',
       cruiseTicketHere: 'Bilet na dziergostatek znajdziesz <0>tu</0>',
       buyTicket: 'Kup bilet',
       clickHere: 'Kliknij tu',
@@ -894,24 +894,17 @@ export const pl = {
         accepted: 'zaakceptowane'
       }
     },
+    carousel: {
+      previousSlide: 'Poprzedni slajd',
+      nextSlide: 'Następny slajd',
+      slide: 'Slajd {{number}} z {{total}}'
+    },
     foodBand: {
       whereToEat: 'Gdzie zjeść?',
-      lookHere: 'Zobacz tutaj',
-      checkMenu: 'Zobacz menu tutaj',
       bezogrodek: {
         description: 'Foodtruck park',
         discount:
           'W dniu wydarzenia, za okazaniem Yarnmarkowej opaski, otrzymujecie <strong>20%</strong> zniżki na bar oraz <strong>10%</strong> na wybrane foodtrucki.'
-      },
-      bistroblonia: {
-        description: 'Todo',
-        discount:
-          'W dniu wydarzenia zniżka dla osób z bransoletką Yarnmarku Wełny: <strong>-15%</strong> na wszystkie dania z karty.'
-      },
-      grandeAppetito: {
-        description: 'Kuchnia włoska',
-        discount:
-          'W dniu wydarzenia zniżka dla osób z bransoletką Yarnmarku Wełny: <strong>-10%</strong> na zamówienie.'
       },
       coffeehouse: {
         title: 'Kawiarnia na hali',

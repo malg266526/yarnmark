@@ -218,7 +218,12 @@ export const Menu = ({ isVisible, closeMenu }: UpgradedMenuProps) => {
       </Section>
 
       <Section $isOpen={isMenuExpanded} id="links_section">
-        <MenuItem href="/home#navigation" $isOpen={isMenuExpanded} aria-label={t('menu.whatAndWhere')}>
+        <MenuItem
+          href={isPhone ? '/home#coreInfo' : '/home#navigation'}
+          $isOpen={isMenuExpanded}
+          aria-label={t('menu.whatAndWhere')}
+          onClick={closeMenu}
+        >
           <Icon $size="sm" $zIndex={0} $src={infoIcon} />
           {isMenuExpanded && <Typography $size="sm"> {t('menu.whatAndWhere')}</Typography>}
         </MenuItem>
