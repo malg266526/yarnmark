@@ -15,12 +15,12 @@ Każda nowa lub zmieniona nazwa (`aria-label`, `alt`, komunikat) wymaga zatwierd
 - [ ] **Brak widocznego fokusu na wspólnym `Button`** (`src/components/Button.tsx:8`, `:14`): `all: unset` kasuje obwódkę. Potwierdzone na flagach języka, przycisku „Menu” i rozwijaniu bocznego menu. Dotyczy też `CtaButton`. Poprawka w jednym miejscu: `:focus-visible` w obu.
 - [ ] **Karty warsztatów to klikalne `div`** (`workshops/cards/RibbonCard.tsx:33`, `MobileRibbonCard.tsx:88`): nie da się otworzyć opisu z klawiatury.
 - [ ] **Wybór lokalu w „Gdzie zjeść” to `div`** (`src/components/ImageButton.tsx:43`): jak wyżej.
-- [ ] **Niewidoczne elementy dostają fokus:**
+- [x] **Niewidoczne elementy dostają fokus:**
   - linki na ukrytych slajdach karuzeli w rejsie i After (`src/components/carousels/Carouselge.tsx`),
   - przycisk zamykania w zamkniętym menu na telefonie (`src/components/header/Menu.tsx`),
   - z kodu: flagi w zwiniętym przełączniku języka (`src/components/LanguageSwitcher.tsx:41`, ukryte tylko przez `max-height: 0`).
 - [ ] **Przełącznik języka otwiera się tylko myszą** (`LanguageSwitcher.tsx:97`, klikalny `div`).
-- [ ] **`<html lang="en">` nigdy się nie zmienia** (`index.html:2`): po polsku czytnik ekranu czyta tekst z angielską wymową.
+- [x] **`<html lang="en">` nigdy się nie zmienia** (`index.html:2`): po polsku czytnik ekranu czyta tekst z angielską wymową.
 
 ## Średni priorytet – czytnik ekranu i czytelność
 

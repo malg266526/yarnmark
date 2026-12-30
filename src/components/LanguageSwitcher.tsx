@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
+import { KeyboardEvent, useId, useRef } from 'react';
 import { Spacing } from '@/styles/spacings';
 import polandIcon from '@/assets/figmaIcons/poland_round_icon.svg';
 import greatBritainIcon from '@/assets/figmaIcons/great_britain_round_icon.svg';
@@ -18,7 +19,16 @@ const Root = styled.div`
   gap: ${Spacing.xs};
 `;
 
-const CurrentLanguageRow = styled.div<{ $justify?: 'center' | 'space-between' }>`
+const focusStyle = css`
+  &:focus-visible {
+    outline: 2px solid ${BackgroundColors.green.medium};
+    outline-offset: -2px;
+  }
+`;
+
+const CurrentLanguageRow = styled.button<{ $justify?: 'center' | 'space-between' }>`
+  border: none;
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: ${({ $justify }) => $justify || 'space-between'};
@@ -28,6 +38,12 @@ const CurrentLanguageRow = styled.div<{ $justify?: 'center' | 'space-between' }>
   @media (max-width: ${ScreenSize.phone}) {
     gap: ${Spacing.xs};
   }
+
+  ${focusStyle}
+`;
+
+const FlagButton = styled(Button)`
+  ${focusStyle}
 `;
 
 const ChevronIcon = styled(Icon)`
@@ -83,18 +99,39 @@ export const LanguageSwitcher = ({ isOpen }: LanguageSwitcherProps) => {
 
   const [isLanguageSwitchOpen, toggleLanguageSwitch, closeSwitch] = useToggle();
 
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const flagsId = useId();
+
+  const closeAndRestoreFocus = () => {
+    closeSwitch();
+    toggleRef.current?.focus();
+  };
+
+  const onKeyDown = (event: KeyboardEvent) => {
+    if (event.key === 'Escape' && isLanguageSwitchOpen) {
+      closeAndRestoreFocus();
+    }
+  };
+
   const onChangeLanguageClicked = (language: LanguageOption) => {
     changeLanguage(language);
     localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
-    closeSwitch();
+    closeAndRestoreFocus();
   };
 
   const flagIconSize = isPhone ? 'lg' : 'sm';
   const chevronIconSize = isPhone ? 'sm' : '18px';
 
   return (
-    <Root>
-      <CurrentLanguageRow onClick={toggleLanguageSwitch} $justify={isOpen ? 'space-between' : 'center'}>
+    <Root onKeyDown={onKeyDown}>
+      <CurrentLanguageRow
+        ref={toggleRef}
+        type="button"
+        aria-expanded={isLanguageSwitchOpen}
+        aria-controls={flagsId}
+        onClick={toggleLanguageSwitch}
+        $justify={isOpen ? 'space-between' : 'center'}
+      >
         <Icon $size={flagIconSize} $zIndex={0} $src={flagSrc} />
 
         {isOpen && (
@@ -107,13 +144,21 @@ export const LanguageSwitcher = ({ isOpen }: LanguageSwitcherProps) => {
         )}
       </CurrentLanguageRow>
 
-      <Flags $isOpen={isLanguageSwitchOpen}>
-        <Button onClick={() => onChangeLanguageClicked('pl')} aria-label="change_language_to_pl">
+      <Flags id={flagsId} $isOpen={isLanguageSwitchOpen} inert={!isLanguageSwitchOpen}>
+        <FlagButton
+          onClick={() => onChangeLanguageClicked('pl')}
+          aria-label="change_language_to_pl"
+          aria-current={language === 'pl'}
+        >
           <Icon $size={flagIconSize} $src={polandIcon} />
-        </Button>
-        <Button onClick={() => onChangeLanguageClicked('en')} aria-label="change_language_to_en">
+        </FlagButton>
+        <FlagButton
+          onClick={() => onChangeLanguageClicked('en')}
+          aria-label="change_language_to_en"
+          aria-current={language === 'en'}
+        >
           <Icon $size={flagIconSize} $src={greatBritainIcon} />
-        </Button>
+        </FlagButton>
       </Flags>
     </Root>
   );

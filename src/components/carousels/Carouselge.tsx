@@ -340,7 +340,7 @@ const Item = (props: { children?: React.ReactNode }) => {
     }
   }, [index, ref, getStyle, withinDisplayRange]);
 
-  return <ItemRoot ref={ref} {...props} />;
+  return <ItemRoot ref={ref} inert={index !== activeIndex} {...props} />;
 };
 
 const Z_INDEX_CHANGE_ON_DRAG_PERCENTAGE = 0.5;

@@ -186,7 +186,7 @@ export const Menu = ({ isVisible, closeMenu }: UpgradedMenuProps) => {
   const isMenuExpanded = isOpen || isPhone;
 
   return (
-    <RootLayout $isVisible={isVisible} $isOpen={isMenuExpanded} id="menu_root">
+    <RootLayout $isVisible={isVisible} $isOpen={isMenuExpanded} inert={!isVisible} id="menu_root">
       <Section $isOpen={isMenuExpanded}>
         {isPhone ? (
           <Button onClick={closeMenu}>

@@ -9,6 +9,10 @@ import { LANGUAGE_STORAGE_KEY, resolveInitialLanguage } from './translations/lan
 
 const defaultLanguage = resolveInitialLanguage(localStorage.getItem(LANGUAGE_STORAGE_KEY), navigator.language);
 
+i18next.on('languageChanged', (language) => {
+  document.documentElement.lang = language;
+});
+
 i18next.init({
   interpolation: { escapeValue: false }, // React already does escaping
   lng: defaultLanguage,
