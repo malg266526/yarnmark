@@ -26,7 +26,7 @@ Każda nowa lub zmieniona nazwa (`aria-label`, `alt`, komunikat) wymaga zatwierd
 
 ### Nazwy kontrolek
 
-- [ ] Techniczne nazwy wpisane w kodzie: `change_language_to_pl` / `en` (`LanguageSwitcher.tsx:111`, `:114`), `applicationFormPage` (`ForVendorsPage.tsx:77`), `applicationForm` (`VendorStatutePage.tsx:110`), `WorkshopModal` (`WorkshopModal.tsx:85`). Flagi języka zrobione (2026-12-30), reszta otwarta
+- [x] Techniczne nazwy wpisane w kodzie: `change_language_to_pl` / `en` (`LanguageSwitcher.tsx:111`, `:114`), `applicationFormPage` (`ForVendorsPage.tsx:77`), `applicationForm` (`VendorStatutePage.tsx:110`), `WorkshopModal` (`WorkshopModal.tsx:85`)
 - [x] Nazwy tylko po angielsku, poza tłumaczeniami: `prev button` / `next button` (`Dots.tsx:30`, `:38`), `go back` / `go next` (`MultiCarousel.tsx:140`, `:162`), `open tickets page` (`WorkshopModal.tsx:169`), `open workshops tickets` (`RibbonCard.tsx:52`, `MobileRibbonCard.tsx:160`)
 - [ ] Przycisk zamykania menu na telefonie nie ma nazwy (`Menu.tsx`, sam `Icon`)
 - [ ] Pole „Dodatkowe informacje” nie ma etykiety, tylko `placeholder` (`WorkshopFormAdditionalInfoSection.tsx:21`)

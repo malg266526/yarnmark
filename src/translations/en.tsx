@@ -1164,7 +1164,7 @@ export const en: TranslationsShape = {
       explanation3:
         '<strong>Potential Vendor</strong> - shall mean an entrepreneur who has completed the application form and is applying for a stand at Krakoski Yarnmark, seeking the opportunity to offer their products and/or goods for sale, and who, following the announcement of the list of confirmed vendors, is placed on the waiting list.',
       explanation4:
-        '<strong>Application Form</strong> - the form available at the <0>link</0> which is the basis for being considered as a <strong>Potential Vendor</strong>.',
+        '<strong>Application Form</strong> - the form available at the <0>application form page</0> which is the basis for being considered as a <strong>Potential Vendor</strong>.',
       condition1:
         'The basis for applying for a stand at the Krakoski Yarnmark is the completion of the application form.',
       condition2:

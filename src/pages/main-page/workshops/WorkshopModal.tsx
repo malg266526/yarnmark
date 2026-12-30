@@ -82,7 +82,7 @@ export const WorkshopModal = ({ isOpen, workshop, close }: WorkshopModalProps) =
   return (
     <WorkshopModalLayout
       isOpen={isOpen}
-      contentLabel="WorkshopModal"
+      contentLabel={t(topicKey)}
       shouldCloseOnOverlayClick={true}
       onRequestClose={close}
       ariaHideApp={false}

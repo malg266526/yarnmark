@@ -108,7 +108,7 @@ export const VendorStatutePage = () => {
                 <li>
                   <Trans
                     i18nKey="vendorsStatue.explanation4"
-                    components={[<Link key="application_form_url" href="/vendor/apply" aria-label="applicationForm" />]}
+                    components={[<Link key="application_form_url" href="/vendor/apply" />]}
                   />
                 </li>
               </ol>

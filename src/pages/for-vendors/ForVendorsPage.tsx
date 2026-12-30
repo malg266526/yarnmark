@@ -74,7 +74,7 @@ export const ForVendorsPage = () => {
           <Typography $size="md">
             <Trans
               i18nKey="infoForVendorsPage.registration.newForm"
-              components={[<MdLink key="application_form_page" to="/vendor/apply" aria-label="applicationFormPage" />]}
+              components={[<MdLink key="application_form_page" to="/vendor/apply" />]}
             />
           </Typography>
           <Typography $size="md">
