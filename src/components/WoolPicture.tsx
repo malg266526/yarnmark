@@ -8,6 +8,6 @@ export const WoolPicture = () => (
     <source srcSet={woolsAvifLandscape} type="image/avif" />
     <source srcSet={woolsWebpLandscape} type="image/avif" />
 
-    <img src={woolsJpgLandscape} alt="wool skeins" />
+    <img src={woolsJpgLandscape} alt="" />
   </BackgroundPicture>
 );

@@ -15,6 +15,7 @@ import { Trans } from 'react-i18next';
 const Link = styled.a`
   color: ${TextColors.accent};
   text-decoration: none;
+  padding: 4px 1px;
 `;
 
 const StatuteStack = styled.div`
@@ -107,7 +108,7 @@ export const VendorStatutePage = () => {
                 <li>
                   <Trans
                     i18nKey="vendorsStatue.explanation4"
-                    components={[<Link key="application_form_url" href="/vendor/apply" aria-label="applicationForm" />]}
+                    components={[<Link key="application_form_url" href="/vendor/apply" />]}
                   />
                 </li>
               </ol>

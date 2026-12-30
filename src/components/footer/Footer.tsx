@@ -75,7 +75,7 @@ export const Footer = () => {
           </FlexColumnLayout>
         </FooterContacts>
 
-        <LeftBackgroundImage src={talkImageUrl} alt="talk_icon" />
+        <LeftBackgroundImage src={talkImageUrl} alt="" />
       </MinimalistLayout>
     </FooterRoot>
   );

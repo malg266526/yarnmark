@@ -105,6 +105,8 @@ export const LogoColumn = styled.div`
   }
 `;
 
+const BEZOGRODEK_NAME = 'Bezogródek Tropical Spot';
+
 type ActiveButtonToImageFunction = (t: (key: UnprefixedTranslationKeys) => string) => ActiveButtonToImageConfig;
 
 const getActiveButtonToImage: ActiveButtonToImageFunction = (t) => ({
@@ -113,7 +115,7 @@ const getActiveButtonToImage: ActiveButtonToImageFunction = (t) => ({
       <Picture
         width={180}
         height={180}
-        alt="bezogrodek_logo"
+        alt={BEZOGRODEK_NAME}
         picture={{
           fallbackUrl: bezogrodekLogoUrl,
           sources: [
@@ -129,7 +131,7 @@ const getActiveButtonToImage: ActiveButtonToImageFunction = (t) => ({
         }}
       />
     ),
-    title: 'Bezogródek Tropical Spot',
+    title: BEZOGRODEK_NAME,
     instagramUrl: 'https://www.instagram.com/bezogrodek/?hl=pl',
     address: 'al. Marszałka Ferdinanda Focha 41',
     description: t('foodBand.bezogrodek.description'),
@@ -139,7 +141,7 @@ const getActiveButtonToImage: ActiveButtonToImageFunction = (t) => ({
     image: (
       <Picture
         width={200}
-        alt="hala_logo"
+        alt={t('foodBand.coffeehouseLogoAlt')}
         picture={{
           fallbackUrl: halaLogoUrl,
           sources: [

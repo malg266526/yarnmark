@@ -30,6 +30,7 @@ import shirtIcon from '@/assets/figmaIcons/menu/shirt.svg';
 import partyIcon from '@/assets/iconify/party-icon.svg';
 import usersIcon from '@/assets/iconify/users.svg';
 import { TICKETS_URL } from '@/configs/contacts';
+import { FAIR_NAME } from '@/configs/brand';
 import { BandsToggles, TicketsToggles } from '@/configs/toggles';
 
 const RootLayout = styled.nav<{ $isOpen?: boolean; $isVisible?: boolean }>`
@@ -186,7 +187,7 @@ export const Menu = ({ isVisible, closeMenu }: UpgradedMenuProps) => {
   const isMenuExpanded = isOpen || isPhone;
 
   return (
-    <RootLayout $isVisible={isVisible} $isOpen={isMenuExpanded} id="menu_root">
+    <RootLayout $isVisible={isVisible} $isOpen={isMenuExpanded} inert={!isVisible} id="menu_root">
       <Section $isOpen={isMenuExpanded}>
         {isPhone ? (
           <Button onClick={closeMenu}>
@@ -199,7 +200,7 @@ export const Menu = ({ isVisible, closeMenu }: UpgradedMenuProps) => {
         <SwitchRow $isOpen={isMenuExpanded} id="switch_menu_row">
           {isMenuExpanded ? (
             <>
-              <Picture picture={yarnmarkLogoPictureConfig} alt="yarnmark_logo" width={40} height={50} />
+              <Picture picture={yarnmarkLogoPictureConfig} alt={FAIR_NAME} width={40} height={50} />
               <SwitchButton onClick={toggle} aria-label={t('menu.collapseMenu')}>
                 <Icon $size="sm" $zIndex={0} $src={closeDrawerIcon} />
               </SwitchButton>

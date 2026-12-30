@@ -896,12 +896,18 @@ export const en: TranslationsShape = {
         accepted: 'accepted'
       }
     },
+    languageSwitcher: {
+      choose: 'Choose language',
+      pl: 'Polski',
+      en: 'English'
+    },
     carousel: {
       previousSlide: 'Previous slide',
       nextSlide: 'Next slide',
       slide: 'Slide {{number}} of {{total}}'
     },
     foodBand: {
+      coffeehouseLogoAlt: 'Café in the hall',
       whereToEat: 'Where to eat?',
       bezogrodek: {
         description: 'Foodtruck park',
@@ -928,6 +934,8 @@ export const en: TranslationsShape = {
       title_archive: 'Workshops {{year}}',
       scheduleTitle: 'Workshops schedule',
       mapTitle: 'Workshops rooms map',
+      mapAlt:
+        'Map of the area on Focha Avenue, opposite Błonia: the hall with the conference room, the student dormitory and the library',
       tutor: 'Instructors: ',
       buyTicket: 'Buy a ticket',
       freeAdmission: 'Free admission',
@@ -1156,7 +1164,7 @@ export const en: TranslationsShape = {
       explanation3:
         '<strong>Potential Vendor</strong> - shall mean an entrepreneur who has completed the application form and is applying for a stand at Krakoski Yarnmark, seeking the opportunity to offer their products and/or goods for sale, and who, following the announcement of the list of confirmed vendors, is placed on the waiting list.',
       explanation4:
-        '<strong>Application Form</strong> - the form available at the <0>link</0> which is the basis for being considered as a <strong>Potential Vendor</strong>.',
+        '<strong>Application Form</strong> - the form available at the <0>application form page</0> which is the basis for being considered as a <strong>Potential Vendor</strong>.',
       condition1:
         'The basis for applying for a stand at the Krakoski Yarnmark is the completion of the application form.',
       condition2:

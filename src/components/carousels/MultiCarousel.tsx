@@ -6,6 +6,7 @@ import skeinIconSrc from '@/assets/images/yarnmark/indicator_skein_green.svg';
 import { Icon } from '../Icon';
 import { Button } from '../Button';
 import { Dots } from '../Dots';
+import { useTypedTranslation } from '@/translations/useTypedTranslation';
 
 const Root = styled.div`
   width: 100%;
@@ -95,6 +96,7 @@ export const MultiCarousel = ({ items, style = DefaultStyleConfig }: MultiCarous
   const itemsRef = useRef<HTMLDivElement[]>([]);
   const slidesContainerRef = useRef<HTMLDivElement>(null);
 
+  const t = useTypedTranslation();
   const [firstCardIndex, setFirstCardIndex] = useState(0);
 
   const moveByOffset = useCallback(
@@ -137,7 +139,7 @@ export const MultiCarousel = ({ items, style = DefaultStyleConfig }: MultiCarous
   return (
     <Root id="carousel_container">
       <SlidesWithNavigation>
-        <Button onClick={goBack} aria-label="go back">
+        <Button onClick={goBack} aria-label={t('carousel.previousSlide')}>
           <Icon $size="lg" $src={skeinIconSrc} />
         </Button>
 
@@ -159,7 +161,7 @@ export const MultiCarousel = ({ items, style = DefaultStyleConfig }: MultiCarous
           </Slides>
         </SlidesWrapper>
 
-        <Button onClick={goNext} aria-label="go next">
+        <Button onClick={goNext} aria-label={t('carousel.nextSlide')}>
           <NextIcon $size="lg" $src={skeinIconSrc} />
         </Button>
       </SlidesWithNavigation>

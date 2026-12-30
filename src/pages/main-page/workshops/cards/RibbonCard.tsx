@@ -46,11 +46,7 @@ export const RibbonCard = ({ workshop, onClick }: RibbonCardProps) => {
         style={{ borderRadius: '50%', objectFit: 'cover' }}
       />
 
-      <CtaButton
-        disabled={workshop.isSoldOut}
-        onClick={() => window.open(workshop.ticketUrl, '_blank')}
-        aria-label="open workshops tickets"
-      >
+      <CtaButton disabled={workshop.isSoldOut} onClick={() => window.open(workshop.ticketUrl, '_blank')}>
         {t('workshops.buyTicket')}
       </CtaButton>
 

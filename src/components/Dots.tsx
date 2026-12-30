@@ -5,6 +5,7 @@ import ellipseLight from '@/assets/figmaIcons/ellipse_light.svg';
 import ellipseMedium from '@/assets/figmaIcons/ellipse_medium.svg';
 import ellipseStrong from '@/assets/figmaIcons/ellipse_strong.svg';
 import { Button } from './Button';
+import { useTypedTranslation } from '@/translations/useTypedTranslation';
 
 const MiddleIcon = styled.div`
   margin-top: 1px;
@@ -25,18 +26,22 @@ const DotsLayout = styled.div<{ $direction?: DotsProps['direction'] }>`
   padding: ${Spacing.xs};
 `;
 
-export const Dots = ({ direction, onPrev, onNext }: DotsProps) => (
-  <DotsLayout $direction={direction}>
-    <Button onClick={onPrev} aria-label="prev button">
-      <Icon $size="xxs" $zIndex={0} $src={ellipseStrong} />
-    </Button>
+export const Dots = ({ direction, onPrev, onNext }: DotsProps) => {
+  const t = useTypedTranslation();
 
-    <MiddleIcon>
-      <Icon $size="xxs" $zIndex={0} $src={ellipseMedium} />
-    </MiddleIcon>
+  return (
+    <DotsLayout $direction={direction}>
+      <Button onClick={onPrev} aria-label={t('carousel.previousSlide')}>
+        <Icon $size="xxs" $zIndex={0} $src={ellipseStrong} />
+      </Button>
 
-    <Button onClick={onNext} aria-label="next button">
-      <Icon $size="xxs" $zIndex={0} $src={ellipseLight} />
-    </Button>
-  </DotsLayout>
-);
+      <MiddleIcon>
+        <Icon $size="xxs" $zIndex={0} $src={ellipseMedium} />
+      </MiddleIcon>
+
+      <Button onClick={onNext} aria-label={t('carousel.nextSlide')}>
+        <Icon $size="xxs" $zIndex={0} $src={ellipseLight} />
+      </Button>
+    </DotsLayout>
+  );
+};

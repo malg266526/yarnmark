@@ -4,14 +4,12 @@ Stan na 2026-12-28, gałąź `vendors-refactor`.
 
 ## Do zrobienia: wyłączone bandy
 
-Analiza z 2026-12-28 (Chromium, wersja angielska, 7 szerokości od 320 do 1920px, przełączniki włączone tylko w teście). W rejsie i After obejrzany jest tylko pierwszy slajd, pozostałe są zmierzone. Bandy w kolejności wykonania, każdy krok osobno.
+Analiza z 2026-12-28 (Chromium, wersja angielska, 7 szerokości od 320 do 1920px, przełączniki włączone tylko w teście). Bandy w kolejności wykonania, każdy krok osobno.
 
 Do decyzji:
 
 - [ ] Rejs i plebiscyt nie mają linku w menu: czy dodać?
 - [ ] Adres i Instagram Bezogródka są w danych, ale się nie wyświetlają: pokazać (propozycja) czy usunąć?
-- [x] Nieużywane teksty `foodBand.bistroblonia`, `grandeAppetito`, `lookHere` i `checkMenu`: usunąć (propozycja)? Decyzja (2026-12-30): usunięte
-- [x] Czy rejs jest jeszcze planowany? Jeśli nie, usunąć band zamiast go poprawiać. Decyzja (2026-12-30): rejs zostaje za przełącznikiem
 
 ### Warsztaty (`#workshops`, `#schedule`)
 
@@ -27,19 +25,6 @@ Pliki: `main-page/workshops/`, `MainPage.tsx` (tytuł na telefonie), `tests/work
 - [ ] Przenieść do `bands/workshops/`, wspólny komponent mapy, sortowanie godzin do `*Utils.ts` z testem jednostkowym
 - [ ] Test wizualny na telefonie
 - [ ] Sprawdzić, czy band ma testy jednostkowe i czy są w Vitest; jeśli są w `node:test`, przenieść je na Vitest
-
-### Rejs (`#cruise`) i After (`#after`)
-
-Pliki: `bands/cruise/`, `bands/after/`, `bands/carousel-band/`, `components/carousels/Carouselge.tsx`. Wspólna karuzela, więc robić razem.
-
-- [x] Testy wizualne obu bandów (teraz ich nie ma) (`tests/cruise-band.spec.ts`, `tests/after-band.spec.ts`, pierwszy slajd)
-- [x] Karuzela: strzałki i kropki mają działać z klawiatury
-- [x] Karuzela: usunąć `console.info`, który wypisuje się przy każdym renderze
-- [x] Zdjęcia After: ok. 5,2 MB w AVIF, sam `entry-ticket` 2,9 MB. Mniejsze wersje i `loading="lazy"`
-- [x] After przy 320px: slajd z biletami przewija się wewnątrz karty (o 12px), tekst ma się mieścić
-- [x] Tytuły bandów jako `h2`; w rejsie jedynym nagłówkiem jest „Trasa:”
-- [x] Ceny (130 zł, 80 zł), godziny i miejsce rejsu przenieść z komponentów do konfiguracji
-- [x] Sprawdzić, czy bandy mają testy jednostkowe i czy są w Vitest; jeśli są w `node:test`, przenieść je na Vitest Wynik (2026-12-30): brak testów jednostkowych, nie ma czego przenosić
 
 ### Gdzie zjeść (`#food`)
 

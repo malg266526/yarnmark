@@ -68,7 +68,7 @@ export const WorkshopsDesktopBand = ({ id }: WorkshopsBandType) => {
                     { type: 'image/avif', url: workshopsMapUrlAvif }
                   ]
                 }}
-                alt="mapa_warsztaty"
+                alt={t('workshops.mapAlt')}
                 width={900}
               />
             </MapWrapper>

@@ -894,12 +894,18 @@ export const pl = {
         accepted: 'zaakceptowane'
       }
     },
+    languageSwitcher: {
+      choose: 'Wybierz język',
+      pl: 'Polski',
+      en: 'English'
+    },
     carousel: {
       previousSlide: 'Poprzedni slajd',
       nextSlide: 'Następny slajd',
       slide: 'Slajd {{number}} z {{total}}'
     },
     foodBand: {
+      coffeehouseLogoAlt: 'Kawiarnia na hali',
       whereToEat: 'Gdzie zjeść?',
       bezogrodek: {
         description: 'Foodtruck park',
@@ -925,6 +931,7 @@ export const pl = {
       title_archive: 'Warsztaty {{year}}',
       scheduleTitle: 'Harmonogram warsztatów',
       mapTitle: 'Mapa sal warsztatowych',
+      mapAlt: 'Mapa okolicy przy alei Focha, naprzeciw Błoń: hala z salą konferencyjną, bursa i biblioteka',
       tutor: 'Prowadzący: ',
       buyTicket: 'Kup bilet',
       freeAdmission: 'Wstęp wolny',
@@ -1157,7 +1164,7 @@ export const pl = {
       explanation3:
         '<strong>Potencjalnym Wystawcy</strong> - przedsiębiorca, który wypełnił formularz zgłoszeniowy oraz ubiegający się o stoisko na Krakoskim Yarnmarku i możliwość wystawienia swoich produktów lub/i towarów na sprzedaż, w terminie po ogłoszeniu listy wystawców znajdujący się na liście rezerwowej.',
       explanation4:
-        '<strong>Formularz Zgłoszeniowy</strong> - formularz dostępny pod <0>link</0> stanowiący podstawę do bycia branym pod uwagę jako Potencjalny Wystawca.',
+        '<strong>Formularz Zgłoszeniowy</strong> - formularz dostępny na <0>stronie zgłoszeniowej</0>, stanowiący podstawę do bycia branym pod uwagę jako Potencjalny Wystawca.',
       condition1: 'Podstawą ubiegania się o stoisko na Krakoskim Yarnmarku jest wypełnienie formularza zgłoszeniowego.',
       condition2:
         'Wypełnienie formularza zgłoszeniowego NIE wiąże się z koniecznością natychmiastowej płatności oraz NIE gwarantuje miejsca na targach i NIE stanowi zawarcia umowy pomiędzy Organizatorem a Wystawcą.',

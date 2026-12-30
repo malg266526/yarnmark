@@ -53,7 +53,7 @@ export const WorkshopsScheduleMobileBand = ({ id }: WorkshopsBandType) => {
                   }
                 ]
               }}
-              alt="mapa_warsztaty"
+              alt={t('workshops.mapAlt')}
               width={400}
             />
           </CenteredWrapper>
