@@ -34,7 +34,7 @@ type CruiseBandType = {
   id: string;
 };
 
-const BACKGROUND: BandImage = { jpg: tapsJpgSrc, webp: tapsWebpSrc, avif: tapsAvifSrc, alt: 'taps' };
+const BACKGROUND: BandImage = { jpg: tapsJpgSrc, webp: tapsWebpSrc, avif: tapsAvifSrc };
 
 const ScrollableContent = styled(FlexColumnLayout)`
   overflow-y: auto;
@@ -56,7 +56,7 @@ export const AfterBand = ({ id }: CruiseBandType) => {
 
   return (
     <CarouselBand id={id} background={BACKGROUND} backgroundFilter="grayscale(0.1) brightness(1.3) contrast(0.8)">
-      <CarouselBandSlide image={{ jpg: hopJpgSrc, webp: hopWebpSrc, avif: hopAvifSrc, alt: 'hop' }} isIntro isLazy>
+      <CarouselBandSlide image={{ jpg: hopJpgSrc, webp: hopWebpSrc, avif: hopAvifSrc }} isIntro isLazy>
         <ScrollableContent $gap="sm" $padding="none" $align="flex-start">
           <CarouselBandTitle as="h2">{t('after.title')}</CarouselBandTitle>
 
@@ -66,7 +66,7 @@ export const AfterBand = ({ id }: CruiseBandType) => {
         </ScrollableContent>
       </CarouselBandSlide>
 
-      <CarouselBandSlide image={{ jpg: krakowJpgSrc, webp: krakowWebpSrc, avif: krakowAvifSrc, alt: 'krakow' }} isLazy>
+      <CarouselBandSlide image={{ jpg: krakowJpgSrc, webp: krakowWebpSrc, avif: krakowAvifSrc }} isLazy>
         <ScrollableContent $gap="sm" $padding="none" $align="flex-start">
           <CarouselBandTitle>{t('after.location')}</CarouselBandTitle>
 
@@ -81,7 +81,7 @@ export const AfterBand = ({ id }: CruiseBandType) => {
         </ScrollableContent>
       </CarouselBandSlide>
 
-      <CarouselBandSlide image={{ jpg: ticketJpgSrc, webp: ticketWebpSrc, avif: ticketAvifSrc, alt: 'ticket' }} isLazy>
+      <CarouselBandSlide image={{ jpg: ticketJpgSrc, webp: ticketWebpSrc, avif: ticketAvifSrc }} isLazy>
         <ScrollableContent $gap={ticketGap} $padding="none" $align="flex-start">
           <CarouselBandTitle>{t('cashmereTicketsBand.tickets')}</CarouselBandTitle>
 
@@ -109,7 +109,7 @@ export const AfterBand = ({ id }: CruiseBandType) => {
         </ScrollableContent>
       </CarouselBandSlide>
 
-      <CarouselBandSlide image={{ jpg: raveJpgSrc, webp: raveWebpSrc, avif: raveAvifSrc, alt: 'rave' }} isLazy>
+      <CarouselBandSlide image={{ jpg: raveJpgSrc, webp: raveWebpSrc, avif: raveAvifSrc }} isLazy>
         <AfterPartySection />
       </CarouselBandSlide>
     </CarouselBand>

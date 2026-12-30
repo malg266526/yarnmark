@@ -20,7 +20,7 @@ export const CarouselBand = ({ id, background, backgroundFilter, children }: Car
     <BackgroundPicture $filter={backgroundFilter} $opacity={0.8} $objectFit="cover">
       {background.avif && <source srcSet={background.avif} type="image/avif" />}
       {background.webp && <source srcSet={background.webp} type="image/webp" />}
-      <img loading="lazy" src={background.jpg} alt={background.alt} />
+      <img loading="lazy" src={background.jpg} alt="" />
     </BackgroundPicture>
   );
 

@@ -28,7 +28,7 @@ type CruiseBandType = {
   id: string;
 };
 
-const BACKGROUND: BandImage = { jpg: shipJpgSrc, avif: shipAvifSrc, alt: 'sailing ship' };
+const BACKGROUND: BandImage = { jpg: shipJpgSrc, avif: shipAvifSrc };
 
 export const CruiseBand = ({ id }: CruiseBandType) => {
   const isPhone = usePhone();
@@ -38,7 +38,7 @@ export const CruiseBand = ({ id }: CruiseBandType) => {
 
   return (
     <CarouselBand id={id} background={BACKGROUND} backgroundFilter="grayscale(0.2) brightness(1.3) contrast(0.8)">
-      <CarouselBandSlide image={{ jpg: waterJpgSrc, webp: waterWebpSrc, alt: 'water visible on the ship' }} isIntro>
+      <CarouselBandSlide image={{ jpg: waterJpgSrc, webp: waterWebpSrc }} isIntro>
         <FlexColumnLayout $gap="sm" $padding="none" $align="flex-start">
           <CarouselBandTitle as="h2">{t('cashmereTicketsBand.beautifulCruise')}</CarouselBandTitle>
 
@@ -47,7 +47,7 @@ export const CruiseBand = ({ id }: CruiseBandType) => {
         </FlexColumnLayout>
       </CarouselBandSlide>
 
-      <CarouselBandSlide image={{ jpg: wineJpgSrc, webp: wineWebpSrc, avif: wineAvifSrc, alt: 'glass of wine' }}>
+      <CarouselBandSlide image={{ jpg: wineJpgSrc, webp: wineWebpSrc, avif: wineAvifSrc }}>
         <FlexColumnLayout $gap="sm" $padding="none" $align="flex-start">
           <CarouselBandTitle>{t('cashmereTicketsBand.prosecco.title')}</CarouselBandTitle>
 
@@ -56,9 +56,7 @@ export const CruiseBand = ({ id }: CruiseBandType) => {
         </FlexColumnLayout>
       </CarouselBandSlide>
 
-      <CarouselBandSlide
-        image={{ jpg: ticketJpgSrc, webp: ticketWebpSrc, avif: ticketAvifSrc, alt: 'ticket lying around' }}
-      >
+      <CarouselBandSlide image={{ jpg: ticketJpgSrc, webp: ticketWebpSrc, avif: ticketAvifSrc }}>
         <FlexColumnLayout $gap="sm" $padding="none" $align="flex-start">
           <CarouselBandTitle>{t('cashmereTicketsBand.tickets')}</CarouselBandTitle>
 
@@ -83,7 +81,7 @@ export const CruiseBand = ({ id }: CruiseBandType) => {
         </FlexColumnLayout>
       </CarouselBandSlide>
 
-      <CarouselBandSlide image={{ jpg: mapJpgSrc, webp: mapWebpSrc, alt: 'map' }}>
+      <CarouselBandSlide image={{ jpg: mapJpgSrc, webp: mapWebpSrc }}>
         <CruiseMap />
       </CarouselBandSlide>
     </CarouselBand>

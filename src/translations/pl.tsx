@@ -905,6 +905,7 @@ export const pl = {
       slide: 'Slajd {{number}} z {{total}}'
     },
     foodBand: {
+      coffeehouseLogoAlt: 'Kawiarnia na hali',
       whereToEat: 'Gdzie zjeść?',
       bezogrodek: {
         description: 'Foodtruck park',
@@ -930,6 +931,7 @@ export const pl = {
       title_archive: 'Warsztaty {{year}}',
       scheduleTitle: 'Harmonogram warsztatów',
       mapTitle: 'Mapa sal warsztatowych',
+      mapAlt: 'Mapa okolicy przy alei Focha, naprzeciw Błoń: hala z salą konferencyjną, bursa i biblioteka',
       tutor: 'Prowadzący: ',
       buyTicket: 'Kup bilet',
       freeAdmission: 'Wstęp wolny',

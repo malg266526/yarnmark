@@ -34,9 +34,9 @@ Każda nowa lub zmieniona nazwa (`aria-label`, `alt`, komunikat) wymaga zatwierd
 
 ### Obrazki
 
-- [ ] Techniczne `alt`: `talk_icon` (`Footer.tsx:78`, ozdobny: pusty `alt`), `yarnmark_logo` (`Menu.tsx:202`), `bezogrodek_logo`, `hala_logo` (`FoodBand.tsx:116`, `:142`), `mapa_warsztaty` (`WorkshopsDesktopBand.tsx:71`, `WorkshopsScheduleMobileBand.tsx:56`)
-- [ ] Ozdobne zdjęcia z opisem po angielsku powinny mieć pusty `alt`: `WoolPicture.tsx:11`, `AfterBand.tsx`, `CruiseBand.tsx`
-- [ ] Mapy (rejs, warsztaty) to informacja, a `alt` jej nie przekazuje
+- [x] Techniczne `alt`: `talk_icon` (`Footer.tsx:78`, ozdobny: pusty `alt`), `yarnmark_logo` (`Menu.tsx:202`), `bezogrodek_logo`, `hala_logo` (`FoodBand.tsx:116`, `:142`), `mapa_warsztaty` (`WorkshopsDesktopBand.tsx:71`, `WorkshopsScheduleMobileBand.tsx:56`)
+- [x] Ozdobne zdjęcia z opisem po angielsku powinny mieć pusty `alt`: `WoolPicture.tsx:11`, `AfterBand.tsx`, `CruiseBand.tsx`
+- [x] Mapy (rejs, warsztaty) to informacja, a `alt` jej nie przekazuje. Obraz w rejsie to ozdobne zdjęcie starych map (pusty `alt`); mapa warsztatów ma opis pl i en
 
 ### Kontrast (wymagane 4,5:1)
 

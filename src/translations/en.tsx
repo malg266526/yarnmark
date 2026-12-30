@@ -907,6 +907,7 @@ export const en: TranslationsShape = {
       slide: 'Slide {{number}} of {{total}}'
     },
     foodBand: {
+      coffeehouseLogoAlt: 'Café in the hall',
       whereToEat: 'Where to eat?',
       bezogrodek: {
         description: 'Foodtruck park',
@@ -933,6 +934,8 @@ export const en: TranslationsShape = {
       title_archive: 'Workshops {{year}}',
       scheduleTitle: 'Workshops schedule',
       mapTitle: 'Workshops rooms map',
+      mapAlt:
+        'Map of the area on Focha Avenue, opposite Błonia: the hall with the conference room, the student dormitory and the library',
       tutor: 'Instructors: ',
       buyTicket: 'Buy a ticket',
       freeAdmission: 'Free admission',

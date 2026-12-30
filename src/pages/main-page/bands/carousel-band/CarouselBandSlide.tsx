@@ -17,7 +17,7 @@ export const CarouselBandSlide = ({ image, isIntro, isLazy, children }: Carousel
     <Carouselge.ItemBackground $variant="bottom" $background={isIntro ? INTRO_FADE : DETAILS_FADE}>
       {image.avif && <source srcSet={image.avif} type="image/avif" />}
       {image.webp && <source srcSet={image.webp} type="image/webp" />}
-      <img loading={isLazy ? 'lazy' : undefined} src={image.jpg} alt={image.alt} />
+      <img loading={isLazy ? 'lazy' : undefined} src={image.jpg} alt="" />
     </Carouselge.ItemBackground>
 
     {children}
