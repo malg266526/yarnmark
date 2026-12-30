@@ -1,15 +1,11 @@
-import { Carouselge } from '@/components/carousels/Carouselge';
 import { FlexColumnLayout } from '@/components/FlexColumnLayout';
 import { Trans } from 'react-i18next';
 import { AfterPartySection } from '@/components/AfterPartySection';
-import { useState } from 'react';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
 import { Typography } from '@/components/Typography';
-import { BackgroundPicture } from '@/components/BackgroundPicture';
-import { Band } from '@/components/bands/Band';
 import { usePhone } from '@/hooks/usePhone';
 import { Link } from '@/components/Link';
-import { BandCarouselge, LinkWrapper } from '../common.styled';
+import { LinkWrapper } from '../common.styled';
 import tapsJpgSrc from '@/assets/images/after/taps_wide.jpg';
 import tapsAvifSrc from '@/assets/images/after/taps_wide.avif';
 import tapsWebpSrc from '@/assets/images/after/taps_wide.webp';
@@ -28,18 +24,16 @@ import raveWebpSrc from '@/assets/images/after/rave2.webp';
 import { TICKETS_URL } from '@/configs/contacts';
 import { TicketsToggles } from '@/configs/toggles';
 import styled from 'styled-components';
+import { CarouselBand } from './carousel-band/CarouselBand';
+import { CarouselBandSlide } from './carousel-band/CarouselBandSlide';
+import { CarouselBandTitle } from './carousel-band/CarouselBandTitle';
+import { BandImage } from './carousel-band/bandImage';
 
 type CruiseBandType = {
   id: string;
 };
 
-const TapsPicture = (
-  <BackgroundPicture $filter="grayscale(0.1) brightness(1.3) contrast(0.8)" $opacity={0.8} $objectFit="cover">
-    <source srcSet={tapsAvifSrc} type="image/avif" />
-    <source srcSet={tapsWebpSrc} type="image/webp" />
-    <img loading="lazy" src={tapsJpgSrc} alt="taps" />
-  </BackgroundPicture>
-);
+const BACKGROUND: BandImage = { jpg: tapsJpgSrc, webp: tapsWebpSrc, avif: tapsAvifSrc, alt: 'taps' };
 
 const ScrollableContent = styled(FlexColumnLayout)`
   overflow-y: auto;
@@ -56,121 +50,67 @@ export const AfterBand = ({ id }: CruiseBandType) => {
   const isPhone = usePhone();
   const t = useTypedTranslation();
 
-  const [selectedIndex, setSelectedIndex] = useState(0);
-
-  const sectionTitleSize = isPhone ? 'lg' : 'xl';
+  const ticketGap = isPhone ? 'xs' : 'sm';
+  const ticketTextSize = isPhone ? 'compact' : 'sm';
 
   return (
-    <Band.Wallpaper id={id} size="lg" justify="flex-end" picture={TapsPicture} padding={isPhone ? 'sm' : 'xl'}>
-      <BandCarouselge
-        height="600px"
-        selectedIndex={selectedIndex}
-        onChange={(index) => setSelectedIndex(index)}
-        indicators="white"
-      >
-        <Carouselge.Item>
-          <Carouselge.ItemBackground
-            $variant="bottom"
-            $background="linear-gradient(0deg, transparent 0%, rgb(255, 255, 255) 95%)"
-          >
-            <source srcSet={hopAvifSrc} type="image/avif" />
-            <source srcSet={hopWebpSrc} type="image/webp" />
-            <img loading="lazy" src={hopJpgSrc} alt="hop" />
-          </Carouselge.ItemBackground>
+    <CarouselBand id={id} background={BACKGROUND} backgroundFilter="grayscale(0.1) brightness(1.3) contrast(0.8)">
+      <CarouselBandSlide image={{ jpg: hopJpgSrc, webp: hopWebpSrc, avif: hopAvifSrc, alt: 'hop' }} isIntro isLazy>
+        <ScrollableContent $gap="sm" $padding="none" $align="flex-start">
+          <CarouselBandTitle as="h2">{t('after.title')}</CarouselBandTitle>
 
-          <ScrollableContent $gap="sm" $padding="none" $align="flex-start">
-            <Typography $size={sectionTitleSize} $weight="bold">
-              {t('after.title')}
+          <Typography $size="sm">
+            <Trans>{t('after.invitation')}</Trans>
+          </Typography>
+        </ScrollableContent>
+      </CarouselBandSlide>
+
+      <CarouselBandSlide image={{ jpg: krakowJpgSrc, webp: krakowWebpSrc, avif: krakowAvifSrc, alt: 'krakow' }} isLazy>
+        <ScrollableContent $gap="sm" $padding="none" $align="flex-start">
+          <CarouselBandTitle>{t('after.location')}</CarouselBandTitle>
+
+          <Typography $size="sm">{t('after.addressFull')}</Typography>
+
+          <Typography $size="sm">{t('after.hob')}</Typography>
+          <Typography $size="sm">{t('after.closeToMainStation')}</Typography>
+
+          <CarouselBandTitle>{t('after.startTime')}</CarouselBandTitle>
+
+          <Typography $size="sm">{t('after.timeDetails')}</Typography>
+        </ScrollableContent>
+      </CarouselBandSlide>
+
+      <CarouselBandSlide image={{ jpg: ticketJpgSrc, webp: ticketWebpSrc, avif: ticketAvifSrc, alt: 'ticket' }} isLazy>
+        <ScrollableContent $gap={ticketGap} $padding="none" $align="flex-start">
+          <CarouselBandTitle>{t('cashmereTicketsBand.tickets')}</CarouselBandTitle>
+
+          <StyledLinkWrapper>
+            <Link disabled={!TicketsToggles.afterTickets} target="_blank" to={TICKETS_URL}>
+              {t('cashmereTicketsBand.buyTickets')}
+            </Link>
+          </StyledLinkWrapper>
+
+          <FlexColumnLayout $gap={ticketGap} $padding="none" $align="flex-start">
+            <CarouselBandTitle>{t('cashmereTicketsBand.map.price')}:</CarouselBandTitle>
+            <Typography $size="md" $weight="bold">
+              80 zł
             </Typography>
-
-            <Typography $size="sm">
-              <Trans>{t('after.invitation')}</Trans>
+            <Typography $size={ticketTextSize}>
+              <Trans i18nKey="after.priceIncluded" />
             </Typography>
-          </ScrollableContent>
-        </Carouselge.Item>
-
-        <Carouselge.Item>
-          <Carouselge.ItemBackground
-            $background="linear-gradient(0deg, transparent 0%, rgb(255, 255, 255) 80%)"
-            $variant="bottom"
-          >
-            <source srcSet={krakowAvifSrc} type="image/avif" />
-            <source srcSet={krakowWebpSrc} type="image/webp" />
-            <img loading="lazy" src={krakowJpgSrc} alt="krakow" />
-          </Carouselge.ItemBackground>
-
-          <ScrollableContent $gap="sm" $padding="none" $align="flex-start">
-            <Typography $size={sectionTitleSize} $weight="bold">
-              {t('after.location')}
+            <Typography $size={ticketTextSize}>
+              <Trans i18nKey="after.token" />
             </Typography>
-
-            <Typography $size="sm">{t('after.addressFull')}</Typography>
-
-            <Typography $size="sm">{t('after.hob')}</Typography>
-            <Typography $size="sm">{t('after.closeToMainStation')}</Typography>
-
-            <Typography $size={sectionTitleSize} $weight="bold">
-              {t('after.startTime')}
+            <Typography $size={ticketTextSize} $weight="bold">
+              {t('after.onlyAdults')}
             </Typography>
+          </FlexColumnLayout>
+        </ScrollableContent>
+      </CarouselBandSlide>
 
-            <Typography $size="sm">{t('after.timeDetails')}</Typography>
-          </ScrollableContent>
-        </Carouselge.Item>
-
-        <Carouselge.Item>
-          <Carouselge.ItemBackground
-            $variant="bottom"
-            $background="linear-gradient(0deg, transparent 0%, rgb(255, 255, 255) 80%)"
-          >
-            <source srcSet={ticketAvifSrc} type="image/avif" />
-            <source srcSet={ticketWebpSrc} type="image/webp" />
-            <img loading="lazy" src={ticketJpgSrc} alt="ticket" />
-          </Carouselge.ItemBackground>
-
-          <ScrollableContent $gap="sm" $padding="none" $align="flex-start">
-            <Typography $size={sectionTitleSize} $weight="bold">
-              {t('cashmereTicketsBand.tickets')}
-            </Typography>
-
-            <StyledLinkWrapper>
-              <Link disabled={!TicketsToggles.afterTickets} target="_blank" to={TICKETS_URL}>
-                {t('cashmereTicketsBand.buyTickets')}
-              </Link>
-            </StyledLinkWrapper>
-
-            <FlexColumnLayout $gap="sm" $padding="none" $align="flex-start">
-              <Typography $size={sectionTitleSize} $weight="bold">
-                {t('cashmereTicketsBand.map.price')}:
-              </Typography>
-              <Typography $size="md" $weight="bold">
-                80 zł
-              </Typography>
-              <Typography $size="sm">
-                <Trans i18nKey="after.priceIncluded" />
-              </Typography>
-              <Typography $size="sm">
-                <Trans i18nKey="after.token" />
-              </Typography>
-              <Typography $size="sm" $weight="bold">
-                {t('after.onlyAdults')}
-              </Typography>
-            </FlexColumnLayout>
-          </ScrollableContent>
-        </Carouselge.Item>
-
-        <Carouselge.Item>
-          <Carouselge.ItemBackground
-            $variant="bottom"
-            $background="linear-gradient(0deg, transparent 0%, rgb(255, 255, 255) 80%)"
-          >
-            <source srcSet={raveAvifSrc} type="image/avif" />
-            <source srcSet={raveWebpSrc} type="image/webp" />
-            <img loading="lazy" src={raveJpgSrc} alt="rave" />
-          </Carouselge.ItemBackground>
-
-          <AfterPartySection />
-        </Carouselge.Item>
-      </BandCarouselge>
-    </Band.Wallpaper>
+      <CarouselBandSlide image={{ jpg: raveJpgSrc, webp: raveWebpSrc, avif: raveAvifSrc, alt: 'rave' }} isLazy>
+        <AfterPartySection />
+      </CarouselBandSlide>
+    </CarouselBand>
   );
 };

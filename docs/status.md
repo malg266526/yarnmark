@@ -35,9 +35,9 @@ Pliki: `bands/CruiseBand.tsx`, `bands/AfterBand.tsx`, `components/carousels/Caro
 - [x] Testy wizualne obu bandów (teraz ich nie ma) (`tests/cruise-band.spec.ts`, `tests/after-band.spec.ts`, pierwszy slajd)
 - [x] Karuzela: strzałki i kropki mają działać z klawiatury
 - [x] Karuzela: usunąć `console.info`, który wypisuje się przy każdym renderze
-- [ ] Zdjęcia After: ok. 5,2 MB w AVIF, sam `entry-ticket` 2,9 MB. Mniejsze wersje i `loading="lazy"`
-- [ ] After przy 320px: slajd z biletami przewija się wewnątrz karty (o 12px), tekst ma się mieścić
-- [ ] Tytuły bandów jako `h2`; w rejsie jedynym nagłówkiem jest „Trasa:”
+- [x] Zdjęcia After: ok. 5,2 MB w AVIF, sam `entry-ticket` 2,9 MB. Mniejsze wersje i `loading="lazy"`
+- [x] After przy 320px: slajd z biletami przewija się wewnątrz karty (o 12px), tekst ma się mieścić
+- [x] Tytuły bandów jako `h2`; w rejsie jedynym nagłówkiem jest „Trasa:”
 - [ ] Ceny (130 zł, 80 zł), godziny i miejsce rejsu przenieść z komponentów do konfiguracji
 - [ ] Sprawdzić, czy bandy mają testy jednostkowe i czy są w Vitest; jeśli są w `node:test`, przenieść je na Vitest
 
