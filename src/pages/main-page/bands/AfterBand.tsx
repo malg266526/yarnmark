@@ -75,7 +75,7 @@ export const AfterBand = ({ id }: CruiseBandType) => {
           >
             <source srcSet={hopAvifSrc} type="image/avif" />
             <source srcSet={hopWebpSrc} type="image/webp" />
-            <img src={hopJpgSrc} alt="hop" />
+            <img loading="lazy" src={hopJpgSrc} alt="hop" />
           </Carouselge.ItemBackground>
 
           <ScrollableContent $gap="sm" $padding="none" $align="flex-start">
@@ -96,7 +96,7 @@ export const AfterBand = ({ id }: CruiseBandType) => {
           >
             <source srcSet={krakowAvifSrc} type="image/avif" />
             <source srcSet={krakowWebpSrc} type="image/webp" />
-            <img src={krakowJpgSrc} alt="krakow" />
+            <img loading="lazy" src={krakowJpgSrc} alt="krakow" />
           </Carouselge.ItemBackground>
 
           <ScrollableContent $gap="sm" $padding="none" $align="flex-start">
@@ -124,7 +124,7 @@ export const AfterBand = ({ id }: CruiseBandType) => {
           >
             <source srcSet={ticketAvifSrc} type="image/avif" />
             <source srcSet={ticketWebpSrc} type="image/webp" />
-            <img src={ticketJpgSrc} alt="ticket" />
+            <img loading="lazy" src={ticketJpgSrc} alt="ticket" />
           </Carouselge.ItemBackground>
 
           <ScrollableContent $gap="sm" $padding="none" $align="flex-start">
@@ -165,7 +165,7 @@ export const AfterBand = ({ id }: CruiseBandType) => {
           >
             <source srcSet={raveAvifSrc} type="image/avif" />
             <source srcSet={raveWebpSrc} type="image/webp" />
-            <img src={raveJpgSrc} alt="rave" />
+            <img loading="lazy" src={raveJpgSrc} alt="rave" />
           </Carouselge.ItemBackground>
 
           <AfterPartySection />
