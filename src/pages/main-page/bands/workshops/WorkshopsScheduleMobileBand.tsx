@@ -29,7 +29,7 @@ export const WorkshopsScheduleMobileBand = ({ id }: WorkshopsBandType) => {
         </Accordion>
 
         <Accordion title={t('workshops.mapTitle')}>
-          <WorkshopsMap width={400} />
+          <WorkshopsMap />
         </Accordion>
       </AccordionsWrapper>
     </Band.Empty>

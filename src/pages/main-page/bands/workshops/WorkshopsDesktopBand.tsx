@@ -43,7 +43,7 @@ export const WorkshopsDesktopBand = ({ id }: WorkshopsBandType) => {
           </Accordion>
 
           <Accordion title={t('workshops.mapTitle')}>
-            <WorkshopsMap width={900} />
+            <WorkshopsMap />
           </Accordion>
         </AccordionsWrapper>
       )}

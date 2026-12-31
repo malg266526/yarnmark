@@ -7,11 +7,15 @@ import workshopsMapUrlAvif from '@/assets/archive/images/workshops/mapka_warszta
 import { Spacing } from '@/styles/spacings';
 import { ScreenSize } from '@/styles/screeen-size';
 
+const MAP_MAX_WIDTH = '900px';
+
 const MapWrapper = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
   width: 100%;
+  max-width: ${MAP_MAX_WIDTH};
+  margin: 0 auto;
   padding-top: ${Spacing.md};
 
   img {
@@ -25,11 +29,7 @@ const MapWrapper = styled.div`
   }
 `;
 
-type WorkshopsMapProps = {
-  width: number;
-};
-
-export const WorkshopsMap = ({ width }: WorkshopsMapProps) => {
+export const WorkshopsMap = () => {
   const t = useTypedTranslation();
 
   return (
@@ -43,7 +43,6 @@ export const WorkshopsMap = ({ width }: WorkshopsMapProps) => {
           ]
         }}
         alt={t('workshops.mapAlt')}
-        width={width}
       />
     </MapWrapper>
   );
