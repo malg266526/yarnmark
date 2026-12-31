@@ -124,13 +124,13 @@ export const WorkshopModal = ({ isOpen, workshop, close }: WorkshopModalProps) =
           />
 
           <RowLayout>
-            <WorkshopSectionTitle $size="md">Prowadząca:</WorkshopSectionTitle>
+            <WorkshopSectionTitle $size="md">{t('workshops.instructor')}</WorkshopSectionTitle>
             <Typography $size="md">{leading}</Typography>
           </RowLayout>
 
           <WorkshopDescription>
             <FlexColumnLayout $padding="none" $gap="sm" $width={materials ? '50%' : '100%'}>
-              <WorkshopSectionTitle $size="md">Czego się nauczysz?</WorkshopSectionTitle>
+              <WorkshopSectionTitle $size="md">{t('workshops.learnTitle')}</WorkshopSectionTitle>
               <Typography $size="sm">
                 <TextToListFormatter text={description ? t(description) : '-'} />
               </Typography>
@@ -138,7 +138,7 @@ export const WorkshopModal = ({ isOpen, workshop, close }: WorkshopModalProps) =
 
             {materials && (
               <FlexColumnLayout $padding="none" $gap="sm" $width="50%">
-                <WorkshopSectionTitle $size="md">Co przynieść?</WorkshopSectionTitle>
+                <WorkshopSectionTitle $size="md">{t('workshops.materialsTitle')}</WorkshopSectionTitle>
                 <Typography $size="sm">
                   <TextToListFormatter text={t(materials)} />
                 </Typography>
@@ -149,7 +149,7 @@ export const WorkshopModal = ({ isOpen, workshop, close }: WorkshopModalProps) =
           {aboutMe && (
             <>
               <FlexColumnLayout $padding="none" $gap="sm">
-                <WorkshopSectionTitle $size="md">O prowadzącej:</WorkshopSectionTitle>
+                <WorkshopSectionTitle $size="md">{t('workshops.aboutInstructor')}</WorkshopSectionTitle>
                 <Typography $size="sm">
                   <Trans>{aboutMe ? t(aboutMe) : '-'}</Trans>
                 </Typography>
@@ -163,10 +163,7 @@ export const WorkshopModal = ({ isOpen, workshop, close }: WorkshopModalProps) =
             </Typography>
           </PriceInfo>
 
-          <CtaButton
-            disabled={workshop.isSoldOut}
-            onClick={() => window.open('https://wloczykijki.pl/pl/p/Bilet-wstepu-na-targi-/2832', '_blank')}
-          >
+          <CtaButton disabled={workshop.isSoldOut} onClick={() => window.open(workshop.ticketUrl, '_blank')}>
             {t('workshops.buyTicket')}
           </CtaButton>
         </FlexColumnLayout>

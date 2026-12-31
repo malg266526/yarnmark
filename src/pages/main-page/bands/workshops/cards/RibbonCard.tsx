@@ -46,7 +46,13 @@ export const RibbonCard = ({ workshop, onClick }: RibbonCardProps) => {
         style={{ borderRadius: '50%', objectFit: 'cover' }}
       />
 
-      <CtaButton disabled={workshop.isSoldOut} onClick={() => window.open(workshop.ticketUrl, '_blank')}>
+      <CtaButton
+        disabled={workshop.isSoldOut}
+        onClick={(event) => {
+          event.stopPropagation();
+          window.open(workshop.ticketUrl, '_blank');
+        }}
+      >
         {t('workshops.buyTicket')}
       </CtaButton>
 

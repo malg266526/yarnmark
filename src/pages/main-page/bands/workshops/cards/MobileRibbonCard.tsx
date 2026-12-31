@@ -125,14 +125,16 @@ export const MobileRibbonCard = ({ workshop }: RibbonCardProps) => {
       <InfoSection id="info-section" $isExpanded={isExpanded}>
         {isExpanded ? (
           <FlexColumnLayout $padding="none" $width="100%" $gap="sm">
-            <Expandable title={<WorkshopSectionTitle $size="md">Czego się nauczysz?</WorkshopSectionTitle>}>
+            <Expandable title={<WorkshopSectionTitle $size="md">{t('workshops.learnTitle')}</WorkshopSectionTitle>}>
               <Typography $size="sm">
                 <TextToListFormatter text={workshop.description ? t(workshop.description) : 'Todo'} />
               </Typography>
             </Expandable>
 
             {workshop.materials && (
-              <Expandable title={<WorkshopSectionTitle $size="md">Co przynieść?</WorkshopSectionTitle>}>
+              <Expandable
+                title={<WorkshopSectionTitle $size="md">{t('workshops.materialsTitle')}</WorkshopSectionTitle>}
+              >
                 <Typography $size="sm">
                   <TextToListFormatter text={t(workshop.materials)} />
                 </Typography>
@@ -140,7 +142,9 @@ export const MobileRibbonCard = ({ workshop }: RibbonCardProps) => {
             )}
 
             {workshop.aboutMe && (
-              <Expandable title={<WorkshopSectionTitle $size="md">O prowadzącej:</WorkshopSectionTitle>}>
+              <Expandable
+                title={<WorkshopSectionTitle $size="md">{t('workshops.aboutInstructor')}</WorkshopSectionTitle>}
+              >
                 <Typography $size="sm">
                   <TextToListFormatter text={t(workshop.aboutMe)} />
                 </Typography>
@@ -156,7 +160,10 @@ export const MobileRibbonCard = ({ workshop }: RibbonCardProps) => {
         <SmallCtaButton
           disabled={workshop.isSoldOut}
           // Todo: add toggle in workshops config
-          onClick={() => window.open('https://wloczykijki.pl/pl/p/Bilet-wstepu-na-targi-/2832', '_blank')}
+          onClick={(event) => {
+            event.stopPropagation();
+            window.open(workshop.ticketUrl, '_blank');
+          }}
         >
           {t('workshops.buyTicket')}
         </SmallCtaButton>

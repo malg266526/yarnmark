@@ -933,6 +933,10 @@ export const en: TranslationsShape = {
       title: 'Workshops',
       title_archive: 'Workshops {{year}}',
       scheduleTitle: 'Workshops schedule',
+      learnTitle: 'What will you learn?',
+      materialsTitle: 'What should you bring?',
+      instructor: 'Instructor:',
+      aboutInstructor: 'About the instructor:',
       mapTitle: 'Workshops rooms map',
       mapAlt:
         'Map of the area on Focha Avenue, opposite Błonia: the hall with the conference room, the student dormitory and the library',

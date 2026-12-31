@@ -1,5 +1,8 @@
 import { expect, test } from './fixtures.ts';
 
+const SHOP_URLS = 'https://wloczykijki.pl/**';
+const SPLOTKA_TICKET_URL = 'https://wloczykijki.pl/pl/p/SPLOTKA-Warsztaty-Tkana-Makatka-ze-Splotka-SOBOTA/3905';
+
 test('checks workshops band', async ({ page, isMobile, setToggles }) => {
   test.skip(isMobile, 'the phone layout is different');
   test.skip(!!process.env.CI, 'fedora vs ubuntu differences');
@@ -50,4 +53,78 @@ test('shows the whole rooms map on phone', async ({ page, isMobile, setToggles }
   await map.scrollIntoViewIfNeeded();
 
   await expect(map).toBeInViewport({ ratio: 1 });
+});
+
+test('opens the workshop ticket from the card', async ({ page, context, isMobile, setToggles }) => {
+  test.skip(isMobile, 'the phone layout is different');
+
+  await context.route(SHOP_URLS, (route) => route.fulfill({ contentType: 'text/html', body: '' }));
+  await setToggles({ bands: { workshopsEnabled: true } });
+
+  await page.goto('/home');
+
+  const popup = page.waitForEvent('popup');
+  await page.locator('#workshops').getByRole('button', { name: 'Buy a ticket' }).first().click();
+
+  await expect(await popup).toHaveURL(SPLOTKA_TICKET_URL);
+});
+
+test('keeps the description closed when buying from the card', async ({ page, context, isMobile, setToggles }) => {
+  test.skip(isMobile, 'the phone layout is different');
+
+  await context.route(SHOP_URLS, (route) => route.fulfill({ contentType: 'text/html', body: '' }));
+  await setToggles({ bands: { workshopsEnabled: true } });
+
+  await page.goto('/home');
+
+  const popup = page.waitForEvent('popup');
+  await page.locator('#workshops').getByRole('button', { name: 'Buy a ticket' }).first().click();
+  await popup;
+
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+});
+
+test('opens the workshop ticket from the description', async ({ page, context, isMobile, setToggles }) => {
+  test.skip(isMobile, 'the phone layout is different');
+
+  await context.route(SHOP_URLS, (route) => route.fulfill({ contentType: 'text/html', body: '' }));
+  await setToggles({ bands: { workshopsEnabled: true } });
+
+  await page.goto('/home');
+
+  await page.locator('#workshops').getByRole('img', { name: 'Tkana makatka ze splotką' }).first().click();
+
+  const popup = page.waitForEvent('popup');
+  await page.getByRole('dialog').getByRole('button', { name: 'Buy a ticket' }).click();
+
+  await expect(await popup).toHaveURL(SPLOTKA_TICKET_URL);
+});
+
+test('opens the workshop ticket from the card on phone', async ({ page, context, isMobile, setToggles }) => {
+  test.skip(!isMobile, 'the desktop layout is different');
+
+  await context.route(SHOP_URLS, (route) => route.fulfill({ contentType: 'text/html', body: '' }));
+  await setToggles({ bands: { workshopsEnabled: true } });
+
+  await page.goto('/home');
+
+  const popup = page.waitForEvent('popup');
+  await page.locator('#workshops').getByRole('button', { name: 'Buy a ticket' }).first().click();
+
+  await expect(await popup).toHaveURL(SPLOTKA_TICKET_URL);
+});
+
+test('keeps the card collapsed when buying on phone', async ({ page, context, isMobile, setToggles }) => {
+  test.skip(!isMobile, 'the desktop layout is different');
+
+  await context.route(SHOP_URLS, (route) => route.fulfill({ contentType: 'text/html', body: '' }));
+  await setToggles({ bands: { workshopsEnabled: true } });
+
+  await page.goto('/home');
+
+  const popup = page.waitForEvent('popup');
+  await page.locator('#workshops').getByRole('button', { name: 'Buy a ticket' }).first().click();
+  await popup;
+
+  await expect(page.getByText('What will you learn?')).toHaveCount(0);
 });
