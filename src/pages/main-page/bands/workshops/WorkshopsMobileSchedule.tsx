@@ -1,4 +1,4 @@
-import { WorkshopsConfig } from './workshops';
+import { WorkshopsConfig } from './workshopsData';
 import { MobileRibbonCard } from './cards/MobileRibbonCard';
 import styled from 'styled-components';
 import { Spacing } from '@/styles/spacings';

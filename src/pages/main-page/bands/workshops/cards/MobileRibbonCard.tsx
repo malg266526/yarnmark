@@ -4,7 +4,7 @@ import { useTypedTranslation } from '@/translations/useTypedTranslation';
 import styled from 'styled-components';
 import { Spacing } from '@/styles/spacings';
 import { BackgroundColors, TextColors } from '@/styles/theme';
-import { WorkshopsEntry } from '../workshops';
+import { WorkshopsEntry } from '../workshopsData';
 import { Ribbon } from './Ribbon';
 import { Button, CtaButton } from '@/components/Button.tsx';
 import { useToggle } from '@/hooks/useToggle';

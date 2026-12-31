@@ -2,10 +2,10 @@ import { Band } from '@/components/bands/Band';
 import { BackgroundColors } from '@/styles/theme';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
 import { MultiCarousel } from '@/components/carousels/MultiCarousel';
-import { WorkshopsConfig } from './workshops';
+import { WorkshopsConfig } from './workshopsData';
 import { RibbonCard } from './cards/RibbonCard';
 import { WorkshopModal } from './WorkshopModal';
-import { useWorkshopModalToggle } from './useWorkshopModalToggle';
+import { useWorkshopsModal } from './useWorkshopsModal';
 import { Schedule } from './Schedule';
 import styled from 'styled-components';
 import { Spacing } from '@/styles/spacings';
@@ -30,7 +30,7 @@ const AccordionsWrapper = styled.div`
 export const WorkshopsDesktopBand = ({ id }: WorkshopsBandType) => {
   const t = useTypedTranslation();
 
-  const { isModalOpen, currentWorkshop, toggleModal, close } = useWorkshopModalToggle();
+  const { isModalOpen, currentWorkshop, toggleModal, close } = useWorkshopsModal();
 
   return (
     <Band.CenteredColumn id={id} size="lg" gap="xl" padding="xl" color={BackgroundColors.workshopsBand}>

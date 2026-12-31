@@ -1,5 +1,5 @@
 import { Typography } from '@/components/Typography';
-import { WorkshopsEntry } from '../workshops';
+import { WorkshopsEntry } from '../workshopsData';
 import styled from 'styled-components';
 import { TextColors } from '@/styles/theme';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';

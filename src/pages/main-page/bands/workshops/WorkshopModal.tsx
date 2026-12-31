@@ -4,7 +4,7 @@ import { BackgroundColors, TextColors } from '@/styles/theme';
 import Modal from 'react-modal';
 import { Spacing } from '@/styles/spacings';
 import { DropShadow } from '@/styles/cards';
-import { WorkshopsEntry } from './workshops';
+import { WorkshopsEntry } from './workshopsData';
 import { FlexColumnLayout } from '@/components/FlexColumnLayout';
 import { Picture } from '@/components/Picture';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';

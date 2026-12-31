@@ -3,7 +3,7 @@ import { Typography } from '@/components/Typography';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
 import styled from 'styled-components';
 import { Spacing } from '@/styles/spacings';
-import { WorkshopsEntry } from '../workshops';
+import { WorkshopsEntry } from '../workshopsData';
 import { Ribbon } from './Ribbon';
 import { CtaButton } from '@/components/Button';
 import { CardLayout } from './CardLayout';

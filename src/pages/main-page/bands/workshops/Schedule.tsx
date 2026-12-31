@@ -5,7 +5,7 @@ import { getHallColorKey, HallColors } from '@/styles/theme';
 import { Typography } from '@/components/Typography';
 import { ScreenSize } from '@/styles/screeen-size';
 import { usePhone } from '@/hooks/usePhone';
-import { WorkshopsConfig, WorkshopsEntry } from './workshops';
+import { WorkshopsConfig, WorkshopsEntry } from './workshopsData';
 import { sortByStartTime } from './scheduleUtils';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
 
