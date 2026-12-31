@@ -36,3 +36,18 @@ test('checks workshops band on phone', async ({ page, isMobile, setToggles }) =>
     stylePath: 'tests/styles/hide-header.css'
   });
 });
+
+test('shows the whole rooms map on phone', async ({ page, isMobile, setToggles }) => {
+  test.skip(!isMobile, 'the map was cut off only on phone');
+
+  await setToggles({ bands: { workshopsEnabled: true, workshopsScheduleEnabled: true } });
+
+  await page.goto('/home');
+
+  await page.getByRole('button', { name: 'Workshops rooms map' }).click();
+
+  const map = page.locator('#schedule img');
+  await map.scrollIntoViewIfNeeded();
+
+  await expect(map).toBeInViewport({ ratio: 1 });
+});
