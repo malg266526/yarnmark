@@ -1,10 +1,10 @@
 import { Typography } from '@/components/Typography';
 import styled from 'styled-components';
-import { BorderColors, HallColors, TextColors } from '@/styles/theme';
+import { BackgroundColors, BorderColors, TextColors } from '@/styles/theme';
 import Modal from 'react-modal';
+import { DropShadow } from '@/styles/cards';
 import { Spacing } from '@/styles/spacings';
 import { WorkshopsEntry } from './workshopsData';
-import { getRoomColorKey } from './scheduleUtils';
 import { Picture } from '@/components/Picture';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
 import { Button, CtaButton } from '@/components/Button';
@@ -26,15 +26,16 @@ const WorkshopModalLayout = styled(Modal)`
   border: none;
   outline: none;
   overflow: hidden;
+  box-shadow: ${DropShadow.panel};
 `;
 
-const SheetHead = styled.div<{ $colorKey: keyof typeof HallColors }>`
+const SheetHead = styled.div`
   position: relative;
   display: flex;
   flex-direction: column;
   gap: ${Spacing.xxs};
   padding: ${Spacing.xl} ${Spacing.lg} ${Spacing.md};
-  background: ${({ $colorKey }) => HallColors[$colorKey]};
+  background: ${BackgroundColors.green.strong};
   color: white;
 `;
 
@@ -140,7 +141,7 @@ export const WorkshopModal = ({ isOpen, workshop, close }: WorkshopModalProps) =
         }
       }}
     >
-      <SheetHead $colorKey={getRoomColorKey(room)}>
+      <SheetHead>
         <CloseX type="button" onClick={close} aria-label={t('workshops.close')}>
           <Icon $size="20px" $zIndex={0} $src={closeStrokeIcon} />
         </CloseX>
