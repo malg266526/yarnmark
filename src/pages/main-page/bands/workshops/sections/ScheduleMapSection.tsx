@@ -6,7 +6,7 @@ import { Accordion } from '@/components/accordion/Accordion';
 import { usePhone } from '@/hooks/usePhone';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
 import { ScheduleTable } from './ScheduleTable';
-import { HallMap } from './HallMap';
+import { WorkshopsRoomMap } from './WorkshopsRoomMap';
 
 const AccordionsWrapper = styled.div`
   display: flex;
@@ -32,7 +32,7 @@ export const ScheduleMapSection = ({ id }: ScheduleMapSectionProps) => {
       </Accordion>
 
       <Accordion title={t('workshops.mapTitle')}>
-        <HallMap />
+        <WorkshopsRoomMap />
       </Accordion>
     </AccordionsWrapper>
   );

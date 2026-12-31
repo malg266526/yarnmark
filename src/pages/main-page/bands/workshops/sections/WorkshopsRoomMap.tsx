@@ -29,7 +29,7 @@ const MapWrapper = styled.div`
   }
 `;
 
-export const HallMap = () => {
+export const WorkshopsRoomMap = () => {
   const t = useTypedTranslation();
 
   return (

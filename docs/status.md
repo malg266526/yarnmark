@@ -48,5 +48,5 @@ Pliki: `bands/GoldenPretzelBand.tsx`, `tests/golden-pretzel-band.spec.ts`.
 
 ## Odłożone na później
 
-- [ ] Format daty niespójny między pl i en
+- [x] Format daty niespójny między pl i en. Wynik (2026-12-31): na stronie głównej „17 kwietnia 2027” i „17 April 2027”
 - [ ] Stara cena i kod promocyjny: dalsze zmiany później
