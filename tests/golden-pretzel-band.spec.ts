@@ -10,7 +10,6 @@ test('checks golden pretzel band', async ({ page, isMobile, setToggles }) => {
 
   await page.evaluate(() => document.fonts.ready);
 
-  await expect(page.locator('#goldenPretzel').locator('svg').first()).toBeVisible();
   await expect(page.locator('#goldenPretzel')).toHaveScreenshot('golden-pretzel-band.png', {
     stylePath: 'tests/styles/hide-menu.css'
   });

@@ -21,7 +21,7 @@ import { CruiseBand } from './bands/cruise/CruiseBand';
 import { WorkshopListSection } from './bands/workshops/sections/WorkshopListSection';
 import { ScheduleMapSection } from './bands/workshops/sections/ScheduleMapSection';
 import { AfterBand } from './bands/after/AfterBand';
-import { GoldenPretzelBand } from './bands/GoldenPretzelBand';
+import { GoldenPretzelBand } from './bands/golden-pretzel/GoldenPretzelBand';
 import { TeamAndPartnersBand } from './bands/team-and-partners/TeamAndPartnersBand';
 
 export const MainPage = () => {

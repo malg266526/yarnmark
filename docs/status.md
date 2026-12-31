@@ -39,12 +39,12 @@ Pliki: `main-page/FoodBand.tsx`, `components/ImageButton.tsx`, `tests/food-band.
 
 ### Plebiscyt (`#goldenPretzel`)
 
-Pliki: `bands/GoldenPretzelBand.tsx`, `tests/golden-pretzel-band.spec.ts`.
+Pliki: `bands/golden-pretzel/`, `tests/golden-pretzel-band.spec.ts`.
 
-- [ ] Rok w tytule z `FairEdition.upcomingEditionYear` przez `{{year}}` zamiast wpisanego 2026; poprawić `docs/edition-rollover-active.md`
-- [ ] Style z JSX do pliku stylów, kolor `#FFF8E1` do `theme`
-- [ ] Ikony precla, strzałek karuzeli i kawy pobierają się z `api.iconify.design`: trzymać je w projekcie
-- [ ] Sprawdzić, czy band ma testy jednostkowe i czy są w Vitest; jeśli są w `node:test`, przenieść je na Vitest
+- [x] Rok w tytule z `FairEdition.upcomingEditionYear` przez `{{year}}` zamiast wpisanego 2026; poprawić `docs/edition-rollover-active.md`
+- [x] Style z JSX do pliku stylów, kolor `#FFF8E1` do `theme`
+- [x] Ikony precla, strzałek karuzeli i kawy pobierają się z `api.iconify.design`: trzymać je w projekcie
+- [x] Sprawdzić, czy band ma testy jednostkowe i czy są w Vitest; jeśli są w `node:test`, przenieść je na Vitest. Wynik (2026-12-31): band nie ma testów jednostkowych ani logiki do testowania; pokrywa go `tests/golden-pretzel-band.spec.ts`
 
 ## Odłożone na później
 

@@ -1,19 +1,44 @@
 import { type BrowserContext, type Page, test as base } from '@playwright/test';
 import { ApplicationPage } from './application-page.ts';
 import { WorkshopApplicationPage } from './workshop-application-page.ts';
-import { BandsToggles, TicketsToggles } from '@/configs/toggles.ts';
-import { TicketPrices } from '@/pages/main-page/bands/ticket/ticketsConfig.ts';
+import type { BandsToggles, TicketsToggles } from '@/configs/toggles.ts';
+import type { TicketPrices } from '@/pages/main-page/bands/ticket/ticketsConfig.ts';
 
 const LANGUAGE_STORAGE_KEY = 'language';
 const TOGGLES_FILE = '**/src/configs/toggles.ts*';
 const TICKETS_CONFIG_FILE = '**/src/pages/main-page/bands/ticket/ticketsConfig.ts*';
+
+const DEFAULT_BANDS_TOGGLES: typeof BandsToggles = {
+  foodEnabled: false,
+  hallMapEnabled: false,
+  ticketEnabled: false,
+  cruiseEnabled: false,
+  workshopsEnabled: false,
+  workshopsScheduleEnabled: false,
+  vendorsEnabled: false,
+  afterEnabled: false,
+  goldenPretzelEnabled: false,
+  teamAndPartnersEnabled: false
+};
+
+const DEFAULT_TICKETS_TOGGLES: typeof TicketsToggles = {
+  enabled: false,
+  workshopTickets: false,
+  afterTickets: false
+};
+
+const DEFAULT_TICKET_PRICES: typeof TicketPrices = {
+  regular: 32,
+  promo: 28,
+  promoEnabled: false
+};
 
 type OpenStatutes = (browserLanguage: string, savedLanguage?: string) => Promise<Page>;
 type ChangedToggles = {
   bands?: Partial<typeof BandsToggles>;
   tickets?: Partial<typeof TicketsToggles>;
 };
-type SetToggles = (changedToggles: ChangedToggles) => Promise<void>;
+export type SetToggles = (changedToggles: ChangedToggles) => Promise<void>;
 type SetTicketPrices = (changedPrices: Partial<typeof TicketPrices>) => Promise<void>;
 
 const createTogglesFile = (bandsToggles: typeof BandsToggles, ticketsToggles: typeof TicketsToggles) => `
@@ -24,6 +49,32 @@ const createTogglesFile = (bandsToggles: typeof BandsToggles, ticketsToggles: ty
 const createTicketsConfigFile = (ticketPrices: typeof TicketPrices) => `
   export const TicketPrices = ${JSON.stringify(ticketPrices)};
 `;
+
+const routeToggles = async (target: BrowserContext | Page, changedToggles: ChangedToggles = {}) => {
+  await target.route(TOGGLES_FILE, (route) =>
+    route.fulfill({
+      contentType: 'text/javascript',
+      body: createTogglesFile(
+        { ...DEFAULT_BANDS_TOGGLES, ...changedToggles.bands },
+        { ...DEFAULT_TICKETS_TOGGLES, ...changedToggles.tickets }
+      )
+    })
+  );
+};
+
+const routeTicketPrices = async (target: BrowserContext | Page, changedPrices: Partial<typeof TicketPrices> = {}) => {
+  await target.route(TICKETS_CONFIG_FILE, (route) =>
+    route.fulfill({
+      contentType: 'text/javascript',
+      body: createTicketsConfigFile({ ...DEFAULT_TICKET_PRICES, ...changedPrices })
+    })
+  );
+};
+
+const routeDefaultConfigs = async (context: BrowserContext) => {
+  await routeToggles(context);
+  await routeTicketPrices(context);
+};
 
 export const MENU_SNAPSHOT_TOGGLES: ChangedToggles = {
   bands: {
@@ -38,6 +89,7 @@ export const MENU_SNAPSHOT_TOGGLES: ChangedToggles = {
 };
 
 export const test = base.extend<{
+  defaultConfigs: void;
   submitted: unknown[];
   application: ApplicationPage;
   workshopSubmitted: unknown[];
@@ -46,6 +98,13 @@ export const test = base.extend<{
   setToggles: SetToggles;
   setTicketPrices: SetTicketPrices;
 }>({
+  defaultConfigs: [
+    async ({ context }, provide) => {
+      await routeDefaultConfigs(context);
+      await provide();
+    },
+    { auto: true }
+  ],
   submitted: async ({ page }, provide) => {
     const submitted: unknown[] = [];
 
@@ -96,6 +155,7 @@ export const test = base.extend<{
     await provide(async (browserLanguage, savedLanguage) => {
       const context = await browser.newContext({ locale: browserLanguage });
       contexts.push(context);
+      await routeDefaultConfigs(context);
 
       const page = await context.newPage();
 
@@ -116,24 +176,10 @@ export const test = base.extend<{
     }
   },
   setToggles: async ({ page }, provide) => {
-    await provide(async (changedToggles) => {
-      const bandsToggles = { ...BandsToggles, ...changedToggles.bands };
-      const ticketsToggles = { ...TicketsToggles, ...changedToggles.tickets };
-
-      await page.route(TOGGLES_FILE, (route) =>
-        route.fulfill({ contentType: 'text/javascript', body: createTogglesFile(bandsToggles, ticketsToggles) })
-      );
-    });
+    await provide((changedToggles) => routeToggles(page, changedToggles));
   },
-
   setTicketPrices: async ({ page }, provide) => {
-    await provide(async (changedPrices) => {
-      const ticketPrices = { ...TicketPrices, ...changedPrices };
-
-      await page.route(TICKETS_CONFIG_FILE, (route) =>
-        route.fulfill({ contentType: 'text/javascript', body: createTicketsConfigFile(ticketPrices) })
-      );
-    });
+    await provide((changedPrices) => routeTicketPrices(page, changedPrices));
   }
 });
 

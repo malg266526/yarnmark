@@ -13,6 +13,6 @@ export const BandsToggles = {
   workshopsScheduleEnabled: true,
   vendorsEnabled: true,
   afterEnabled: false,
-  goldenPretzelEnabled: false,
+  goldenPretzelEnabled: true,
   teamAndPartnersEnabled: true
 };

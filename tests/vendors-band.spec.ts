@@ -1,4 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test } from './fixtures.ts';
+import type { Page } from '@playwright/test';
 
 const TEST_LOGO_SVG =
   '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="#793b3b"/></svg>';
@@ -37,11 +38,12 @@ const waitForLoadedLogos = async (page: Page) => {
   }
 };
 
-test('checks vendors band', async ({ page, isMobile }) => {
+test('checks vendors band', async ({ page, isMobile, setToggles }) => {
   test.skip(isMobile, 'the phone layout is different');
   test.skip(!!process.env.CI, 'fedora vs ubuntu differences');
 
   stubVendorsApi(page);
+  await setToggles({ bands: { vendorsEnabled: true } });
   await page.goto('/home');
 
   await page.evaluate(() => document.fonts.ready);
@@ -53,11 +55,12 @@ test('checks vendors band', async ({ page, isMobile }) => {
   });
 });
 
-test('checks vendors band on phone', async ({ page, isMobile }) => {
+test('checks vendors band on phone', async ({ page, isMobile, setToggles }) => {
   test.skip(!isMobile, 'the desktop layout is checked by the vendors band test');
   test.skip(!!process.env.CI, 'fedora vs ubuntu differences');
 
   stubVendorsApi(page);
+  await setToggles({ bands: { vendorsEnabled: true } });
   await page.goto('/home');
 
   await page.evaluate(() => document.fonts.ready);
@@ -74,10 +77,11 @@ test('checks vendors band on phone', async ({ page, isMobile }) => {
   await expect(page.locator('#vendors')).toHaveScreenshot('vendors-band-phone.png');
 });
 
-test('shows the vendor name tooltip on click and keyboard focus', async ({ page, isMobile }) => {
+test('shows the vendor name tooltip on click and keyboard focus', async ({ page, isMobile, setToggles }) => {
   test.skip(isMobile, 'a touch tap fires mouse events around the tap unlike a real desktop mouse');
 
   stubVendorsApi(page);
+  await setToggles({ bands: { vendorsEnabled: true } });
   await page.goto('/home');
 
   const logo = page.getByRole('button', { name: 'Alpaka Yarn Studio' });
@@ -95,9 +99,10 @@ test('shows the vendor name tooltip on click and keyboard focus', async ({ page,
   await expect(tooltip).toBeVisible();
 });
 
-test('lazy-loads vendor logos when the band is reached', async ({ page }) => {
+test('lazy-loads vendor logos when the band is reached', async ({ page, setToggles }) => {
   let logoRequests = 0;
   stubVendorsApi(page, undefined, () => logoRequests++);
+  await setToggles({ bands: { vendorsEnabled: true } });
   await page.goto('/home');
 
   await expect(page.locator('#vendors img').first()).toHaveAttribute('loading', 'lazy');
@@ -106,11 +111,12 @@ test('lazy-loads vendor logos when the band is reached', async ({ page }) => {
   await expect.poll(() => logoRequests).toBe(2);
 });
 
-test('requests vendors only once on phone', async ({ page, isMobile }) => {
+test('requests vendors only once on phone', async ({ page, isMobile, setToggles }) => {
   test.skip(!isMobile, 'only the phone layout used to request vendors more than once');
 
   let assignedStandsCalls = 0;
   stubVendorsApi(page, () => assignedStandsCalls++);
+  await setToggles({ bands: { vendorsEnabled: true } });
   await page.goto('/home');
 
   await expect(page.locator('#vendors').getByRole('img')).toHaveCount(2);

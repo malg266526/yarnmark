@@ -28,7 +28,7 @@ export const en: TranslationsShape = {
       collapseMenu: 'Collapse menu'
     },
     goldenPretzelBand: {
-      title: 'Yarnmark 2026 Golden Pretzel Competition',
+      title: 'Yarnmark {{year}} Golden Pretzel Competition',
       paragraph1: "We invite you to vote for your favourite vendor of this year's edition!",
       paragraph2:
         'At the reception (or together with your gadget) you will receive a voting card. Write down the vendor whose stand impressed you the most and drop the card into the ballot box at the reception.',

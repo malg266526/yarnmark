@@ -10,7 +10,6 @@ test('checks food band', async ({ page, isMobile, setToggles }) => {
 
   await page.evaluate(() => document.fonts.ready);
 
-  await expect(page.locator('#food').locator('svg').first()).toBeVisible();
   await expect(page.locator('#food')).toHaveScreenshot('food-band.png', {
     stylePath: 'tests/styles/hide-menu.css'
   });

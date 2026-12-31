@@ -1,4 +1,5 @@
-import { expect, type Page, test } from '@playwright/test';
+import { expect, test } from './fixtures.ts';
+import type { Page } from '@playwright/test';
 
 const expectLinksInsideCards = async (page: Page) => {
   const band = page.locator('#patterns');

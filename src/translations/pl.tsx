@@ -28,7 +28,7 @@ export const pl = {
       collapseMenu: 'Zwiń menu'
     },
     goldenPretzelBand: {
-      title: 'Plebiscyt o Złotego Obwarzanka Yarnmarku 2026',
+      title: 'Plebiscyt o Złotego Obwarzanka Yarnmarku {{year}}',
       paragraph1: 'Zapraszamy do głosowania na ulubionego wystawcę tegorocznej edycji!',
       paragraph2:
         'Przy recepcji (lub razem z gadżetem) otrzymasz kartę do głosowania. Zapisz na niej wystawcę, którego stoisko urzekło Cię najbardziej i wrzuć karteczkę do urny przy recepcji.',

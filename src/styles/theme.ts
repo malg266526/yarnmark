@@ -10,6 +10,7 @@ export const BackgroundColors = {
   ticketBand: '#ECEBEB', // rgb(236, 235, 235)
   ticketBandDesktop: 'white',
   workshopsBand: '#F9F9F9', // rgb(249, 249, 249)
+  goldenPretzelBand: '#FFF8E1',
   footer: '#f9f9f9',
 
   lastEditionBand: 'rgba(233, 232, 232, 1)',

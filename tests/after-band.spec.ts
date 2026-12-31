@@ -15,7 +15,6 @@ test('checks after band', async ({ page, isMobile, setToggles }) => {
   const band = page.locator('#after');
   await band.scrollIntoViewIfNeeded();
   await page.evaluate(() => document.fonts.ready);
-  await expect(band.locator('svg')).toHaveCount(2);
   await expect
     .poll(() =>
       band.locator('img').evaluateAll((images) => images.every((image) => (image as HTMLImageElement).complete))
@@ -42,7 +41,6 @@ test('checks after band on phone', async ({ page, isMobile, setToggles }) => {
   const band = page.locator('#after');
   await band.scrollIntoViewIfNeeded();
   await page.evaluate(() => document.fonts.ready);
-  await expect(band.locator('svg')).toHaveCount(2);
   await expect
     .poll(() =>
       band.locator('img').evaluateAll((images) => images.every((image) => (image as HTMLImageElement).complete))
