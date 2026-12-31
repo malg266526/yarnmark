@@ -27,19 +27,6 @@ const AccordionsWrapper = styled.div`
   margin: 0 auto;
 `;
 
-const MapWrapper = styled.div`
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding-top: ${Spacing.md};
-
-  img {
-    max-width: 100%;
-    height: auto;
-    border-radius: 8px;
-  }
-`;
-
 export const WorkshopsDesktopBand = ({ id }: WorkshopsBandType) => {
   const t = useTypedTranslation();
 
@@ -56,9 +43,7 @@ export const WorkshopsDesktopBand = ({ id }: WorkshopsBandType) => {
           </Accordion>
 
           <Accordion title={t('workshops.mapTitle')}>
-            <MapWrapper>
-              <WorkshopsMap width={900} />
-            </MapWrapper>
+            <WorkshopsMap width={900} />
           </Accordion>
         </AccordionsWrapper>
       )}

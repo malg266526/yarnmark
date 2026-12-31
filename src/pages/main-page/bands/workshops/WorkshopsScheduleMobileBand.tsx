@@ -18,12 +18,6 @@ const AccordionsWrapper = styled.div`
   width: 100%;
 `;
 
-const CenteredWrapper = styled.div`
-  display: flex;
-  justify-content: center;
-  width: 100%;
-`;
-
 export const WorkshopsScheduleMobileBand = ({ id }: WorkshopsBandType) => {
   const t = useTypedTranslation();
 
@@ -35,9 +29,7 @@ export const WorkshopsScheduleMobileBand = ({ id }: WorkshopsBandType) => {
         </Accordion>
 
         <Accordion title={t('workshops.mapTitle')}>
-          <CenteredWrapper>
-            <WorkshopsMap width={400} />
-          </CenteredWrapper>
+          <WorkshopsMap width={400} />
         </Accordion>
       </AccordionsWrapper>
     </Band.Empty>
