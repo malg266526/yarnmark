@@ -38,6 +38,8 @@ import { UnprefixedTranslationKeys } from '@/translations/useTypedTranslation';
 
 export type Room = 'conference' | 'library' | 'bursa1' | 'bursa2' | 'skein' | 'forum' | 'reading_room';
 
+export type WeekDay = 'saturday' | 'sunday';
+
 export type WorkshopsEntry = {
   topicKey: UnprefixedTranslationKeys;
   time: string;
@@ -59,7 +61,7 @@ export type WorkshopsEntry = {
     other?: string;
   };
   aboutMe?: UnprefixedTranslationKeys;
-  weekDay?: 'saturday' | 'sunday';
+  weekDay?: WeekDay;
 };
 
 export const WorkshopsConfig: WorkshopsEntry[] = [

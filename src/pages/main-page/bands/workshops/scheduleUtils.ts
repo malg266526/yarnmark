@@ -1,5 +1,8 @@
 import { getHallColorKey, HallColors } from '@/styles/theme';
-import { Room } from './workshopsData';
+import { Room, WeekDay } from './workshopsData';
+
+export const filterByWeekDay = <Entry extends { weekDay?: WeekDay }>(entries: Entry[], weekDay: WeekDay) =>
+  entries.filter((entry) => (entry.weekDay ?? 'saturday') === weekDay);
 
 export const WORKSHOPS_ROOMS: readonly Room[] = [
   'library',

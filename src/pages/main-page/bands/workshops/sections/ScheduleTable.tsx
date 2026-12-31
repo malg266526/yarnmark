@@ -5,8 +5,8 @@ import { HallColors } from '@/styles/theme';
 import { Typography } from '@/components/Typography';
 import { ScreenSize } from '@/styles/screeen-size';
 import { usePhone } from '@/hooks/usePhone';
-import { WorkshopsConfig, WorkshopsEntry } from '../workshopsData';
-import { sortByStartTime, WORKSHOPS_ROOMS, getRoomColorKey } from '../scheduleUtils';
+import { WorkshopsConfig, WorkshopsEntry, WeekDay } from '../workshopsData';
+import { sortByStartTime, filterByWeekDay, WORKSHOPS_ROOMS, getRoomColorKey } from '../scheduleUtils';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
 
 const Table = styled.div<{ $columns: number }>`
@@ -81,20 +81,18 @@ const WorkshopTitle = styled(Typography)`
   }
 `;
 
-export const ScheduleTable = () => {
+type ScheduleTableProps = {
+  weekDay: WeekDay;
+};
+
+export const ScheduleTable = ({ weekDay }: ScheduleTableProps) => {
   const isPhone = usePhone();
   const t = useTypedTranslation();
   const fontSize = isPhone ? 'sm' : 'md';
   const titleFontSize = isPhone ? 'sm' : 'md';
   const leadingFontSize = isPhone ? 'xs' : 'sm';
 
-  const saturdayWorkshops = sortByStartTime(
-    WorkshopsConfig.filter((currentWorkshop) => !currentWorkshop.weekDay || currentWorkshop.weekDay === 'saturday')
-  );
-
-  const sundayWorkshops = sortByStartTime(
-    WorkshopsConfig.filter((currentWorkshop) => currentWorkshop.weekDay === 'sunday')
-  );
+  const dayWorkshops = sortByStartTime(filterByWeekDay(WorkshopsConfig, weekDay));
 
   const renderCell = (emptyCellKey: string, workshop?: WorkshopsEntry, color?: keyof typeof HallColors) => {
     if (!workshop) return <EmptyCell key={emptyCellKey} />;
@@ -147,21 +145,5 @@ export const ScheduleTable = () => {
     );
   };
 
-  return (
-    <TableContainer>
-      <Typography $size="lg" $weight="bold" style={{ alignSelf: 'center', position: 'sticky', left: 0 }}>
-        {t('workshops.weekdays.saturday')}
-      </Typography>
-      {renderTable(saturdayWorkshops)}
-
-      <Typography
-        $size="lg"
-        $weight="bold"
-        style={{ marginTop: Spacing.sm, alignSelf: 'center', position: 'sticky', left: 0 }}
-      >
-        {t('workshops.weekdays.sunday')}
-      </Typography>
-      {renderTable(sundayWorkshops)}
-    </TableContainer>
-  );
+  return <TableContainer>{renderTable(dayWorkshops)}</TableContainer>;
 };

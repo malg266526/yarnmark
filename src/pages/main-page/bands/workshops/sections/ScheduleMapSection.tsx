@@ -10,6 +10,7 @@ import { usePhone } from '@/hooks/usePhone';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
 import { ScheduleTable } from './ScheduleTable';
 import { WorkshopsRoomMap } from './WorkshopsRoomMap';
+import { WeekDay } from '../workshopsData';
 
 type RoomsTab = 'schedule' | 'map';
 
@@ -22,14 +23,24 @@ const ScheduleMapCard = styled.div`
   background: white;
   border-radius: ${Radius.xl};
   box-shadow: ${DropShadow.sm};
+
+  @media (max-width: ${ScreenSize.phone}) {
+    padding: ${Spacing.xs};
+  }
 `;
 
 const TabRow = styled.div`
   display: flex;
+  flex-wrap: wrap;
   gap: ${Spacing.xs};
   padding-bottom: ${Spacing.md};
   border-bottom: 0.5px solid ${BorderColors.subtleGreen};
   margin-bottom: ${Spacing.md};
+
+  @media (max-width: ${ScreenSize.phone}) {
+    padding-bottom: ${Spacing.xs};
+    margin-bottom: ${Spacing.xs};
+  }
 `;
 
 const Tab = styled.button<{ $active: boolean }>`
@@ -42,7 +53,7 @@ const Tab = styled.button<{ $active: boolean }>`
 
   @media (max-width: ${ScreenSize.phone}) {
     font-size: ${FontSize.sm};
-    padding: ${Spacing.xs} ${Spacing.sm};
+    padding: ${Spacing.xxs} ${Spacing.xs};
   }
   background: ${({ $active }) => ($active ? BackgroundColors.green.strong : BackgroundColors.green.light)};
   color: ${({ $active }) => ($active ? 'white' : TextColors.secondary)};
@@ -58,6 +69,16 @@ const TableFrame = styled.div`
   overflow-x: auto;
 `;
 
+const DayRow = styled.div`
+  display: flex;
+  gap: ${Spacing.xs};
+  margin-bottom: ${Spacing.md};
+
+  @media (max-width: ${ScreenSize.phone}) {
+    margin-bottom: ${Spacing.xs};
+  }
+`;
+
 type ScheduleMapSectionProps = {
   id?: string;
 };
@@ -65,20 +86,12 @@ type ScheduleMapSectionProps = {
 export const ScheduleMapSection = ({ id }: ScheduleMapSectionProps) => {
   const t = useTypedTranslation();
   const isPhone = usePhone();
-  const [tab, setTab] = useState<RoomsTab>('schedule');
+  const [tab, setTab] = useState<RoomsTab>('map');
+  const [day, setDay] = useState<WeekDay>('saturday');
 
   const card = (
     <ScheduleMapCard>
       <TabRow role="tablist">
-        <Tab
-          type="button"
-          role="tab"
-          aria-selected={tab === 'schedule'}
-          $active={tab === 'schedule'}
-          onClick={() => setTab('schedule')}
-        >
-          {t('workshops.scheduleTitle')}
-        </Tab>
         <Tab
           type="button"
           role="tab"
@@ -88,12 +101,43 @@ export const ScheduleMapSection = ({ id }: ScheduleMapSectionProps) => {
         >
           {t('workshops.mapTitle')}
         </Tab>
+        <Tab
+          type="button"
+          role="tab"
+          aria-selected={tab === 'schedule'}
+          $active={tab === 'schedule'}
+          onClick={() => setTab('schedule')}
+        >
+          {t('workshops.scheduleTitle')}
+        </Tab>
       </TabRow>
 
       {tab === 'schedule' ? (
-        <TableFrame>
-          <ScheduleTable />
-        </TableFrame>
+        <>
+          <DayRow role="tablist" aria-label={t('workshops.scheduleTitle')}>
+            <Tab
+              type="button"
+              role="tab"
+              aria-selected={day === 'saturday'}
+              $active={day === 'saturday'}
+              onClick={() => setDay('saturday')}
+            >
+              {t('workshops.weekdays.saturday')}
+            </Tab>
+            <Tab
+              type="button"
+              role="tab"
+              aria-selected={day === 'sunday'}
+              $active={day === 'sunday'}
+              onClick={() => setDay('sunday')}
+            >
+              {t('workshops.weekdays.sunday')}
+            </Tab>
+          </DayRow>
+          <TableFrame>
+            <ScheduleTable weekDay={day} />
+          </TableFrame>
+        </>
       ) : (
         <WorkshopsRoomMap />
       )}

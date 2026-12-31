@@ -1,5 +1,20 @@
 import { expect, test } from 'vitest';
-import { sortByStartTime, WORKSHOPS_ROOMS, getRoomColorKey } from '../scheduleUtils.ts';
+import { sortByStartTime, filterByWeekDay, WORKSHOPS_ROOMS, getRoomColorKey } from '../scheduleUtils.ts';
+
+test('filterByWeekDay treats entries without a day as saturday', () => {
+  const entries = [{ time: '11:00' }, { time: '12:00', weekDay: 'sunday' as const }, { time: '9:00' }];
+
+  expect(filterByWeekDay(entries, 'saturday')).toEqual([{ time: '11:00' }, { time: '9:00' }]);
+  expect(filterByWeekDay(entries, 'sunday')).toEqual([{ time: '12:00', weekDay: 'sunday' as const }]);
+});
+
+test('filterByWeekDay leaves the input untouched', () => {
+  const entries = [{ time: '11:00' }, { time: '12:00', weekDay: 'sunday' as const }];
+
+  filterByWeekDay(entries, 'sunday');
+
+  expect(entries).toEqual([{ time: '11:00' }, { time: '12:00', weekDay: 'sunday' as const }]);
+});
 
 test('WORKSHOPS_ROOMS lists the rooms in schedule column order', () => {
   expect(WORKSHOPS_ROOMS).toEqual(['library', 'bursa1', 'conference', 'bursa2', 'reading_room', 'forum', 'skein']);
