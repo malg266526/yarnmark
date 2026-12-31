@@ -5,8 +5,8 @@ import { getHallColorKey, HallColors } from '@/styles/theme';
 import { Typography } from '@/components/Typography';
 import { ScreenSize } from '@/styles/screeen-size';
 import { usePhone } from '@/hooks/usePhone';
-import { WorkshopsConfig, WorkshopsEntry } from './workshopsData';
-import { sortByStartTime } from './scheduleUtils';
+import { WorkshopsConfig, WorkshopsEntry } from '../workshopsData';
+import { sortByStartTime } from '../scheduleUtils';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
 
 const Table = styled.div<{ $columns: number }>`
@@ -81,7 +81,7 @@ const WorkshopTitle = styled(Typography)`
   }
 `;
 
-export const Schedule = () => {
+export const ScheduleTable = () => {
   const isPhone = usePhone();
   const t = useTypedTranslation();
   const fontSize = isPhone ? 'sm' : 'md';

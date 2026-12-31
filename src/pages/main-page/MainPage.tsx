@@ -12,14 +12,14 @@ import { WoolPicture } from '@/components/WoolPicture';
 import { BackgroundColors } from '@/styles/theme';
 import { TicketCardBand } from './bands/ticket/TicketCardBand';
 import { PatternsBand } from './bands/patterns/PatternsBand';
-import { WorkshopsDesktopBand } from './bands/workshops/WorkshopsDesktopBand';
+import { WorkshopsBand } from './bands/workshops/WorkshopsBand';
 import { FoodBand } from './FoodBand';
 import { BandsToggles } from '@/configs/toggles';
 import { TicketCard } from './bands/ticket/TicketCard';
 import { VendorsBand } from './bands/vendors/VendorsBand';
 import { CruiseBand } from './bands/cruise/CruiseBand';
-import { WorkshopsMobileBand } from './bands/workshops/WorkshopsMobileBand';
-import { WorkshopsScheduleMobileBand } from './bands/workshops/WorkshopsScheduleMobileBand';
+import { WorkshopListSection } from './bands/workshops/sections/WorkshopListSection';
+import { ScheduleMapSection } from './bands/workshops/sections/ScheduleMapSection';
 import { AfterBand } from './bands/after/AfterBand';
 import { GoldenPretzelBand } from './bands/GoldenPretzelBand';
 import { TeamAndPartnersBand } from './bands/team-and-partners/TeamAndPartnersBand';
@@ -41,12 +41,12 @@ export const MainPage = () => {
           </Band.CenteredColumn>
 
           {BandsToggles.workshopsEnabled && BandsToggles.workshopsScheduleEnabled && (
-            <WorkshopsScheduleMobileBand id="schedule" />
+            <ScheduleMapSection id="schedule" />
           )}
 
           {BandsToggles.cruiseEnabled && <CruiseBand id="cruise" />}
 
-          {BandsToggles.workshopsEnabled && <WorkshopsMobileBand id="workshops" />}
+          {BandsToggles.workshopsEnabled && <WorkshopListSection id="workshops" />}
 
           {BandsToggles.vendorsEnabled && <VendorsBand id="vendors" />}
 
@@ -80,7 +80,7 @@ export const MainPage = () => {
 
           {BandsToggles.cruiseEnabled && <CruiseBand id="cruise" />}
 
-          {BandsToggles.workshopsEnabled && <WorkshopsDesktopBand id="workshops" />}
+          {BandsToggles.workshopsEnabled && <WorkshopsBand id="workshops" />}
 
           {BandsToggles.goldenPretzelEnabled && <GoldenPretzelBand id="goldenPretzel" />}
 

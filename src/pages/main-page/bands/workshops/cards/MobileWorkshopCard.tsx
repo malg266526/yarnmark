@@ -72,11 +72,11 @@ const VerticalRibbonTextWrapper = styled.div`
   justify-content: center;
 `;
 
-interface RibbonCardProps {
+interface MobileWorkshopCardProps {
   workshop: WorkshopsEntry;
 }
 
-export const MobileRibbonCard = ({ workshop }: RibbonCardProps) => {
+export const MobileWorkshopCard = ({ workshop }: MobileWorkshopCardProps) => {
   const t = useTypedTranslation();
   const [isExpanded, toggle, close] = useToggle();
 

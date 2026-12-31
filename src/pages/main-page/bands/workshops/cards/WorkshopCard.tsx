@@ -21,12 +21,12 @@ const InfoSection = styled.div`
   text-align: center;
 `;
 
-interface RibbonCardProps {
+interface WorkshopCardProps {
   workshop: WorkshopsEntry;
   onClick?: (workshop: WorkshopsEntry) => void;
 }
 
-export const RibbonCard = ({ workshop, onClick }: RibbonCardProps) => {
+export const WorkshopCard = ({ workshop, onClick }: WorkshopCardProps) => {
   const t = useTypedTranslation();
 
   return (
