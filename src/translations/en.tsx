@@ -937,6 +937,7 @@ export const en: TranslationsShape = {
       materialsTitle: 'What should you bring?',
       instructor: 'Instructor:',
       aboutInstructor: 'About the instructor:',
+      close: 'Close',
       mapTitle: 'Workshops rooms map',
       mapAlt:
         'Map of the area on Focha Avenue, opposite Błonia: the hall with the conference room, the student dormitory and the library',

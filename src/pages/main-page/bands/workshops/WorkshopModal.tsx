@@ -141,7 +141,7 @@ export const WorkshopModal = ({ isOpen, workshop, close }: WorkshopModalProps) =
       }}
     >
       <SheetHead $colorKey={getRoomColorKey(room)}>
-        <CloseX type="button" onClick={close} aria-label={t('goBack')}>
+        <CloseX type="button" onClick={close} aria-label={t('workshops.close')}>
           <Icon $size="20px" $zIndex={0} $src={closeStrokeIcon} />
         </CloseX>
         <Typography $size="lg" $weight="bold">

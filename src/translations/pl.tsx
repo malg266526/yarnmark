@@ -933,6 +933,7 @@ export const pl = {
       materialsTitle: 'Co przynieść?',
       instructor: 'Prowadząca:',
       aboutInstructor: 'O prowadzącej:',
+      close: 'Zamknij',
       mapTitle: 'Mapa sal warsztatowych',
       mapAlt: 'Mapa okolicy przy alei Focha, naprzeciw Błoń: hala z salą konferencyjną, bursa i biblioteka',
       tutor: 'Prowadzący: ',
