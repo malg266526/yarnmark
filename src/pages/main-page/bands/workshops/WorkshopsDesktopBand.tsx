@@ -6,26 +6,13 @@ import { WorkshopsConfig } from './workshopsData';
 import { RibbonCard } from './cards/RibbonCard';
 import { WorkshopModal } from './WorkshopModal';
 import { useWorkshopsModal } from './useWorkshopsModal';
-import { Schedule } from './Schedule';
-import styled from 'styled-components';
-import { Spacing } from '@/styles/spacings';
-import { WorkshopsMap } from './WorkshopsMap';
-import { Accordion } from '@/components/accordion/Accordion';
 import { BandsToggles } from '@/configs/toggles';
 import { EDITION_TITLE_OPTIONS } from '@/configs/fairEditionConfig';
+import { ScheduleMapSection } from './ScheduleMapSection';
 
 type WorkshopsBandType = {
   id: string;
 };
-
-const AccordionsWrapper = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${Spacing.md};
-  width: 100%;
-  max-width: 1000px;
-  margin: 0 auto;
-`;
 
 export const WorkshopsDesktopBand = ({ id }: WorkshopsBandType) => {
   const t = useTypedTranslation();
@@ -36,17 +23,7 @@ export const WorkshopsDesktopBand = ({ id }: WorkshopsBandType) => {
     <Band.CenteredColumn id={id} size="lg" gap="xl" padding="xl" color={BackgroundColors.workshopsBand}>
       <Band.Title>{t('workshops.title', EDITION_TITLE_OPTIONS)}</Band.Title>
 
-      {BandsToggles.workshopsScheduleEnabled && (
-        <AccordionsWrapper>
-          <Accordion title={t('workshops.scheduleTitle')}>
-            <Schedule />
-          </Accordion>
-
-          <Accordion title={t('workshops.mapTitle')}>
-            <WorkshopsMap />
-          </Accordion>
-        </AccordionsWrapper>
-      )}
+      {BandsToggles.workshopsScheduleEnabled && <ScheduleMapSection />}
 
       <MultiCarousel
         items={WorkshopsConfig.map((workshop, index) => (
