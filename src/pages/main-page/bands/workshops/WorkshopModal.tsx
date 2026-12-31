@@ -1,17 +1,14 @@
 import { Typography } from '@/components/Typography';
 import styled from 'styled-components';
-import { BackgroundColors, TextColors } from '@/styles/theme';
+import { BorderColors, HallColors, TextColors } from '@/styles/theme';
 import Modal from 'react-modal';
 import { Spacing } from '@/styles/spacings';
-import { DropShadow } from '@/styles/cards';
 import { WorkshopsEntry } from './workshopsData';
-import { FlexColumnLayout } from '@/components/FlexColumnLayout';
+import { getRoomColorKey } from './scheduleUtils';
 import { Picture } from '@/components/Picture';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
 import { Button, CtaButton } from '@/components/Button';
-import { RowLayout } from '@/components/RowLayout';
-import { GhostButton } from '@/components/GhostButton';
-import backIcon from '@/assets/figmaIcons/back_arrow_icon.svg';
+import { Expandable } from '@/components/Expandable';
 import closeStrokeIcon from '@/assets/figmaIcons/close_stroke_icon.svg';
 import { Icon } from '@/components/Icon';
 import { TextToListFormatter } from '@/components/TextToListFormatter';
@@ -19,43 +16,63 @@ import { Trans } from 'react-i18next';
 
 const WorkshopModalLayout = styled(Modal)`
   display: flex;
-  width: 800px;
-  max-height: 100%;
-  margin: auto;
-  padding: ${Spacing.md};
-  background-color: white;
-  border-radius: 18px;
-  box-shadow: ${DropShadow.md};
+  flex-direction: column;
+  width: min(480px, 100vw);
+  height: 100vh;
+  max-height: 100vh;
+  margin: 0;
+  padding: 0;
+  background: white;
   border: none;
   outline: none;
-  overflow: auto;
+  overflow: hidden;
 `;
 
-const Beam = styled(FlexColumnLayout)`
-  width: 100%;
-  border-bottom: 0.5px solid ${BackgroundColors.green.strong};
-  background: ${BackgroundColors.green.strong};
-  color: white;
-  padding: ${Spacing.xs} ${Spacing.sm};
-  text-align: center;
-  gap: ${Spacing.xs};
-`;
-
-const ModalContent = styled.div`
+const SheetHead = styled.div<{ $colorKey: keyof typeof HallColors }>`
+  position: relative;
   display: flex;
   flex-direction: column;
-  flex: 1;
   gap: ${Spacing.xxs};
+  padding: ${Spacing.xl} ${Spacing.lg} ${Spacing.md};
+  background: ${({ $colorKey }) => HallColors[$colorKey]};
+  color: white;
 `;
 
-const PriceInfo = styled.div`
-  color: ${TextColors.secondary};
+const CloseX = styled(Button)`
+  position: absolute;
+  top: ${Spacing.md};
+  right: ${Spacing.md};
+  padding: ${Spacing.xs};
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 2px;
+  }
 `;
 
-const WorkshopDescription = styled.div`
+const SheetBody = styled.div`
   display: flex;
-  width: 100%;
-  justify-content: space-evenly;
+  flex-direction: column;
+  gap: ${Spacing.md};
+  padding: ${Spacing.lg};
+  flex: 1;
+  overflow-y: auto;
+`;
+
+const SheetFoot = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: ${Spacing.md};
+  padding: ${Spacing.md} ${Spacing.lg} ${Spacing.lg};
+  border-top: 0.5px solid ${BorderColors.subtleGreen};
+`;
+
+const InfoRow = styled.div`
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
   gap: ${Spacing.xs};
 `;
 
@@ -63,12 +80,41 @@ const WorkshopSectionTitle = styled(Typography)`
   color: ${TextColors.secondary};
 `;
 
-interface WorkshopModalProps {
+const WorkshopSections = ({ workshop }: { workshop: WorkshopsEntry }) => {
+  const t = useTypedTranslation();
+
+  return (
+    <>
+      <Expandable title={<WorkshopSectionTitle $size="md">{t('workshops.learnTitle')}</WorkshopSectionTitle>}>
+        <Typography $size="sm">
+          <TextToListFormatter text={workshop.description ? t(workshop.description) : '-'} />
+        </Typography>
+      </Expandable>
+
+      {workshop.materials && (
+        <Expandable title={<WorkshopSectionTitle $size="md">{t('workshops.materialsTitle')}</WorkshopSectionTitle>}>
+          <Typography $size="sm">
+            <TextToListFormatter text={t(workshop.materials)} />
+          </Typography>
+        </Expandable>
+      )}
+
+      {workshop.aboutMe && (
+        <Expandable title={<WorkshopSectionTitle $size="md">{t('workshops.aboutInstructor')}</WorkshopSectionTitle>}>
+          <Typography $size="sm">
+            <Trans>{workshop.aboutMe ? t(workshop.aboutMe) : '-'}</Trans>
+          </Typography>
+        </Expandable>
+      )}
+    </>
+  );
+};
+
+type WorkshopModalProps = {
   isOpen: boolean;
-  // toggle: () => void;
   workshop?: WorkshopsEntry;
   close: () => void;
-}
+};
 
 export const WorkshopModal = ({ isOpen, workshop, close }: WorkshopModalProps) => {
   const t = useTypedTranslation();
@@ -77,97 +123,60 @@ export const WorkshopModal = ({ isOpen, workshop, close }: WorkshopModalProps) =
     return null;
   }
 
-  const { weekDay, time, room, picture, topicKey, leading, materials, description, aboutMe, price } = workshop;
+  const { weekDay, time, room, picture, topicKey, leading, price, ticketUrl, isSoldOut } = workshop;
 
   return (
     <WorkshopModalLayout
       isOpen={isOpen}
       contentLabel={t(topicKey)}
-      shouldCloseOnOverlayClick={true}
+      shouldCloseOnOverlayClick
       onRequestClose={close}
       ariaHideApp={false}
       style={{
         overlay: {
           display: 'flex',
+          justifyContent: 'flex-end',
           zIndex: 2
         }
       }}
     >
-      <ModalContent>
-        <RowLayout $wide $justify="space-between">
-          <GhostButton onClick={close}>
-            <Icon $size="md" $zIndex={0} $src={backIcon} />
-            <Typography $size="md">{t('goBack')}</Typography>
-          </GhostButton>
+      <SheetHead $colorKey={getRoomColorKey(room)}>
+        <CloseX type="button" onClick={close} aria-label={t('goBack')}>
+          <Icon $size="20px" $zIndex={0} $src={closeStrokeIcon} />
+        </CloseX>
+        <Typography $size="lg" $weight="bold">
+          {time}
+        </Typography>
+        {weekDay && <Typography $size="sm">{t(`workshops.weekdays.${weekDay}`)}</Typography>}
+        <Typography $size="sm">{t(`workshops.room.${room}`)}</Typography>
+      </SheetHead>
 
-          <Button onClick={close}>
-            <Icon $size="lg" $zIndex={0} $src={closeStrokeIcon} />
-          </Button>
-        </RowLayout>
+      <SheetBody>
+        <Picture
+          picture={{ fallbackUrl: picture.fallback, sources: picture.sources }}
+          alt={t(topicKey)}
+          width={130}
+          height={130}
+          style={{ borderRadius: '50%', objectFit: 'cover', alignSelf: 'center' }}
+        />
+        <Typography $size="lg" style={{ textAlign: 'center' }}>
+          {t(topicKey)}
+        </Typography>
+        <InfoRow>
+          <WorkshopSectionTitle $size="md">{t('workshops.instructor')}</WorkshopSectionTitle>
+          <Typography $size="md">{leading}</Typography>
+        </InfoRow>
+        <WorkshopSections workshop={workshop} />
+      </SheetBody>
 
-        <FlexColumnLayout $padding="none" $gap="lg" $width="100%">
-          <Beam>
-            <Typography $size="lg">{time}</Typography>
-            {weekDay && <Typography $size="lg">{t(`workshops.weekdays.${weekDay}`)}</Typography>}
-            <Typography $size="lg">{t(`workshops.room.${room}`)}</Typography>
-          </Beam>
-
-          <Picture
-            picture={{
-              fallbackUrl: picture.fallback,
-              sources: picture.sources
-            }}
-            alt={t(topicKey)}
-            width={150}
-            height={150}
-            style={{ borderRadius: '50%', objectFit: 'cover' }}
-          />
-
-          <RowLayout>
-            <WorkshopSectionTitle $size="md">{t('workshops.instructor')}</WorkshopSectionTitle>
-            <Typography $size="md">{leading}</Typography>
-          </RowLayout>
-
-          <WorkshopDescription>
-            <FlexColumnLayout $padding="none" $gap="sm" $width={materials ? '50%' : '100%'}>
-              <WorkshopSectionTitle $size="md">{t('workshops.learnTitle')}</WorkshopSectionTitle>
-              <Typography $size="sm">
-                <TextToListFormatter text={description ? t(description) : '-'} />
-              </Typography>
-            </FlexColumnLayout>
-
-            {materials && (
-              <FlexColumnLayout $padding="none" $gap="sm" $width="50%">
-                <WorkshopSectionTitle $size="md">{t('workshops.materialsTitle')}</WorkshopSectionTitle>
-                <Typography $size="sm">
-                  <TextToListFormatter text={t(materials)} />
-                </Typography>
-              </FlexColumnLayout>
-            )}
-          </WorkshopDescription>
-
-          {aboutMe && (
-            <>
-              <FlexColumnLayout $padding="none" $gap="sm">
-                <WorkshopSectionTitle $size="md">{t('workshops.aboutInstructor')}</WorkshopSectionTitle>
-                <Typography $size="sm">
-                  <Trans>{aboutMe ? t(aboutMe) : '-'}</Trans>
-                </Typography>
-              </FlexColumnLayout>
-            </>
-          )}
-
-          <PriceInfo>
-            <Typography $size="md">
-              {t('workshops.price')}: {price}zł
-            </Typography>
-          </PriceInfo>
-
-          <CtaButton disabled={workshop.isSoldOut} onClick={() => window.open(workshop.ticketUrl, '_blank')}>
-            {t('workshops.buyTicket')}
-          </CtaButton>
-        </FlexColumnLayout>
-      </ModalContent>
+      <SheetFoot>
+        <Typography $size="md">
+          {t('workshops.price')}: {price}zł
+        </Typography>
+        <CtaButton type="button" disabled={isSoldOut} onClick={() => window.open(ticketUrl, '_blank')}>
+          {t('workshops.buyTicket')}
+        </CtaButton>
+      </SheetFoot>
     </WorkshopModalLayout>
   );
 };

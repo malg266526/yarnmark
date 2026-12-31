@@ -47,7 +47,7 @@ test('shows the whole rooms map on phone', async ({ page, isMobile, setToggles }
 
   await page.goto('/home');
 
-  await page.getByRole('button', { name: 'Workshops rooms map' }).click();
+  await page.getByRole('tab', { name: 'Workshops rooms map' }).click();
 
   const map = page.locator('#schedule img');
   await map.scrollIntoViewIfNeeded();

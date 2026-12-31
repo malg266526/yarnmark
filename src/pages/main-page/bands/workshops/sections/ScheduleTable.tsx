@@ -1,12 +1,12 @@
 import React from 'react';
 import styled from 'styled-components';
 import { Spacing } from '@/styles/spacings';
-import { getHallColorKey, HallColors } from '@/styles/theme';
+import { HallColors } from '@/styles/theme';
 import { Typography } from '@/components/Typography';
 import { ScreenSize } from '@/styles/screeen-size';
 import { usePhone } from '@/hooks/usePhone';
 import { WorkshopsConfig, WorkshopsEntry } from '../workshopsData';
-import { sortByStartTime } from '../scheduleUtils';
+import { sortByStartTime, WORKSHOPS_ROOMS, getRoomColorKey } from '../scheduleUtils';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
 
 const Table = styled.div<{ $columns: number }>`
@@ -96,8 +96,6 @@ export const ScheduleTable = () => {
     WorkshopsConfig.filter((currentWorkshop) => currentWorkshop.weekDay === 'sunday')
   );
 
-  const rooms = ['library', 'bursa1', 'conference', 'bursa2', 'reading_room', 'forum', 'skein'] as const;
-
   const renderCell = (emptyCellKey: string, workshop?: WorkshopsEntry, color?: keyof typeof HallColors) => {
     if (!workshop) return <EmptyCell key={emptyCellKey} />;
 
@@ -114,11 +112,11 @@ export const ScheduleTable = () => {
 
   const renderTable = (workshops: WorkshopsEntry[]) => {
     const workshopsByRoom: Record<string, WorkshopsEntry[]> = {};
-    rooms.forEach((room) => {
+    WORKSHOPS_ROOMS.forEach((room) => {
       workshopsByRoom[room] = workshops.filter((w) => w.room === room);
     });
 
-    const activeRooms = rooms.filter((room) => workshopsByRoom[room].length > 0);
+    const activeRooms = WORKSHOPS_ROOMS.filter((room) => workshopsByRoom[room].length > 0);
 
     if (activeRooms.length === 0) {
       return null;
@@ -138,9 +136,9 @@ export const ScheduleTable = () => {
 
         {Array.from({ length: maxRows }).map((_, rowIndex) => (
           <React.Fragment key={rowIndex}>
-            {activeRooms.map((room, colIndex) => {
+            {activeRooms.map((room) => {
               const workshop = workshopsByRoom[room][rowIndex];
-              const colorKey = getHallColorKey(colIndex);
+              const colorKey = getRoomColorKey(room);
               return renderCell(`empty-${room}-${rowIndex}`, workshop, colorKey);
             })}
           </React.Fragment>

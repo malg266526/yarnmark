@@ -36,7 +36,7 @@ import sisUrlWebp from '@/assets/archive/images/workshops/Sis.webp';
 
 import { UnprefixedTranslationKeys } from '@/translations/useTypedTranslation';
 
-type Room = 'conference' | 'library' | 'bursa1' | 'bursa2' | 'skein' | 'forum' | 'reading_room';
+export type Room = 'conference' | 'library' | 'bursa1' | 'bursa2' | 'skein' | 'forum' | 'reading_room';
 
 export type WorkshopsEntry = {
   topicKey: UnprefixedTranslationKeys;

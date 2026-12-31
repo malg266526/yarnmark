@@ -1,5 +1,13 @@
 import { expect, test } from 'vitest';
-import { sortByStartTime } from '../scheduleUtils.ts';
+import { sortByStartTime, WORKSHOPS_ROOMS, getRoomColorKey } from '../scheduleUtils.ts';
+
+test('WORKSHOPS_ROOMS lists the rooms in schedule column order', () => {
+  expect(WORKSHOPS_ROOMS).toEqual(['library', 'bursa1', 'conference', 'bursa2', 'reading_room', 'forum', 'skein']);
+});
+
+test('getRoomColorKey gives each room one color that cycles the four-color palette', () => {
+  expect(WORKSHOPS_ROOMS.map(getRoomColorKey)).toEqual([100, 200, 300, 400, 100, 200, 300]);
+});
 
 test('sortByStartTime puts the earlier hour first', () => {
   expect(sortByStartTime([{ time: '14:00 - 16:00' }, { time: '11:00 - 13:00' }])).toEqual([

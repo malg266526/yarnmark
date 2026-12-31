@@ -1,3 +1,18 @@
+import { getHallColorKey, HallColors } from '@/styles/theme';
+import { Room } from './workshopsData';
+
+export const WORKSHOPS_ROOMS: readonly Room[] = [
+  'library',
+  'bursa1',
+  'conference',
+  'bursa2',
+  'reading_room',
+  'forum',
+  'skein'
+];
+
+export const getRoomColorKey = (room: Room): keyof typeof HallColors => getHallColorKey(WORKSHOPS_ROOMS.indexOf(room));
+
 type TimedEntry = {
   time: string;
 };
