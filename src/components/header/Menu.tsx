@@ -190,7 +190,7 @@ export const Menu = ({ isVisible, closeMenu }: UpgradedMenuProps) => {
     <RootLayout $isVisible={isVisible} $isOpen={isMenuExpanded} inert={!isVisible} id="menu_root">
       <Section $isOpen={isMenuExpanded}>
         {isPhone ? (
-          <Button onClick={closeMenu}>
+          <Button onClick={closeMenu} aria-label={t('menu.collapseMenu')}>
             <Icon $size="lg" $src={closeMenuIcon} />
           </Button>
         ) : (

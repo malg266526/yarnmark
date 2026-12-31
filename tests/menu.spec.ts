@@ -7,7 +7,7 @@ test('opens the terms from the menu', async ({ page, isMobile }) => {
   await page.goto('/home');
 
   if (isMobile) {
-    await page.getByRole('button', { name: 'Menu' }).click();
+    await page.getByRole('button', { name: 'Menu', exact: true }).click();
   }
 
   await page.getByRole('link', { name: 'Statute' }).click();
@@ -20,7 +20,7 @@ test('sends the first menu link to the core info band and closes the phone menu'
 
   await page.goto('/home');
 
-  await page.getByRole('button', { name: 'Menu' }).click();
+  await page.getByRole('button', { name: 'Menu', exact: true }).click();
   await page.getByRole('link', { name: 'What? Where? How?' }).click();
 
   await expect(page).toHaveURL(/\/home#coreInfo$/);
@@ -63,7 +63,7 @@ test('dims the page behind the open phone menu', async ({ page, isMobile }) => {
 
   await page.goto('/statutes');
 
-  await page.getByRole('button', { name: 'Menu' }).click();
+  await page.getByRole('button', { name: 'Menu', exact: true }).click();
 
   const menu = page.getByRole('navigation');
   await expect(menu).toHaveCSS('width', OPEN_PHONE_MENU_WIDTH);
