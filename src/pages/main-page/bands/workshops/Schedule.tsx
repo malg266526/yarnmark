@@ -6,6 +6,7 @@ import { Typography } from '@/components/Typography';
 import { ScreenSize } from '@/styles/screeen-size';
 import { usePhone } from '@/hooks/usePhone';
 import { WorkshopsConfig, WorkshopsEntry } from './workshops';
+import { sortByStartTime } from './scheduleUtils';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
 
 const Table = styled.div<{ $columns: number }>`
@@ -80,16 +81,6 @@ const WorkshopTitle = styled(Typography)`
   }
 `;
 
-const sortByTime = (workshopsA: WorkshopsEntry, workshopsB: WorkshopsEntry) => {
-  const getMinutes = (timeStr: string) => {
-    const startTime = timeStr.split('-')[0].trim(); // Wyciąga "9:00" z "9:00 - 12:00"
-    const [hours, minutes] = startTime.split(':').map(Number);
-    return hours * 60 + minutes;
-  };
-
-  return getMinutes(workshopsA.time) - getMinutes(workshopsB.time);
-};
-
 export const Schedule = () => {
   const isPhone = usePhone();
   const t = useTypedTranslation();
@@ -97,12 +88,12 @@ export const Schedule = () => {
   const titleFontSize = isPhone ? 'sm' : 'md';
   const leadingFontSize = isPhone ? 'xs' : 'sm';
 
-  const saturdayWorkshops = WorkshopsConfig.filter(
-    (currentWorkshop) => !currentWorkshop.weekDay || currentWorkshop.weekDay === 'saturday'
-  ).sort(sortByTime);
+  const saturdayWorkshops = sortByStartTime(
+    WorkshopsConfig.filter((currentWorkshop) => !currentWorkshop.weekDay || currentWorkshop.weekDay === 'saturday')
+  );
 
-  const sundayWorkshops = WorkshopsConfig.filter((currentWorkshop) => currentWorkshop.weekDay === 'sunday').sort(
-    sortByTime
+  const sundayWorkshops = sortByStartTime(
+    WorkshopsConfig.filter((currentWorkshop) => currentWorkshop.weekDay === 'sunday')
   );
 
   const rooms = ['library', 'bursa1', 'conference', 'bursa2', 'reading_room', 'forum', 'skein'] as const;

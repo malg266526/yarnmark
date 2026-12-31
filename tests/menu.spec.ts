@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, MENU_SNAPSHOT_TOGGLES, test } from './fixtures.ts';
 
 const TALL_DESKTOP_VIEWPORT = { width: 1280, height: 1000 };
 const OPEN_PHONE_MENU_WIDTH = '240px';
@@ -30,9 +30,11 @@ test('sends the first menu link to the core info band and closes the phone menu'
     .toBeGreaterThanOrEqual(page.viewportSize()!.width);
 });
 
-test('checks collapsed menu', async ({ page, isMobile }) => {
+test('checks collapsed menu', async ({ page, isMobile, setToggles }) => {
   test.skip(isMobile, 'the phone menu has a different layout');
   test.skip(!!process.env.CI, 'fedora vs ubuntu differences');
+
+  await setToggles(MENU_SNAPSHOT_TOGGLES);
 
   await page.setViewportSize(TALL_DESKTOP_VIEWPORT);
   await page.goto('/home');
@@ -40,9 +42,11 @@ test('checks collapsed menu', async ({ page, isMobile }) => {
   await expect(page.getByRole('navigation')).toHaveScreenshot('menu-collapsed.png');
 });
 
-test('checks expanded menu', async ({ page, isMobile }) => {
+test('checks expanded menu', async ({ page, isMobile, setToggles }) => {
   test.skip(isMobile, 'the phone menu has a different layout');
   test.skip(!!process.env.CI, 'fedora vs ubuntu differences');
+
+  await setToggles(MENU_SNAPSHOT_TOGGLES);
 
   await page.setViewportSize(TALL_DESKTOP_VIEWPORT);
   await page.goto('/home');

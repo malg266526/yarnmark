@@ -25,6 +25,18 @@ const createTicketsConfigFile = (ticketPrices: typeof TicketPrices) => `
   export const TicketPrices = ${JSON.stringify(ticketPrices)};
 `;
 
+export const MENU_SNAPSHOT_TOGGLES: ChangedToggles = {
+  bands: {
+    workshopsEnabled: true,
+    vendorsEnabled: true,
+    afterEnabled: false,
+    teamAndPartnersEnabled: true,
+    foodEnabled: false,
+    hallMapEnabled: true
+  },
+  tickets: { enabled: false, workshopTickets: true }
+};
+
 export const test = base.extend<{
   submitted: unknown[];
   application: ApplicationPage;

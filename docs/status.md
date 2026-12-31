@@ -13,17 +13,17 @@ Do decyzji:
 
 ### Warsztaty (`#workshops`, `#schedule`)
 
-Pliki: `main-page/workshops/`, `MainPage.tsx` (tytuł na telefonie), `tests/workshops-band.spec.ts`.
+Pliki: `bands/workshops/`, `MainPage.tsx` (tytuł na telefonie), `tests/workshops-band.spec.ts`.
 
 - [ ] „Kup bilet” na telefonie (`MobileRibbonCard.tsx`) i w oknie z opisem (`WorkshopModal.tsx`) prowadzi zawsze do ogólnego biletu `/2832`: użyć `workshop.ticketUrl`; test e2e
 - [ ] „Kup bilet” na karcie otwiera sklep i jednocześnie opis warsztatu: ma otwierać tylko sklep
 - [ ] Telefon: tytuł jest poza `#workshops`, więc link z menu go omija (jak wcześniej u wystawców)
 - [ ] Karty to klikalne `div`: obsługa klawiatury. Na telefonie `id="info-section"` powtarza się 13 razy
 - [ ] „Czego się nauczysz?”, „Co przynieść?”, „Prowadząca:” i „O prowadzącej:” wpisane w kodzie po polsku: przenieść do tłumaczeń, angielska treść do zatwierdzenia
-- [ ] Zdjęcie `Kroopa2` ma 3888×5184px, a wyświetla się na 150px: mniejsze wersje
-- [ ] AVIF mapy sal nigdy się nie ładuje, bo WebP jest na liście przed nim: zamienić kolejność
-- [ ] Przenieść do `bands/workshops/`, wspólny komponent mapy, sortowanie godzin do `*Utils.ts` z testem jednostkowym
-- [ ] Test wizualny na telefonie
+- [x] Zdjęcie `Kroopa2` ma 3888×5184px, a wyświetla się na 150px: mniejsze wersje
+- [x] AVIF mapy sal nigdy się nie ładuje, bo WebP jest na liście przed nim: zamienić kolejność. Wynik (2026-12-30): już działa, `Picture` sam stawia AVIF pierwszy
+- [x] Przenieść do `bands/workshops/`, wspólny komponent mapy, sortowanie godzin do `*Utils.ts` z testem jednostkowym
+- [x] Test wizualny na telefonie
 - [ ] Sprawdzić, czy band ma testy jednostkowe i czy są w Vitest; jeśli są w `node:test`, przenieść je na Vitest
 
 ### Gdzie zjeść (`#food`)

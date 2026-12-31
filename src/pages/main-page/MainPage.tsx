@@ -13,17 +13,17 @@ import { useTypedTranslation } from '@/translations/useTypedTranslation';
 import { BackgroundColors } from '@/styles/theme';
 import { TicketCardBand } from './bands/ticket/TicketCardBand';
 import { PatternsBand } from './bands/patterns/PatternsBand';
-import { WorkshopsDesktopBand } from './workshops/WorkshopsDesktopBand';
+import { WorkshopsDesktopBand } from './bands/workshops/WorkshopsDesktopBand';
 import { FoodBand } from './FoodBand';
 import { BandsToggles } from '@/configs/toggles';
 import { EDITION_TITLE_OPTIONS } from '@/configs/fairEditionConfig';
 import { TicketCard } from './bands/ticket/TicketCard';
 import { VendorsBand } from './bands/vendors/VendorsBand';
 import { CruiseBand } from './bands/cruise/CruiseBand';
-import { WorkshopsScheduleMobileBand } from './workshops/WorkshopsScheduleMobileBand';
+import { WorkshopsScheduleMobileBand } from './bands/workshops/WorkshopsScheduleMobileBand';
 import { AfterBand } from './bands/after/AfterBand';
 import { GoldenPretzelBand } from './bands/GoldenPretzelBand';
-import { WorkshopsMobileSchedule } from './workshops/WorkshopsMobileSchedule';
+import { WorkshopsMobileSchedule } from './bands/workshops/WorkshopsMobileSchedule';
 import { TeamAndPartnersBand } from './bands/team-and-partners/TeamAndPartnersBand';
 
 export const MainPage = () => {

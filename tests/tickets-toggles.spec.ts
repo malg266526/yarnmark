@@ -16,7 +16,7 @@ test('disables buy ticket button when tickets are disabled', async ({ page, setT
 
   await page.goto('/home');
 
-  await expect(page.getByRole('button', { name: 'Buy a ticket', exact: true })).toBeDisabled();
+  await expect(page.locator('#tickets').getByRole('button', { name: 'Buy a ticket', exact: true })).toBeDisabled();
 });
 
 test('keeps buy ticket straight when it was already clicked', async ({ page, setToggles }) => {
@@ -44,7 +44,7 @@ test('hides ticket price when tickets are disabled', async ({ page, setToggles }
 
   await page.goto('/home');
 
-  await expect(page.getByRole('button', { name: 'Buy a ticket', exact: true })).toBeVisible();
+  await expect(page.locator('#tickets').getByRole('button', { name: 'Buy a ticket', exact: true })).toBeVisible();
   await expect(page.getByText('32 zł', { exact: true })).toHaveCount(0);
 });
 

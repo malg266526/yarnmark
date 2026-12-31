@@ -6,13 +6,10 @@ import { WorkshopsConfig } from './workshops';
 import { RibbonCard } from './cards/RibbonCard';
 import { WorkshopModal } from './WorkshopModal';
 import { useWorkshopModalToggle } from './useWorkshopModalToggle';
-import workshopsMapUrlAvif from '@/assets/archive/images/workshops/mapka_warsztaty.avif';
-import workshopsMapUrl from '@/assets/archive/images/workshops/mapka_warsztaty.jfif';
-import workshopsMapUrlWepb from '@/assets/archive/images/workshops/mapka_warsztaty.webp';
 import { Schedule } from './Schedule';
-import { Picture } from '@/components/Picture';
 import styled from 'styled-components';
 import { Spacing } from '@/styles/spacings';
+import { WorkshopsMap } from './WorkshopsMap';
 import { Accordion } from '@/components/accordion/Accordion';
 import { BandsToggles } from '@/configs/toggles';
 import { EDITION_TITLE_OPTIONS } from '@/configs/fairEditionConfig';
@@ -60,17 +57,7 @@ export const WorkshopsDesktopBand = ({ id }: WorkshopsBandType) => {
 
           <Accordion title={t('workshops.mapTitle')}>
             <MapWrapper>
-              <Picture
-                picture={{
-                  fallbackUrl: workshopsMapUrl,
-                  sources: [
-                    { type: 'image/webp', url: workshopsMapUrlWepb },
-                    { type: 'image/avif', url: workshopsMapUrlAvif }
-                  ]
-                }}
-                alt={t('workshops.mapAlt')}
-                width={900}
-              />
+              <WorkshopsMap width={900} />
             </MapWrapper>
           </Accordion>
         </AccordionsWrapper>

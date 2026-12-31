@@ -1,10 +1,7 @@
 import styled from 'styled-components';
 import { Band } from '@/components/bands/Band';
 import { Schedule } from './Schedule';
-import { Picture } from '@/components/Picture';
-import workshopsMapUrl from '@/assets/archive/images/workshops/mapka_warsztaty.jfif';
-import workshopsMapUrlWepb from '@/assets/archive/images/workshops/mapka_warsztaty.webp';
-import workshopsMapUrlAvif from '@/assets/archive/images/workshops/mapka_warsztaty.avif';
+import { WorkshopsMap } from './WorkshopsMap';
 import { Accordion } from '@/components/accordion/Accordion';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
 import { Spacing } from '@/styles/spacings';
@@ -39,23 +36,7 @@ export const WorkshopsScheduleMobileBand = ({ id }: WorkshopsBandType) => {
 
         <Accordion title={t('workshops.mapTitle')}>
           <CenteredWrapper>
-            <Picture
-              picture={{
-                fallbackUrl: workshopsMapUrl,
-                sources: [
-                  {
-                    type: 'image/webp',
-                    url: workshopsMapUrlWepb
-                  },
-                  {
-                    type: 'image/avif',
-                    url: workshopsMapUrlAvif
-                  }
-                ]
-              }}
-              alt={t('workshops.mapAlt')}
-              width={400}
-            />
+            <WorkshopsMap width={400} />
           </CenteredWrapper>
         </Accordion>
       </AccordionsWrapper>
