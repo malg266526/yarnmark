@@ -9,26 +9,23 @@ import { usePhone } from '@/hooks/usePhone';
 import { CoreInfoBand } from './bands/core-info/CoreInfoBand';
 import { Band } from '@/components/bands/Band';
 import { WoolPicture } from '@/components/WoolPicture';
-import { useTypedTranslation } from '@/translations/useTypedTranslation';
 import { BackgroundColors } from '@/styles/theme';
 import { TicketCardBand } from './bands/ticket/TicketCardBand';
 import { PatternsBand } from './bands/patterns/PatternsBand';
 import { WorkshopsDesktopBand } from './bands/workshops/WorkshopsDesktopBand';
 import { FoodBand } from './FoodBand';
 import { BandsToggles } from '@/configs/toggles';
-import { EDITION_TITLE_OPTIONS } from '@/configs/fairEditionConfig';
 import { TicketCard } from './bands/ticket/TicketCard';
 import { VendorsBand } from './bands/vendors/VendorsBand';
 import { CruiseBand } from './bands/cruise/CruiseBand';
+import { WorkshopsMobileBand } from './bands/workshops/WorkshopsMobileBand';
 import { WorkshopsScheduleMobileBand } from './bands/workshops/WorkshopsScheduleMobileBand';
 import { AfterBand } from './bands/after/AfterBand';
 import { GoldenPretzelBand } from './bands/GoldenPretzelBand';
-import { WorkshopsMobileSchedule } from './bands/workshops/WorkshopsMobileSchedule';
 import { TeamAndPartnersBand } from './bands/team-and-partners/TeamAndPartnersBand';
 
 export const MainPage = () => {
   const isPhone = usePhone();
-  const t = useTypedTranslation();
 
   return (
     <PageContent $variant="wide" $padding="none">
@@ -49,14 +46,7 @@ export const MainPage = () => {
 
           {BandsToggles.cruiseEnabled && <CruiseBand id="cruise" />}
 
-          {BandsToggles.workshopsEnabled && (
-            <>
-              <Band.SecondaryTitle>{t('workshops.title', EDITION_TITLE_OPTIONS)}</Band.SecondaryTitle>
-              <Band.Empty id="workshops" padding="xs" color="white">
-                <WorkshopsMobileSchedule />
-              </Band.Empty>
-            </>
-          )}
+          {BandsToggles.workshopsEnabled && <WorkshopsMobileBand id="workshops" />}
 
           {BandsToggles.vendorsEnabled && <VendorsBand id="vendors" />}
 
