@@ -55,7 +55,7 @@ export const pl = {
       gadgetGuaranteed: 'Do pierwszych 1000 zakupionych biletów dołączamy Yarnmarkowy gadżet {{year}}!',
       currentlyUnavailable:
         'Już szykujemy kolejną edycję! Bilety wkrótce, a o starcie sprzedaży damy znać na naszym <0>Instagramie</0>.',
-      promoPrice: 'cena promocyjna do końca lutego',
+      promoPrice: 'cena w preorderze do {{date, datetime(day: numeric; month: long)}}',
       priceAmount: '{{price}} zł'
     },
     location: {

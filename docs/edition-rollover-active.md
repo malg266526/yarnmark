@@ -37,7 +37,7 @@ Przegląd trybów i przełączników: [edition-rollover.md](./edition-rollover.m
 
 - [ ] Ceny: `TicketPrices` w `src/pages/main-page/bands/ticket/ticketsConfig.ts` – `regular`, `promo` i `promoEnabled` (włącza cenę promocyjną)
 - [ ] Koniec sprzedaży online: data w `FairEdition.onlineSalesDeadline` (`src/configs/fairEditionConfig.ts`), godzina w tekście `tickets.onlineDeadline`
-- [ ] Koniec promocji (jeśli `promoEnabled`): tekst `tickets.promoPrice`
+- [ ] Koniec preorderu (jeśli `promoEnabled`): data w `FairEdition.preorderDeadline` (`src/configs/fairEditionConfig.ts`); po tym dniu ręcznie `promoEnabled = false`
 - [ ] Rejs (jeśli `BandsToggles.cruiseEnabled`): `cashmereTicketsBand.map.priceIncludesYarnmarkTicket` i link w `src/pages/main-page/bands/cruise/CruiseBand.tsx` – rok w tekście i URL
 - [ ] Na końcu, gdy cena i link są gotowe: `TicketsToggles.enabled = true`
 

@@ -8,8 +8,8 @@ Analiza z 2026-12-28 (Chromium, wersja angielska, 7 szerokości od 320 do 1920px
 
 Do decyzji:
 
-- [ ] Rejs i plebiscyt nie mają linku w menu: czy dodać?
-- [ ] Adres i Instagram Bezogródka są w danych, ale się nie wyświetlają: pokazać (propozycja) czy usunąć?
+- [x] Rejs i plebiscyt nie mają linku w menu: czy dodać? Decyzja: nie dodajemy
+- [x] Adres i Instagram Bezogródka są w danych, ale się nie wyświetlają: pokazać (propozycja) czy usunąć? Decyzja: nic nie zmieniamy
 
 ### Gdzie zjeść (`#food`)
 
@@ -24,7 +24,7 @@ Pliki: `main-page/FoodBand.tsx`, `components/ImageButton.tsx`, `tests/food-band.
 
 ## Odłożone na później
 
-- [ ] Stara cena i kod promocyjny: dalsze zmiany później
+- [ ] Cena biletu: 28 zł w preorderze do 28 lutego, potem 32 zł. Ceny, data i teksty są gotowe. Zostało: włączyć `promoEnabled` na start preorderu i wyłączyć po 28 lutego
 
 ## React 19: nowe API
 

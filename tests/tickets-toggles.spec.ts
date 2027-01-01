@@ -60,7 +60,7 @@ test('shows promo price next to crossed out regular price when promo is enabled'
 
   await expect(page.getByText('28 zł', { exact: true })).toBeVisible();
   await expect(page.getByText('32 zł', { exact: true })).toHaveCSS('text-decoration-line', 'line-through');
-  await expect(page.getByText('Promo price until the end of February', { exact: true })).toBeVisible();
+  await expect(page.getByText('Pre-order price until 28 February', { exact: true })).toBeVisible();
 });
 
 test('shows only regular price when promo is disabled', async ({ page, setToggles, setTicketPrices }) => {
@@ -71,7 +71,7 @@ test('shows only regular price when promo is disabled', async ({ page, setToggle
 
   await expect(page.getByText('32 zł', { exact: true })).toHaveCSS('text-decoration-line', 'none');
   await expect(page.getByText('28 zł', { exact: true })).toHaveCount(0);
-  await expect(page.getByText('Promo price until the end of February', { exact: true })).toHaveCount(0);
+  await expect(page.getByText('Pre-order price until 28 February', { exact: true })).toHaveCount(0);
 });
 
 test('shows where to buy tickets when tickets are enabled', async ({ page, isMobile, setToggles }) => {

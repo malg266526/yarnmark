@@ -109,7 +109,7 @@ export const en: TranslationsShape = {
         'Online tickets will be available for sale until {{date, datetime(day: numeric)}} {{date, datetime(month: long)}}, 6:00 p.m.',
       availability: 'On the day of the event, tickets will be available at the on-site box office.',
       gadgetGuaranteed: 'A Yarnmark {{year}} gadget is included with the first 1,000 tickets purchased!',
-      promoPrice: 'Promo price until the end of February',
+      promoPrice: 'Pre-order price until {{date, datetime(day: numeric)}} {{date, datetime(month: long)}}',
       priceAmount: '{{price}} zł'
     },
     location: {
