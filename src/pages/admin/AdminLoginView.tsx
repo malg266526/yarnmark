@@ -1,4 +1,4 @@
-import { type MutableRefObject } from 'react';
+import { type RefObject } from 'react';
 import { Typography } from '@/components/Typography';
 import { UtilityPageHeader } from '@/components/UtilityPageHeader';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
@@ -7,7 +7,7 @@ import type { AdminAuthState } from './adminAuthUtils';
 
 interface AdminLoginViewProps {
   authState: Exclude<AdminAuthState, 'authenticated'>;
-  googleButtonRef: MutableRefObject<HTMLDivElement | null>;
+  googleButtonRef: RefObject<HTMLDivElement | null>;
 }
 
 export const AdminLoginView = ({ authState, googleButtonRef }: AdminLoginViewProps) => {

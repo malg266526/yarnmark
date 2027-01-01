@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { forwardRef, ReactNode, useCallback, useEffect, useRef, useState } from 'react';
+import { ReactNode, useRef, useState } from 'react';
 import { Spacing } from '@/styles/spacings';
 import { ScreenSize } from '@/styles/screeen-size';
 import skeinIconSrc from '@/assets/images/yarnmark/indicator_skein_green.svg';
@@ -86,54 +86,24 @@ const getOffsetByPosition = (position: number, gap: number, padding: number) => 
   return `${position * (CardWidth + gap + padding)}px`;
 };
 
-const getIndexesOrderedByPositionInCarousel = (firstCardIndex: number, length: number): number[] => {
-  const originArray = Array.from(Array(length).keys());
-
-  return [...originArray.slice(firstCardIndex, length), ...originArray.slice(0, firstCardIndex)];
-};
-
 export const MultiCarousel = ({ items, style = DefaultStyleConfig }: MultiCarouselProps) => {
-  const itemsRef = useRef<HTMLDivElement[]>([]);
   const slidesContainerRef = useRef<HTMLDivElement>(null);
 
   const t = useTypedTranslation();
   const [firstCardIndex, setFirstCardIndex] = useState(0);
 
-  const moveByOffset = useCallback(
-    (originPosition: number, newPosition: number) => {
-      const slideRef = itemsRef.current[originPosition];
-
-      if (slideRef) {
-        slideRef.style.left = getOffsetByPosition(newPosition, style?.gap, style?.padding);
-      }
-    },
-    [style?.gap, style?.padding]
-  );
-
-  const reorderSlides = useCallback(
-    (firstIndex: number) => {
-      setFirstCardIndex(firstIndex);
-
-      const orderedSlides = getIndexesOrderedByPositionInCarousel(firstIndex, items.length);
-      orderedSlides.forEach((position, index) => moveByOffset(position, index));
-    },
-    [items.length, moveByOffset]
-  );
-
-  useEffect(() => {
-    reorderSlides(0);
-  }, [reorderSlides]);
+  const getSlidePosition = (index: number) => (index - firstCardIndex + items.length) % items.length;
 
   const goBack = () => {
     const updatedIndex = firstCardIndex > 0 ? firstCardIndex - 1 : items.length - 1;
 
-    reorderSlides(updatedIndex);
+    setFirstCardIndex(updatedIndex);
   };
 
   const goNext = () => {
     const updatedIndex = firstCardIndex < items.length ? firstCardIndex + 1 : 1;
 
-    reorderSlides(updatedIndex);
+    setFirstCardIndex(updatedIndex);
   };
 
   return (
@@ -149,11 +119,7 @@ export const MultiCarousel = ({ items, style = DefaultStyleConfig }: MultiCarous
             {items.map((item, index) => (
               <MultiCarouselSlide
                 key={`slide_item_${index}`}
-                ref={(node) => {
-                  if (node) {
-                    itemsRef.current[index] = node;
-                  }
-                }}
+                $left={getOffsetByPosition(getSlidePosition(index), style.gap, style.padding)}
               >
                 {item}
               </MultiCarouselSlide>
@@ -175,15 +141,15 @@ export const MultiCarousel = ({ items, style = DefaultStyleConfig }: MultiCarous
 
 interface MultiCarouselSlideProps {
   children: ReactNode;
-  left?: number;
+  $left: string;
 }
 
-const SlideRoot = styled.div`
+const SlideRoot = styled.div<{ $left: string }>`
   position: absolute;
+  left: ${({ $left }) => $left};
   transition: all 0.1s linear;
 `;
 
-const MultiCarouselSlide = forwardRef<HTMLDivElement, MultiCarouselSlideProps>(({ children }, ref) => {
-  return <SlideRoot ref={ref}>{children}</SlideRoot>;
-});
-MultiCarouselSlide.displayName = 'MultiCarouselSlide';
+const MultiCarouselSlide = ({ children, $left }: MultiCarouselSlideProps) => {
+  return <SlideRoot $left={$left}>{children}</SlideRoot>;
+};

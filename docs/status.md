@@ -32,9 +32,9 @@ Analiza kodu z 2027-01-01. Projekt działa już na React 19.3.1, więc to porzą
 
 ### 1. Refy i typy
 
-- [ ] `ImageButton.tsx`: `ref` jako zwykły prop zamiast `forwardRef`, usunąć `displayName`. Zrobić razem z punktami „Gdzie zjeść”: po naprawie przewijania `ref` może być tu w ogóle niepotrzebny
-- [ ] `MultiCarousel.tsx` (`MultiCarouselSlide`): pozycję slajdu liczyć w renderze z `firstCardIndex` i przekazać propem. Znikają wtedy `forwardRef`, `itemsRef`, `moveByOffset` i `useEffect`
-- [ ] `AdminLoginView.tsx`: przestarzały `MutableRefObject` → `RefObject`
+- [x] `ImageButton.tsx`: `ref` jako zwykły prop zamiast `forwardRef`, usunąć `displayName`. `ref` zostaje, bo nadal jest używany przez `framedBoxRef` w `FoodBand.tsx`; jego ewentualne usunięcie czeka na naprawę przewijania (punkt „Gdzie zjeść” wyżej)
+- [x] `MultiCarousel.tsx` (`MultiCarouselSlide`): pozycja slajdu liczona w renderze z `firstCardIndex` i przekazywana propem `$left`; zniknęły `forwardRef`, `itemsRef`, `moveByOffset`, `useEffect` oraz martwy `reorderSlides` i `getIndexesOrderedByPositionInCarousel`
+- [x] `AdminLoginView.tsx`: przestarzały `MutableRefObject` → `RefObject`
 - [ ] `useNewsletterForm.ts`, `useStandForm.ts`: przestarzały `FormEvent` → `SubmitEvent` z Reacta
 - [ ] `useOnClickOutside.ts` nie jest nigdzie używany: usunąć
 
