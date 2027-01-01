@@ -35,14 +35,14 @@ Analiza kodu z 2027-01-01. Projekt działa już na React 19.3.1, więc to porzą
 - [x] `ImageButton.tsx`: `ref` jako zwykły prop zamiast `forwardRef`, usunąć `displayName`. `ref` zostaje, bo nadal jest używany przez `framedBoxRef` w `FoodBand.tsx`; jego ewentualne usunięcie czeka na naprawę przewijania (punkt „Gdzie zjeść” wyżej)
 - [x] `MultiCarousel.tsx` (`MultiCarouselSlide`): pozycja slajdu liczona w renderze z `firstCardIndex` i przekazywana propem `$left`; zniknęły `forwardRef`, `itemsRef`, `moveByOffset`, `useEffect` oraz martwy `reorderSlides` i `getIndexesOrderedByPositionInCarousel`
 - [x] `AdminLoginView.tsx`: przestarzały `MutableRefObject` → `RefObject`
-- [ ] `useNewsletterForm.ts`, `useStandForm.ts`: przestarzały `FormEvent` → `SubmitEvent` z Reacta
-- [ ] `useOnClickOutside.ts` nie jest nigdzie używany: usunąć
+- [x] `useNewsletterForm.ts`, `useStandForm.ts`: przestarzały `FormEvent` → `SubmitEvent` z Reacta
+- [x] `useOnClickOutside.ts` nie jest nigdzie używany: usunąć
 
 ### 2. `useEffectEvent` zamiast refów z najnowszą wartością
 
-- [ ] `useStandDrag.ts`: usunąć `updateStandRef`, `currentStandRef`, `setCurrentStandRef` (zapis do refa w trakcie renderu) i wyłączoną regułę `exhaustive-deps`. `endDrag` jest też wywoływane z `Editor.tsx`, a funkcji z `useEffectEvent` wolno używać tylko w efektach: nasłuch `mouseup` dostaje osobną funkcję
-- [ ] `useVendorsApplications.ts`: usunąć refy ustawień dźwięku i efekt, który je synchronizuje; zmiana dźwięku nadal nie może restartować odpytywania
-- [ ] `useStandRemoval.ts`: nie podpinać `keydown` od nowa przy każdej zmianie stoisk
+- [x] `useStandDrag.ts`: usunąć `updateStandRef`, `currentStandRef`, `setCurrentStandRef` (zapis do refa w trakcie renderu) i wyłączoną regułę `exhaustive-deps`. `endDrag` jest też wywoływane z `Editor.tsx`, a funkcji z `useEffectEvent` wolno używać tylko w efektach: nasłuch `mouseup` dostaje osobną funkcję
+- [x] `useVendorsApplications.ts`: usunąć refy ustawień dźwięku i efekt, który je synchronizuje; zmiana dźwięku nadal nie może restartować odpytywania
+- [x] `useStandRemoval.ts`: nie podpinać `keydown` od nowa przy każdej zmianie stoisk
 
 ### 3. Formularze i zapisy
 

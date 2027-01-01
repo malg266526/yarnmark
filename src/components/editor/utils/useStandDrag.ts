@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { Coordinate, StandProps } from '../StandProps';
 import { useEditor } from '../EditorContext';
 import { getMovedStandBox, getStandBoxSize, getStandOrigin, StandBox, StandBoxSize } from './moveStand';
@@ -19,12 +19,6 @@ export interface StandDragPreview {
 
 export const useStandDrag = () => {
   const { updateStand, currentStand, setCurrentStand } = useEditor();
-  const updateStandRef = useRef(updateStand);
-  updateStandRef.current = updateStand;
-  const currentStandRef = useRef(currentStand);
-  currentStandRef.current = currentStand;
-  const setCurrentStandRef = useRef(setCurrentStand);
-  setCurrentStandRef.current = setCurrentStand;
 
   const [preview, setPreview] = useState<StandDragPreview | null>(null);
   const dragRef = useRef<DragState | null>(null);
@@ -76,10 +70,10 @@ export const useStandDrag = () => {
     if (drag.moved) {
       const movedStand = { ...drag.stand, start: drag.box.start, end: drag.box.end };
 
-      updateStandRef.current(movedStand);
+      updateStand(movedStand);
 
-      if (currentStandRef.current.id === movedStand.id) {
-        setCurrentStandRef.current(movedStand);
+      if (currentStand.id === movedStand.id) {
+        setCurrentStand(movedStand);
       }
     }
 
@@ -94,11 +88,14 @@ export const useStandDrag = () => {
     return moved;
   };
 
+  const handleWindowMouseUp = useEffectEvent(endDrag);
+
   useEffect(() => {
-    const handleWindowMouseUp = () => endDrag();
-    window.addEventListener('mouseup', handleWindowMouseUp);
-    return () => window.removeEventListener('mouseup', handleWindowMouseUp);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    const onWindowMouseUp = () => handleWindowMouseUp();
+
+    window.addEventListener('mouseup', onWindowMouseUp);
+
+    return () => window.removeEventListener('mouseup', onWindowMouseUp);
   }, []);
 
   return {

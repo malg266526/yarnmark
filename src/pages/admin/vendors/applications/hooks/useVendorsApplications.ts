@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useEffectEvent, useRef } from 'react';
 import { useAdminSession } from '../../../useAdminSession';
 import {
   deleteVendorApplication,
@@ -34,13 +34,18 @@ export const useVendorsApplications = () => {
   const knownApplicationIdsRef = useRef<ReadonlySet<string> | null>(null);
   const [isNewVendorSoundEnabled] = useNewVendorSoundSetting();
   const [newVendorSoundVariant] = useNewVendorSoundVariantSetting();
-  const isNewVendorSoundEnabledRef = useRef(isNewVendorSoundEnabled);
-  const newVendorSoundVariantRef = useRef(newVendorSoundVariant);
 
-  useEffect(() => {
-    isNewVendorSoundEnabledRef.current = isNewVendorSoundEnabled;
-    newVendorSoundVariantRef.current = newVendorSoundVariant;
-  }, [isNewVendorSoundEnabled, newVendorSoundVariant]);
+  const playSoundForNewVendors = useEffectEvent(
+    (knownApplicationIds: ReadonlySet<string> | null, fetchedApplications: VendorApplication[]) => {
+      if (
+        isNewVendorSoundEnabled &&
+        knownApplicationIds &&
+        findNewVendorApplicationIds(knownApplicationIds, fetchedApplications).length > 0
+      ) {
+        void playNewVendorSound(newVendorSoundVariant);
+      }
+    }
+  );
 
   useEffect(() => {
     let isActive = true;
@@ -52,15 +57,7 @@ export const useVendorsApplications = () => {
             return;
           }
 
-          const knownApplicationIds = knownApplicationIdsRef.current;
-
-          if (
-            isNewVendorSoundEnabledRef.current &&
-            knownApplicationIds &&
-            findNewVendorApplicationIds(knownApplicationIds, fetchedApplications).length > 0
-          ) {
-            void playNewVendorSound(newVendorSoundVariantRef.current);
-          }
+          playSoundForNewVendors(knownApplicationIdsRef.current, fetchedApplications);
 
           knownApplicationIdsRef.current = new Set(fetchedApplications.map(({ id }) => id));
           setApplications(fetchedApplications);
