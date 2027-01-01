@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { sortByStartTime, filterByWeekDay, WORKSHOPS_ROOMS, getRoomColorKey } from '../scheduleUtils.ts';
+import { sortByStartTime, filterByWeekDay, WORKSHOPS_ROOMS, getRoomColorKey, groupByRoom } from '../scheduleUtils.ts';
 
 test('filterByWeekDay treats entries without a day as saturday', () => {
   const entries = [{ time: '11:00' }, { time: '12:00', weekDay: 'sunday' as const }, { time: '9:00' }];
@@ -58,4 +58,37 @@ test('sortByStartTime leaves the input untouched', () => {
   sortByStartTime(entries);
 
   expect(entries).toEqual([{ time: '14:00' }, { time: '11:00' }]);
+});
+
+test('groupByRoom orders the rooms like the schedule columns and skips empty rooms', () => {
+  const entries = [{ room: 'skein' as const }, { room: 'library' as const }, { room: 'bursa2' as const }];
+
+  expect(groupByRoom(entries)).toEqual([
+    { room: 'library', entries: [{ room: 'library' }] },
+    { room: 'bursa2', entries: [{ room: 'bursa2' }] },
+    { room: 'skein', entries: [{ room: 'skein' }] }
+  ]);
+});
+
+test('groupByRoom keeps the order of entries within a room', () => {
+  const entries = [
+    { room: 'forum' as const, time: '9:00' },
+    { room: 'library' as const, time: '10:00' },
+    { room: 'forum' as const, time: '14:00' }
+  ];
+
+  expect(groupByRoom(entries)).toEqual([
+    { room: 'library', entries: [{ room: 'library', time: '10:00' }] },
+    {
+      room: 'forum',
+      entries: [
+        { room: 'forum', time: '9:00' },
+        { room: 'forum', time: '14:00' }
+      ]
+    }
+  ]);
+});
+
+test('groupByRoom returns no groups when there are no entries', () => {
+  expect(groupByRoom([])).toEqual([]);
 });

@@ -50,14 +50,7 @@ export const MainPage = () => {
 
           {BandsToggles.vendorsEnabled && <VendorsBand id="vendors" />}
 
-          {BandsToggles.goldenPretzelEnabled && (
-            <>
-              <GoldenPretzelBand id="goldenPretzel" />
-              <GoldenPretzelBand id="goldenPretzelMedallion" variant="medallion" />
-              <GoldenPretzelBand id="goldenPretzelFrame" variant="frame" />
-              <GoldenPretzelBand id="goldenPretzelJourney" variant="journey" />
-            </>
-          )}
+          {BandsToggles.goldenPretzelEnabled && <GoldenPretzelBand id="goldenPretzel" />}
 
           {BandsToggles.afterEnabled && <AfterBand id="after" />}
 
@@ -89,14 +82,7 @@ export const MainPage = () => {
 
           {BandsToggles.workshopsEnabled && <WorkshopsBand id="workshops" />}
 
-          {BandsToggles.goldenPretzelEnabled && (
-            <>
-              <GoldenPretzelBand id="goldenPretzel" />
-              <GoldenPretzelBand id="goldenPretzelMedallion" variant="medallion" />
-              <GoldenPretzelBand id="goldenPretzelFrame" variant="frame" />
-              <GoldenPretzelBand id="goldenPretzelJourney" variant="journey" />
-            </>
-          )}
+          {BandsToggles.goldenPretzelEnabled && <GoldenPretzelBand id="goldenPretzel" />}
 
           {BandsToggles.afterEnabled && <AfterBand id="after" />}
 

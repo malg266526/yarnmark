@@ -31,3 +31,9 @@ const getStartMinutes = (time: string) => {
 
 export const sortByStartTime = <Entry extends TimedEntry>(entries: Entry[]) =>
   [...entries].sort((first, second) => getStartMinutes(first.time) - getStartMinutes(second.time));
+
+export const groupByRoom = <Entry extends { room: Room }>(entries: Entry[]) =>
+  WORKSHOPS_ROOMS.map((room) => ({
+    room,
+    entries: entries.filter((entry) => entry.room === room)
+  })).filter((group) => group.entries.length > 0);
