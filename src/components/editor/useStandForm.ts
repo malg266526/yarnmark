@@ -41,7 +41,7 @@ export const useStandForm = (onAddStand: (stand: StandProps) => void) => {
 
   const isValid = !!currentStand.index && !!currentStand.type;
 
-  const submit = (e: React.FormEvent) => {
+  const submit = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (!isValid) {
