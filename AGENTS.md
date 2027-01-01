@@ -1,5 +1,19 @@
 # Agent Rules
 
+## Design Proposals
+
+When the user asks for a design proposal (visual change, UX idea, "zaproponuj lepszy design", "co byś zmienił", similar):
+
+- Never deliver the proposal as prose/tables in chat. Terminal text is not acceptable as a design proposal — the user cannot judge a design without seeing it.
+- Never modify the original band / page / component. Treat the user's existing design as read-only unless the user explicitly says "apply it" or "change it".
+- Copy-paste the component/band under evaluation into a new file (per-variant), then implement each variant. The original stays intact.
+- Always provide **at least 2 proposals** per design request. More is fine; one is never enough.
+- Wire the proposals to a preview route (e.g. `/design-proposals/<unit>`) or mount them side-by-side on a temporary showcase page, so the user can open them in the browser and interact with them. The route/page is scaffolding I add — flag it in the summary so the user can remove it or ask me to remove it once a variant is chosen.
+- Never apply a proposal to the production file on my own initiative; wait for explicit user approval.
+- Once a variant is approved and applied, the task is not done until the scaffolding is gone: remove the preview route and its import, the showcase page, and every proposal / copy-of-original file. A finished task leaves zero rejected variants, dead preview code, or temporary routes. Treat applied changes as the last step that must also clean up, not the first.
+
+Each design proposal summary must end with the browser URL and clickable steps so the user can open the preview and compare variants.
+
 ## Scope & Change Discipline
 
 - Do only what the task asks. Make the smallest change that fully solves it. No drive-by refactors, renames, reformatting, or "while I'm here" cleanups.
