@@ -30,6 +30,24 @@ test('sends the first menu link to the core info band and closes the phone menu'
     .toBeGreaterThanOrEqual(page.viewportSize()!.width);
 });
 
+test('closes the phone menu with the close button', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'the desktop menu is always visible');
+
+  await page.goto('/home');
+
+  const menuButton = page.getByRole('button', { name: 'Menu', exact: true });
+  await expect(menuButton).toHaveAttribute('aria-expanded', 'false');
+
+  await menuButton.click();
+  await expect(menuButton).toHaveAttribute('aria-expanded', 'true');
+
+  await page.getByRole('button', { name: 'Collapse menu' }).click();
+  await expect(menuButton).toHaveAttribute('aria-expanded', 'false');
+  await expect
+    .poll(async () => (await page.getByRole('navigation').boundingBox())?.x ?? 0)
+    .toBeGreaterThanOrEqual(page.viewportSize()!.width);
+});
+
 test('checks collapsed menu', async ({ page, isMobile, setToggles }) => {
   test.skip(isMobile, 'the phone menu has a different layout');
   test.skip(!!process.env.CI, 'fedora vs ubuntu differences');

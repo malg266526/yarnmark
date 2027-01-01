@@ -19,9 +19,9 @@ Każda nowa lub zmieniona nazwa (`aria-label`, `alt`, komunikat) wymaga zatwierd
 
 ### Nazwy kontrolek
 
-- [ ] Przycisk zamykania menu na telefonie nie ma nazwy (`Menu.tsx`, sam `Icon`)
+- [x] Przycisk zamykania menu na telefonie nie ma nazwy (`Menu.tsx`, sam `Icon`). Wynik (2026-12-31): ma nazwę „Zwiń menu” / „Collapse menu”
 - [ ] Pole „Dodatkowe informacje” nie ma etykiety, tylko `placeholder` (`WorkshopFormAdditionalInfoSection.tsx:21`)
-- [ ] Przycisk „Menu” na telefonie nie mówi, czy menu jest otwarte: brak `aria-expanded` (`Header.tsx:72`)
+- [x] Przycisk „Menu” na telefonie nie mówi, czy menu jest otwarte: brak `aria-expanded` (`Header.tsx:72`). Wynik (2026-12-31): dodane, test e2e w `tests/menu.spec.ts`
 
 ### Kontrast (wymagane 4,5:1)
 
