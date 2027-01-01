@@ -3,6 +3,8 @@ import { ImageButton } from '@/components/ImageButton';
 import { Icon } from '@/components/Icon';
 import burgerImageUrl from '@/assets/iconify/burger.svg';
 import cupcakeImageUrl from '@/assets/iconify/cupcake.svg';
+import coffeeIcon from '@/assets/iconify/coffee.svg';
+import menuRestaurantIcon from '@/assets/iconify/menu-restaurant.svg';
 import { FramedBox } from '@/components/FramedBox';
 import { FlexColumnLayout } from '@/components/FlexColumnLayout';
 import { ReactNode, useCallback, useRef, useState } from 'react';
@@ -21,7 +23,6 @@ import { ScreenSize } from '@/styles/screeen-size';
 import { Spacing } from '@/styles/spacings';
 import { Typography } from '@/components/Typography';
 import { Band } from '@/components/bands/Band';
-import { Icon as IconifyIcon } from '@iconify/react';
 import { RowLayout } from '@/components/RowLayout';
 
 type ActiveButtonType = 'foodtruckBezogrodek' | 'coffeehouse' | 'bikeCafe';
@@ -219,7 +220,7 @@ export const FoodBand = ({ id }: FoodBandType) => {
 
           <ImageButton
             active={activeButton === 'bikeCafe'}
-            icon={<IconifyIcon icon="mdi:coffee" width="24" height="24" />}
+            icon={<Icon $size="24px" $src={coffeeIcon} />}
             onClick={() => onRestaurantClick('bikeCafe')}
           >
             Bike Cafee
@@ -241,7 +242,7 @@ export const FoodBand = ({ id }: FoodBandType) => {
               <RowLayout $align="flex-start">
                 {activeButtonToImage[activeButton].menuUrl && (
                   <a href={activeButtonToImage[activeButton].menuUrl} target="_blank" rel="noreferrer">
-                    <IconifyIcon color="black" icon="hugeicons:menu-restaurant" width="40" height="40" />
+                    <Icon $size="lg" $src={menuRestaurantIcon} />
                   </a>
                 )}
               </RowLayout>

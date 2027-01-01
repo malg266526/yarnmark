@@ -28,7 +28,7 @@ export const pl = {
       collapseMenu: 'Zwiń menu'
     },
     goldenPretzelBand: {
-      title: 'Plebiscyt o Złotego Obwarzanka Yarnmarku 2026',
+      title: 'Plebiscyt o Złotego Obwarzanka Yarnmarku {{year}}',
       paragraph1: 'Zapraszamy do głosowania na ulubionego wystawcę tegorocznej edycji!',
       paragraph2:
         'Przy recepcji (lub razem z gadżetem) otrzymasz kartę do głosowania. Zapisz na niej wystawcę, którego stoisko urzekło Cię najbardziej i wrzuć karteczkę do urny przy recepcji.',
@@ -40,7 +40,7 @@ export const pl = {
       buyTicket: 'Kup bilet',
       clickHere: 'Kliknij tu',
       price: 'Koszt',
-      eventDateProvisional: '{{date, datetime}}',
+      eventDateProvisional: '{{date, datetime(dateStyle: long)}}',
       yarnmarkTicket: 'Bilet na Yarnmark',
       yarnmarkTickets: 'Bilety na Yarnmark',
       cruise: 'Dziergostatek',
@@ -50,7 +50,7 @@ export const pl = {
       keepYourEmail: 'Zachowaj email z numerem biletu, który dostaniesz po zakupie biletu.',
       proofOfPurchase: 'Ten dowód zakupu okażesz przy wejściu na Yarnmark',
       onlineDeadline:
-        'Bilety online będą dostępne w sprzedaży do {{date, datetime(day: 2-digit)}}.{{date, datetime(month: 2-digit)}}, do godz. 18:00.',
+        'Bilety online będą dostępne w sprzedaży do {{date, datetime(day: numeric; month: long)}}, do godz. 18:00.',
       availability: 'W dniu wydarzenia bilety będą dostępne w kasie na miejscu.',
       gadgetGuaranteed: 'Do pierwszych 1000 zakupionych biletów dołączamy Yarnmarkowy gadżet {{year}}!',
       currentlyUnavailable:
@@ -73,7 +73,7 @@ export const pl = {
     whereToEat: 'Gdzie zjeść?',
     welcomeBand: {
       invitation: 'Serdecznie zapraszamy na {{edition}} edycję targów włóczki w stolicy Małopolski!',
-      when: '{{date, datetime}}',
+      when: '{{date, datetime(dateStyle: long)}}',
       where: 'Hala 100-lecia KS Cracovia',
       haveFun: 'Życzymy udanych łowów i świetnej zabawy!',
       seeYou: 'Do zobaczenia!',
@@ -83,7 +83,7 @@ export const pl = {
       anotherEdition: 'Przed nami kolejna edycja targów pod Wawelem!',
       knittingSaturday: 'Chodźże spędzić z nami dziewiarską sobotę w grodzie Kraka!',
       linksBelow: 'Poniżej znajdziecie kilka linków, które pomogą Wam zaplanować swój czas w naszym pięknym mieście.',
-      when: '{{date, datetime}}'
+      when: '{{date, datetime(dateStyle: long)}}'
     },
     previousEdition: {
       thankYou: 'Dziękujemy za Waszą obecność na Yarnmarku!',
@@ -301,7 +301,6 @@ export const pl = {
         extraInfoByMail: 'Masz dodatkowe pytania? Napisz na <strong>krakoski.yarnmark@gmail.com</strong>',
         beAVendor:
           'Jeśli chcesz dołączyć do wspaniałego grona naszych wystawców, napisz do nas! Email kontaktowy: <strong>krakoski.yarnmark@gmail.com</strong>',
-        start: 'Możliwość zakupu stoiska startuje w poniedziałek <strong>22.01.2024r.</strong> o godz. 12:00.',
         where: 'Rezerwacja stoiska odbywa się poprzez zakup miejsca w sklepie online Włóczykijki.',
         when: 'Sprzedaż stoisk ruszy w grudniu.',
         buyHere: 'Tutaj wykupisz stoisko',
@@ -930,6 +929,11 @@ export const pl = {
       title: 'Warsztaty',
       title_archive: 'Warsztaty {{year}}',
       scheduleTitle: 'Harmonogram warsztatów',
+      learnTitle: 'Czego się nauczysz?',
+      materialsTitle: 'Co przynieść?',
+      instructor: 'Prowadząca:',
+      aboutInstructor: 'O prowadzącej:',
+      close: 'Zamknij',
       mapTitle: 'Mapa sal warsztatowych',
       mapAlt: 'Mapa okolicy przy alei Focha, naprzeciw Błoń: hala z salą konferencyjną, bursa i biblioteka',
       tutor: 'Prowadzący: ',

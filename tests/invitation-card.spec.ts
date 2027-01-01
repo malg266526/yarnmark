@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures.ts';
 
 test('checks invitation band', async ({ page, isMobile }) => {
   test.skip(isMobile, 'the phone layout is different');

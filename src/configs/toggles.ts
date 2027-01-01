@@ -9,10 +9,10 @@ export const BandsToggles = {
   hallMapEnabled: true,
   ticketEnabled: true,
   cruiseEnabled: false,
-  workshopsEnabled: false,
-  workshopsScheduleEnabled: false,
+  workshopsEnabled: true,
+  workshopsScheduleEnabled: true,
   vendorsEnabled: true,
   afterEnabled: false,
-  goldenPretzelEnabled: false,
+  goldenPretzelEnabled: true,
   teamAndPartnersEnabled: true
 };

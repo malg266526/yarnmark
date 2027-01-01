@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures.ts';
 
 const ADMIN_SESSION_STORAGE_KEY = 'admin-session';
 const ADMIN_SESSION = { token: 'test-token', user: { permissions: [] } };

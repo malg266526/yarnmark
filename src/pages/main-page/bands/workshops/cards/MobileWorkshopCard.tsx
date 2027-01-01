@@ -4,10 +4,10 @@ import { useTypedTranslation } from '@/translations/useTypedTranslation';
 import styled from 'styled-components';
 import { Spacing } from '@/styles/spacings';
 import { BackgroundColors, TextColors } from '@/styles/theme';
-import { WorkshopsEntry } from '../workshops';
+import { WorkshopsEntry } from '../workshopsData';
 import { Ribbon } from './Ribbon';
-import { Button, CtaButton } from '@/components/Button.tsx';
-import { useToggle } from '@/hooks/useToggle';
+import { CardCtaButton, CardIconButton, CardTitleButton } from './CardButtons.styled';
+import { useCardExpansion } from '../useCardExpansion';
 import verticalRibbonIcon from '@/assets/figmaIcons/vertical_ribbon.svg';
 import { Icon } from '@/components/Icon';
 import backIcon from '@/assets/figmaIcons/back_arrow_icon.svg';
@@ -57,7 +57,7 @@ const VerticalRibbonIcon = styled.div<{ $src: string }>`
   text-align: center;
 `;
 
-const SmallCtaButton = styled(CtaButton)`
+const SmallCtaButton = styled(CardCtaButton)`
   font-size: ${FontSize.sm};
 `;
 
@@ -72,29 +72,25 @@ const VerticalRibbonTextWrapper = styled.div`
   justify-content: center;
 `;
 
-interface RibbonCardProps {
+interface MobileWorkshopCardProps {
   workshop: WorkshopsEntry;
 }
 
-export const MobileRibbonCard = ({ workshop }: RibbonCardProps) => {
+export const MobileWorkshopCard = ({ workshop }: MobileWorkshopCardProps) => {
   const t = useTypedTranslation();
-  const [isExpanded, toggle, close] = useToggle();
-
-  const openOnClick = () => {
-    if (!isExpanded) toggle();
-  };
+  const { isExpanded, toggle, close, titleButtonRef, backButtonRef } = useCardExpansion();
 
   return (
-    <MobileCardLayout onClick={openOnClick} $isExpanded={isExpanded}>
+    <MobileCardLayout $isExpanded={isExpanded}>
       {isExpanded && (
         <GoBackButtons $wide $justify="space-between">
-          <Button onClick={close}>
+          <CardIconButton ref={backButtonRef} type="button" aria-label={t('goBack')} onClick={close}>
             <Icon $size="28px" $zIndex={0} $src={backIcon} />
-          </Button>
+          </CardIconButton>
 
-          <Button onClick={close}>
+          <CardIconButton type="button" aria-label={t('workshops.close')} onClick={close}>
             <Icon $size="28px" $zIndex={0} $src={closeIcon} />
-          </Button>
+          </CardIconButton>
         </GoBackButtons>
       )}
 
@@ -122,17 +118,19 @@ export const MobileRibbonCard = ({ workshop }: RibbonCardProps) => {
         style={{ borderRadius: '50%', objectFit: 'cover' }}
       />
 
-      <InfoSection id="info-section" $isExpanded={isExpanded}>
+      <InfoSection $isExpanded={isExpanded}>
         {isExpanded ? (
           <FlexColumnLayout $padding="none" $width="100%" $gap="sm">
-            <Expandable title={<WorkshopSectionTitle $size="md">Czego się nauczysz?</WorkshopSectionTitle>}>
+            <Expandable title={<WorkshopSectionTitle $size="md">{t('workshops.learnTitle')}</WorkshopSectionTitle>}>
               <Typography $size="sm">
                 <TextToListFormatter text={workshop.description ? t(workshop.description) : 'Todo'} />
               </Typography>
             </Expandable>
 
             {workshop.materials && (
-              <Expandable title={<WorkshopSectionTitle $size="md">Co przynieść?</WorkshopSectionTitle>}>
+              <Expandable
+                title={<WorkshopSectionTitle $size="md">{t('workshops.materialsTitle')}</WorkshopSectionTitle>}
+              >
                 <Typography $size="sm">
                   <TextToListFormatter text={t(workshop.materials)} />
                 </Typography>
@@ -140,7 +138,9 @@ export const MobileRibbonCard = ({ workshop }: RibbonCardProps) => {
             )}
 
             {workshop.aboutMe && (
-              <Expandable title={<WorkshopSectionTitle $size="md">O prowadzącej:</WorkshopSectionTitle>}>
+              <Expandable
+                title={<WorkshopSectionTitle $size="md">{t('workshops.aboutInstructor')}</WorkshopSectionTitle>}
+              >
                 <Typography $size="sm">
                   <TextToListFormatter text={t(workshop.aboutMe)} />
                 </Typography>
@@ -148,7 +148,11 @@ export const MobileRibbonCard = ({ workshop }: RibbonCardProps) => {
             )}
           </FlexColumnLayout>
         ) : (
-          <Typography $size="sm">{t(workshop.topicKey)}</Typography>
+          <CardTitleButton ref={titleButtonRef} type="button" onClick={toggle}>
+            <Typography as="span" $size="sm">
+              {t(workshop.topicKey)}
+            </Typography>
+          </CardTitleButton>
         )}
 
         <WorkshopPrice workshop={workshop} />
@@ -156,7 +160,7 @@ export const MobileRibbonCard = ({ workshop }: RibbonCardProps) => {
         <SmallCtaButton
           disabled={workshop.isSoldOut}
           // Todo: add toggle in workshops config
-          onClick={() => window.open('https://wloczykijki.pl/pl/p/Bilet-wstepu-na-targi-/2832', '_blank')}
+          onClick={() => window.open(workshop.ticketUrl, '_blank')}
         >
           {t('workshops.buyTicket')}
         </SmallCtaButton>

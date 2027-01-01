@@ -28,7 +28,7 @@ export const en: TranslationsShape = {
       collapseMenu: 'Collapse menu'
     },
     goldenPretzelBand: {
-      title: 'Yarnmark 2026 Golden Pretzel Competition',
+      title: 'Yarnmark {{year}} Golden Pretzel Competition',
       paragraph1: "We invite you to vote for your favourite vendor of this year's edition!",
       paragraph2:
         'At the reception (or together with your gadget) you will receive a voting card. Write down the vendor whose stand impressed you the most and drop the card into the ballot box at the reception.',
@@ -92,7 +92,8 @@ export const en: TranslationsShape = {
       buyTicket: 'Buy a ticket',
       clickHere: 'Kliknij tu',
       price: 'Price',
-      eventDateProvisional: '{{date, datetime(dateStyle: long)}}',
+      eventDateProvisional:
+        '{{date, datetime(day: numeric)}} {{date, datetime(month: long)}} {{date, datetime(year: numeric)}}',
       yarnmarkTicket: 'Yarnmark ticket',
       yarnmarkTickets: 'Yarnmark tickets',
       cruise: 'Knitting-ship',
@@ -105,7 +106,7 @@ export const en: TranslationsShape = {
       currentlyUnavailable:
         "We're already preparing the next edition! Tickets coming soon, and we'll announce the start of sales on our <0>Instagram</0>.",
       onlineDeadline:
-        'Online tickets will be available for sale until {{date, datetime(month: long)}} {{date, datetime(day: numeric)}}, 6:00 p.m.',
+        'Online tickets will be available for sale until {{date, datetime(day: numeric)}} {{date, datetime(month: long)}}, 6:00 p.m.',
       availability: 'On the day of the event, tickets will be available at the on-site box office.',
       gadgetGuaranteed: 'A Yarnmark {{year}} gadget is included with the first 1,000 tickets purchased!',
       promoPrice: 'Promo price until the end of February',
@@ -126,7 +127,7 @@ export const en: TranslationsShape = {
     },
     welcomeBand: {
       invitation: 'We heartily invite you for {{edition}} edition of yarn fair in capital of Malopolska!',
-      when: '{{date, datetime(dateStyle: long)}}',
+      when: '{{date, datetime(day: numeric)}} {{date, datetime(month: long)}} {{date, datetime(year: numeric)}}',
       where: 'Hala 100-lecia KS Cracovia',
       haveFun: 'We wish you successful hunting and great fun!',
       seeYou: 'See ya all!',
@@ -136,7 +137,7 @@ export const en: TranslationsShape = {
       anotherEdition: 'The next edition of the Wool Fair in Krakow is ahead of us!',
       knittingSaturday: 'Come spend your knitting Saturday with us in the city of Krakow!',
       linksBelow: 'Below you will find a few links that will help you plan your time in our beautiful city.',
-      when: '{{date, datetime(dateStyle: long)}}'
+      when: '{{date, datetime(day: numeric)}} {{date, datetime(month: long)}} {{date, datetime(year: numeric)}}'
     },
     previousEdition: {
       thankYou: 'Thank you for your presence at Yarnmark!',
@@ -304,7 +305,6 @@ export const en: TranslationsShape = {
           'Would you like to receive additional information via email? Write to <strong>krakoski.yarnmark@gmail.com</strong > ',
         beAVendor:
           'If you wanna join the great group of our vendors write us an email! Email address: <strong>krakoski.yarnmark@gmail.com</strong>',
-        start: 'Spot reservations start on Monday <strong>22.01.2024r.</strong> at 12:00 AM',
         where: 'Reservation is done by buying the spot in online shop `Włóczykijki`',
         when: 'Stand sales will start in December.',
         buyHere: 'Here you will reserve the spot',
@@ -933,6 +933,11 @@ export const en: TranslationsShape = {
       title: 'Workshops',
       title_archive: 'Workshops {{year}}',
       scheduleTitle: 'Workshops schedule',
+      learnTitle: 'What will you learn?',
+      materialsTitle: 'What should you bring?',
+      instructor: 'Instructor:',
+      aboutInstructor: 'About the instructor:',
+      close: 'Close',
       mapTitle: 'Workshops rooms map',
       mapAlt:
         'Map of the area on Focha Avenue, opposite Błonia: the hall with the conference room, the student dormitory and the library',

@@ -1,6 +1,7 @@
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type SetToggles, test } from './fixtures.ts';
+import type { Page } from '@playwright/test';
 
-test('checks team and partners band', async ({ page, isMobile }) => {
+test('checks team and partners band', async ({ page, isMobile, setToggles }) => {
   test.skip(isMobile, 'the phone layout is different');
   test.skip(!!process.env.CI, 'fedora vs ubuntu differences');
 
@@ -8,6 +9,7 @@ test('checks team and partners band', async ({ page, isMobile }) => {
     Math.random = () => 0;
   });
 
+  await setToggles({ bands: { teamAndPartnersEnabled: true } });
   await page.goto('/home');
 
   await page.evaluate(() => document.fonts.ready);
@@ -17,7 +19,7 @@ test('checks team and partners band', async ({ page, isMobile }) => {
   });
 });
 
-test('checks team and partners band on phone', async ({ page, isMobile }) => {
+test('checks team and partners band on phone', async ({ page, isMobile, setToggles }) => {
   test.skip(!isMobile, 'the desktop layout is checked by the team and partners band test');
   test.skip(!!process.env.CI, 'fedora vs ubuntu differences');
 
@@ -25,6 +27,7 @@ test('checks team and partners band on phone', async ({ page, isMobile }) => {
     Math.random = () => 0;
   });
 
+  await setToggles({ bands: { teamAndPartnersEnabled: true } });
   await page.goto('/home');
 
   await page.evaluate(() => document.fonts.ready);
@@ -34,10 +37,11 @@ test('checks team and partners band on phone', async ({ page, isMobile }) => {
   });
 });
 
-test('shows the clicked organizer in the details card', async ({ page }) => {
+test('shows the clicked organizer in the details card', async ({ page, setToggles }) => {
   await page.addInitScript(() => {
     Math.random = () => 0;
   });
+  await setToggles({ bands: { teamAndPartnersEnabled: true } });
   await page.goto('/home');
   const band = page.locator('#teamAndPartners');
   const cardInstagram = band.getByRole('link', { name: /^@/ });
@@ -48,7 +52,8 @@ test('shows the clicked organizer in the details card', async ({ page }) => {
   await expect(cardInstagram).toHaveText('@pannaodszydelka');
 });
 
-const openTeamBand = async (page: Page) => {
+const openTeamBand = async (page: Page, setToggles: SetToggles) => {
+  await setToggles({ bands: { teamAndPartnersEnabled: true } });
   await page.addInitScript(() => {
     Math.random = () => 0;
   });
@@ -57,8 +62,8 @@ const openTeamBand = async (page: Page) => {
   return page.locator('#teamAndPartners');
 };
 
-test('shows the English title and description of Ewa', async ({ page }) => {
-  const band = await openTeamBand(page);
+test('shows the English title and description of Ewa', async ({ page, setToggles }) => {
+  const band = await openTeamBand(page, setToggles);
 
   await band.getByRole('button', { name: /Ewa/ }).click();
 
@@ -71,8 +76,8 @@ test('shows the English title and description of Ewa', async ({ page }) => {
   ).toBeVisible();
 });
 
-test('shows the English title and description of Karo', async ({ page }) => {
-  const band = await openTeamBand(page);
+test('shows the English title and description of Karo', async ({ page, setToggles }) => {
+  const band = await openTeamBand(page, setToggles);
 
   await band.getByRole('button', { name: /Karo/ }).click();
 
@@ -85,8 +90,8 @@ test('shows the English title and description of Karo', async ({ page }) => {
   ).toBeVisible();
 });
 
-test('shows the English title and description of Małgo', async ({ page }) => {
-  const band = await openTeamBand(page);
+test('shows the English title and description of Małgo', async ({ page, setToggles }) => {
+  const band = await openTeamBand(page, setToggles);
 
   await band.getByRole('button', { name: /Małgo/ }).click();
 
@@ -99,8 +104,8 @@ test('shows the English title and description of Małgo', async ({ page }) => {
   ).toBeVisible();
 });
 
-test('shows the English title and description of Dagmara', async ({ page }) => {
-  const band = await openTeamBand(page);
+test('shows the English title and description of Dagmara', async ({ page, setToggles }) => {
+  const band = await openTeamBand(page, setToggles);
 
   await band.getByRole('button', { name: /Dagmara/ }).click();
 
@@ -113,8 +118,8 @@ test('shows the English title and description of Dagmara', async ({ page }) => {
   ).toBeVisible();
 });
 
-test('shows the English title and description of Justyna', async ({ page }) => {
-  const band = await openTeamBand(page);
+test('shows the English title and description of Justyna', async ({ page, setToggles }) => {
+  const band = await openTeamBand(page, setToggles);
 
   await band.getByRole('button', { name: /Justyna/ }).click();
 
@@ -127,8 +132,8 @@ test('shows the English title and description of Justyna', async ({ page }) => {
   ).toBeVisible();
 });
 
-test('organizer photos fit their columns and never overlap', async ({ page }) => {
-  const band = await openTeamBand(page);
+test('organizer photos fit their columns and never overlap', async ({ page, setToggles }) => {
+  const band = await openTeamBand(page, setToggles);
 
   for (const width of [320, 641, 768, 1025, 1077, 1280, 1920]) {
     await page.setViewportSize({ width, height: 900 });

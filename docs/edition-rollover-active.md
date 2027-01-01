@@ -18,7 +18,7 @@ Przegląd trybów i przełączników: [edition-rollover.md](./edition-rollover.m
 
 ## 3. Nabór wystawców
 
-- [ ] Informacje dla wystawców: `infoForVendorsPage.title`, `infoForVendorsPage.registration.wantToJoin`, `infoForVendorsPage.registration.start` – rok i data startu naboru
+- [ ] Informacje dla wystawców: `infoForVendorsPage.title`, `infoForVendorsPage.registration.wantToJoin` – rok
 - [ ] Regulamin sprzedaży stoisk: `vendorsStatue` (`title`, `subtitle`, definicje, warunki). **Terminy są wiążące prawnie**: data targów, termin zgłoszeń, ogłoszenia wyników, płatności, zgłoszenia współdzielenia stoiska
 - [ ] Mapa hali ze stoiskami: `src/assets/hall.json` – układ i rezerwacje na nową edycję (`BandsToggles.hallMapEnabled`)
 - [ ] Po ogłoszeniu listy: sprawdź, że API przypisanych stoisk zwraca tylko wystawców nowej edycji i ich logotypy, potem `BandsToggles.vendorsEnabled = true`
@@ -43,7 +43,7 @@ Przegląd trybów i przełączników: [edition-rollover.md](./edition-rollover.m
 
 ## 7. Dodatkowe bandy
 
-- [ ] Plebiscyt: rok w `goldenPretzelBand.title`, potem `BandsToggles.goldenPretzelEnabled = true`
+- [ ] Plebiscyt: rok w tytule bierze się z `FairEdition.upcomingEditionYear`; sprawdź treść i godziny głosowania, potem `BandsToggles.goldenPretzelEnabled = true`
 - [ ] After: treści, potem `BandsToggles.afterEnabled = true`
 - [ ] Gdzie zjeść: treści, potem `BandsToggles.foodEnabled = true`
 

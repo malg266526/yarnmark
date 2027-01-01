@@ -9,26 +9,23 @@ import { usePhone } from '@/hooks/usePhone';
 import { CoreInfoBand } from './bands/core-info/CoreInfoBand';
 import { Band } from '@/components/bands/Band';
 import { WoolPicture } from '@/components/WoolPicture';
-import { useTypedTranslation } from '@/translations/useTypedTranslation';
 import { BackgroundColors } from '@/styles/theme';
 import { TicketCardBand } from './bands/ticket/TicketCardBand';
 import { PatternsBand } from './bands/patterns/PatternsBand';
-import { WorkshopsDesktopBand } from './workshops/WorkshopsDesktopBand';
+import { WorkshopsBand } from './bands/workshops/WorkshopsBand';
 import { FoodBand } from './FoodBand';
 import { BandsToggles } from '@/configs/toggles';
-import { EDITION_TITLE_OPTIONS } from '@/configs/fairEditionConfig';
 import { TicketCard } from './bands/ticket/TicketCard';
 import { VendorsBand } from './bands/vendors/VendorsBand';
 import { CruiseBand } from './bands/cruise/CruiseBand';
-import { WorkshopsScheduleMobileBand } from './workshops/WorkshopsScheduleMobileBand';
+import { WorkshopListSection } from './bands/workshops/sections/WorkshopListSection';
+import { ScheduleMapSection } from './bands/workshops/sections/ScheduleMapSection';
 import { AfterBand } from './bands/after/AfterBand';
-import { GoldenPretzelBand } from './bands/GoldenPretzelBand';
-import { WorkshopsMobileSchedule } from './workshops/WorkshopsMobileSchedule';
+import { GoldenPretzelBand } from './bands/golden-pretzel/GoldenPretzelBand';
 import { TeamAndPartnersBand } from './bands/team-and-partners/TeamAndPartnersBand';
 
 export const MainPage = () => {
   const isPhone = usePhone();
-  const t = useTypedTranslation();
 
   return (
     <PageContent $variant="wide" $padding="none">
@@ -44,23 +41,23 @@ export const MainPage = () => {
           </Band.CenteredColumn>
 
           {BandsToggles.workshopsEnabled && BandsToggles.workshopsScheduleEnabled && (
-            <WorkshopsScheduleMobileBand id="schedule" />
+            <ScheduleMapSection id="schedule" />
           )}
 
           {BandsToggles.cruiseEnabled && <CruiseBand id="cruise" />}
 
-          {BandsToggles.workshopsEnabled && (
-            <>
-              <Band.SecondaryTitle>{t('workshops.title', EDITION_TITLE_OPTIONS)}</Band.SecondaryTitle>
-              <Band.Empty id="workshops" padding="xs" color="white">
-                <WorkshopsMobileSchedule />
-              </Band.Empty>
-            </>
-          )}
+          {BandsToggles.workshopsEnabled && <WorkshopListSection id="workshops" />}
 
           {BandsToggles.vendorsEnabled && <VendorsBand id="vendors" />}
 
-          {BandsToggles.goldenPretzelEnabled && <GoldenPretzelBand id="goldenPretzel" />}
+          {BandsToggles.goldenPretzelEnabled && (
+            <>
+              <GoldenPretzelBand id="goldenPretzel" />
+              <GoldenPretzelBand id="goldenPretzelMedallion" variant="medallion" />
+              <GoldenPretzelBand id="goldenPretzelFrame" variant="frame" />
+              <GoldenPretzelBand id="goldenPretzelJourney" variant="journey" />
+            </>
+          )}
 
           {BandsToggles.afterEnabled && <AfterBand id="after" />}
 
@@ -90,9 +87,16 @@ export const MainPage = () => {
 
           {BandsToggles.cruiseEnabled && <CruiseBand id="cruise" />}
 
-          {BandsToggles.workshopsEnabled && <WorkshopsDesktopBand id="workshops" />}
+          {BandsToggles.workshopsEnabled && <WorkshopsBand id="workshops" />}
 
-          {BandsToggles.goldenPretzelEnabled && <GoldenPretzelBand id="goldenPretzel" />}
+          {BandsToggles.goldenPretzelEnabled && (
+            <>
+              <GoldenPretzelBand id="goldenPretzel" />
+              <GoldenPretzelBand id="goldenPretzelMedallion" variant="medallion" />
+              <GoldenPretzelBand id="goldenPretzelFrame" variant="frame" />
+              <GoldenPretzelBand id="goldenPretzelJourney" variant="journey" />
+            </>
+          )}
 
           {BandsToggles.afterEnabled && <AfterBand id="after" />}
 

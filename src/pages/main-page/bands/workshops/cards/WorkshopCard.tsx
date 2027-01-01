@@ -3,9 +3,9 @@ import { Typography } from '@/components/Typography';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
 import styled from 'styled-components';
 import { Spacing } from '@/styles/spacings';
-import { WorkshopsEntry } from '../workshops';
+import { WorkshopsEntry } from '../workshopsData';
 import { Ribbon } from './Ribbon';
-import { CtaButton } from '@/components/Button';
+import { CardCtaButton, CardTitleButton } from './CardButtons.styled';
 import { CardLayout } from './CardLayout';
 import { WorkshopPrice } from './WorkshopPrice';
 
@@ -21,16 +21,16 @@ const InfoSection = styled.div`
   text-align: center;
 `;
 
-interface RibbonCardProps {
+interface WorkshopCardProps {
   workshop: WorkshopsEntry;
   onClick?: (workshop: WorkshopsEntry) => void;
 }
 
-export const RibbonCard = ({ workshop, onClick }: RibbonCardProps) => {
+export const WorkshopCard = ({ workshop, onClick }: WorkshopCardProps) => {
   const t = useTypedTranslation();
 
   return (
-    <CardLayout onClick={() => onClick?.(workshop)}>
+    <CardLayout>
       <Ribbon>
         <Typography $size="lg">{workshop.time}</Typography>
       </Ribbon>
@@ -46,12 +46,16 @@ export const RibbonCard = ({ workshop, onClick }: RibbonCardProps) => {
         style={{ borderRadius: '50%', objectFit: 'cover' }}
       />
 
-      <CtaButton disabled={workshop.isSoldOut} onClick={() => window.open(workshop.ticketUrl, '_blank')}>
+      <CardCtaButton disabled={workshop.isSoldOut} onClick={() => window.open(workshop.ticketUrl, '_blank')}>
         {t('workshops.buyTicket')}
-      </CtaButton>
+      </CardCtaButton>
 
       <InfoSection>
-        <Typography $size="lg">{t(workshop.topicKey)}</Typography>
+        <CardTitleButton type="button" onClick={() => onClick?.(workshop)}>
+          <Typography as="span" $size="lg">
+            {t(workshop.topicKey)}
+          </Typography>
+        </CardTitleButton>
 
         <WorkshopPrice workshop={workshop} size="md" />
       </InfoSection>

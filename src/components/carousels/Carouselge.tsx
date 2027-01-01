@@ -9,7 +9,9 @@ import React, {
   useState
 } from 'react';
 import styled, { css } from 'styled-components';
-import { Icon as IconifyIcon } from '@iconify/react';
+import { Icon } from '@/components/Icon';
+import arrowLeftIcon from '@/assets/iconify/arrow-left.svg';
+import arrowRightIcon from '@/assets/iconify/arrow-right.svg';
 import skeinIconSrc from '@/assets/images/yarnmark/skein3.svg';
 import { Spacing } from '@/styles/spacings';
 import { ScreenSize } from '@/styles/screeen-size';
@@ -69,11 +71,15 @@ const ClickElement = styled.button<{ $side: 'left' | 'right'; $visible?: boolean
   cursor: pointer;
   transition: all 150ms ease-in-out;
 
+  > ${Icon} {
+    flex-shrink: 0;
+  }
+
   &:focus-visible {
     outline: none;
     opacity: 1;
 
-    > svg {
+    > ${Icon} {
       outline: 2px solid black;
       border-radius: 4px;
     }
@@ -541,7 +547,7 @@ export const Carouselge = Object.assign(
                 }
               }}
             >
-              <IconifyIcon icon="mdi:arrow-left" width="50" />
+              <Icon $size="50px" $src={arrowLeftIcon} />
             </ClickElement>
             <ClickElement
               type="button"
@@ -556,7 +562,7 @@ export const Carouselge = Object.assign(
                 }
               }}
             >
-              <IconifyIcon icon="mdi:arrow-right" width="50" />
+              <Icon $size="50px" $src={arrowRightIcon} />
             </ClickElement>
             <ChildrenWrapper ref={childrenWrapperRef} $transition={transitionTime}>
               {children}

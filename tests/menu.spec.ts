@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, MENU_SNAPSHOT_TOGGLES, test } from './fixtures.ts';
 
 const TALL_DESKTOP_VIEWPORT = { width: 1280, height: 1000 };
 const OPEN_PHONE_MENU_WIDTH = '240px';
@@ -7,7 +7,7 @@ test('opens the terms from the menu', async ({ page, isMobile }) => {
   await page.goto('/home');
 
   if (isMobile) {
-    await page.getByRole('button', { name: 'Menu' }).click();
+    await page.getByRole('button', { name: 'Menu', exact: true }).click();
   }
 
   await page.getByRole('link', { name: 'Statute' }).click();
@@ -20,7 +20,7 @@ test('sends the first menu link to the core info band and closes the phone menu'
 
   await page.goto('/home');
 
-  await page.getByRole('button', { name: 'Menu' }).click();
+  await page.getByRole('button', { name: 'Menu', exact: true }).click();
   await page.getByRole('link', { name: 'What? Where? How?' }).click();
 
   await expect(page).toHaveURL(/\/home#coreInfo$/);
@@ -30,9 +30,29 @@ test('sends the first menu link to the core info band and closes the phone menu'
     .toBeGreaterThanOrEqual(page.viewportSize()!.width);
 });
 
-test('checks collapsed menu', async ({ page, isMobile }) => {
+test('closes the phone menu with the close button', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'the desktop menu is always visible');
+
+  await page.goto('/home');
+
+  const menuButton = page.getByRole('button', { name: 'Menu', exact: true });
+  await expect(menuButton).toHaveAttribute('aria-expanded', 'false');
+
+  await menuButton.click();
+  await expect(menuButton).toHaveAttribute('aria-expanded', 'true');
+
+  await page.getByRole('button', { name: 'Collapse menu' }).click();
+  await expect(menuButton).toHaveAttribute('aria-expanded', 'false');
+  await expect
+    .poll(async () => (await page.getByRole('navigation').boundingBox())?.x ?? 0)
+    .toBeGreaterThanOrEqual(page.viewportSize()!.width);
+});
+
+test('checks collapsed menu', async ({ page, isMobile, setToggles }) => {
   test.skip(isMobile, 'the phone menu has a different layout');
   test.skip(!!process.env.CI, 'fedora vs ubuntu differences');
+
+  await setToggles(MENU_SNAPSHOT_TOGGLES);
 
   await page.setViewportSize(TALL_DESKTOP_VIEWPORT);
   await page.goto('/home');
@@ -40,9 +60,11 @@ test('checks collapsed menu', async ({ page, isMobile }) => {
   await expect(page.getByRole('navigation')).toHaveScreenshot('menu-collapsed.png');
 });
 
-test('checks expanded menu', async ({ page, isMobile }) => {
+test('checks expanded menu', async ({ page, isMobile, setToggles }) => {
   test.skip(isMobile, 'the phone menu has a different layout');
   test.skip(!!process.env.CI, 'fedora vs ubuntu differences');
+
+  await setToggles(MENU_SNAPSHOT_TOGGLES);
 
   await page.setViewportSize(TALL_DESKTOP_VIEWPORT);
   await page.goto('/home');
@@ -59,7 +81,7 @@ test('dims the page behind the open phone menu', async ({ page, isMobile }) => {
 
   await page.goto('/statutes');
 
-  await page.getByRole('button', { name: 'Menu' }).click();
+  await page.getByRole('button', { name: 'Menu', exact: true }).click();
 
   const menu = page.getByRole('navigation');
   await expect(menu).toHaveCSS('width', OPEN_PHONE_MENU_WIDTH);

@@ -69,7 +69,7 @@ export const Header = () => {
           <MenuRow id="menu_row">
             <LanguageSwitcher isOpen />
 
-            <MenuButton onClick={toggleMenu}>
+            <MenuButton aria-expanded={isMenuOpen} onClick={toggleMenu}>
               <Typography $size="lg">Menu</Typography>
               <VerticalDots />
             </MenuButton>

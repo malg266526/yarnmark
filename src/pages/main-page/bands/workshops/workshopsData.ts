@@ -36,7 +36,9 @@ import sisUrlWebp from '@/assets/archive/images/workshops/Sis.webp';
 
 import { UnprefixedTranslationKeys } from '@/translations/useTypedTranslation';
 
-type Room = 'conference' | 'library' | 'bursa1' | 'bursa2' | 'skein' | 'forum' | 'reading_room';
+export type Room = 'conference' | 'library' | 'bursa1' | 'bursa2' | 'skein' | 'forum' | 'reading_room';
+
+export type WeekDay = 'saturday' | 'sunday';
 
 export type WorkshopsEntry = {
   topicKey: UnprefixedTranslationKeys;
@@ -59,7 +61,7 @@ export type WorkshopsEntry = {
     other?: string;
   };
   aboutMe?: UnprefixedTranslationKeys;
-  weekDay?: 'saturday' | 'sunday';
+  weekDay?: WeekDay;
 };
 
 export const WorkshopsConfig: WorkshopsEntry[] = [

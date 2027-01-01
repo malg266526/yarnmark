@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, MENU_SNAPSHOT_TOGGLES, test } from './fixtures.ts';
 
 test('shows bus and car access', async ({ page, isMobile }) => {
   test.skip(isMobile, 'LocationBand is not rendered on phones');
@@ -23,9 +23,11 @@ test('checks location card texts', async ({ page, isMobile }) => {
   await expect(page.getByText('Accessible by car', { exact: true })).toHaveScreenshot('location-car-title.png');
 });
 
-test('checks location band', async ({ page, isMobile }) => {
+test('checks location band', async ({ page, isMobile, setToggles }) => {
   test.skip(isMobile, 'LocationBand is not rendered on phones');
   test.skip(!!process.env.CI, 'fedora vs ubuntu differences');
+
+  await setToggles(MENU_SNAPSHOT_TOGGLES);
 
   await page.goto('/home');
 
