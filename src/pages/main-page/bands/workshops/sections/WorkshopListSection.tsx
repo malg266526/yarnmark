@@ -8,8 +8,8 @@ import { EDITION_TITLE_OPTIONS } from '@/configs/fairEditionConfig';
 import { WorkshopsConfig } from '../workshopsData';
 import { WorkshopCard } from '../cards/WorkshopCard';
 import { MobileWorkshopCard } from '../cards/MobileWorkshopCard';
-import { WorkshopModal } from '../WorkshopModal';
-import { useWorkshopsModal } from '../useWorkshopsModal';
+import { WorkshopDrawer } from '../WorkshopDrawer';
+import { useWorkshopsDrawer } from '../useWorkshopsDrawer';
 
 const WorkshopsPhoneSection = styled.div`
   width: 100%;
@@ -36,7 +36,7 @@ export const WorkshopListSection = ({ id }: WorkshopListSectionProps) => {
   const t = useTypedTranslation();
   const isPhone = usePhone();
 
-  const { isModalOpen, currentWorkshop, toggleModal, close } = useWorkshopsModal();
+  const { isOpen, currentWorkshop, toggleDrawer, close } = useWorkshopsDrawer();
 
   if (isPhone) {
     return (
@@ -58,11 +58,11 @@ export const WorkshopListSection = ({ id }: WorkshopListSectionProps) => {
     <>
       <MultiCarousel
         items={WorkshopsConfig.map((workshop, index) => (
-          <WorkshopCard key={`mirrorsRoom_${index}`} workshop={workshop} onClick={toggleModal} />
+          <WorkshopCard key={`mirrorsRoom_${index}`} workshop={workshop} onClick={toggleDrawer} />
         ))}
       />
 
-      <WorkshopModal isOpen={isModalOpen} close={close} workshop={currentWorkshop} />
+      <WorkshopDrawer isOpen={isOpen} close={close} workshop={currentWorkshop} />
     </>
   );
 };

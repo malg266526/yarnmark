@@ -155,7 +155,7 @@ export const TicketCard = () => {
               <>
                 <OldPrice $size="sm">{t('tickets.priceAmount', { price: TicketPrices.regular })}</OldPrice>
                 <TicketPrice $size="lg">{t('tickets.priceAmount', { price: TicketPrices.promo })}</TicketPrice>
-                <PromoInfo $size="xs">{t('tickets.promoPrice')}</PromoInfo>
+                <PromoInfo $size="xs">{t('tickets.promoPrice', { date: FairEdition.preorderDeadline })}</PromoInfo>
               </>
             ) : (
               <TicketPrice $size="lg">{t('tickets.priceAmount', { price: TicketPrices.regular })}</TicketPrice>

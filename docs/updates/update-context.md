@@ -78,8 +78,8 @@ Aktualizacje zależności izolowane (jedna biblioteka / jedna grupa na PR), wers
 
 - Przejście przez architekturę: mapa modułów, przepływ danych, strefy routingu.
 - `npm run check:unused` (knip) — nieużywany kod, eksporty i zależności.
-  - [ ] Pozostałe nieużywane pliki: `Box`, `generateJson`, `KnittingIconOnHover`, `SocialMediaLink`, `useFirstClick`,
-        `useOnClickOutside`; zależności FontAwesome; ok. 40 nieużywanych eksportów i 26 typów.
+  - [ ] Pozostałe nieużywane pliki: `Box`, `generateJson`, `KnittingIconOnHover`, `SocialMediaLink`, `useFirstClick`;
+        zależności FontAwesome; ok. 40 nieużywanych eksportów i 26 typów.
 - Porządki w roocie (`konwerter.py`, `mapa3.html`, `todo.txt`, `stands_algorithm.md`, `.codex`) — decyzja: usunąć /
   przenieść do `docs/`.
 - Uzupełnienie `README.md` (uruchomienie, skrypty, struktura).

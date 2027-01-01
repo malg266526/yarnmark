@@ -1,4 +1,4 @@
-import { useCallback, useState, type FormEvent } from 'react';
+import { useCallback, useState, type SubmitEvent } from 'react';
 import { subscribeToNewsletter } from '@/domain/newsletter/newsletterApi.ts';
 import {
   normalizeNewsletterEmail,
@@ -13,7 +13,7 @@ export interface NewsletterFormBindings {
   status: NewsletterFormStatus;
   validationKey: NewsletterValidationKey | null;
   onEmailChange: (email: string) => void;
-  onSubmit: (event: FormEvent<HTMLFormElement>) => void;
+  onSubmit: (event: SubmitEvent<HTMLFormElement>) => void;
 }
 
 export const useNewsletterForm = (): NewsletterFormBindings => {
@@ -28,7 +28,7 @@ export const useNewsletterForm = (): NewsletterFormBindings => {
   }, []);
 
   const onSubmit = useCallback(
-    (event: FormEvent<HTMLFormElement>) => {
+    (event: SubmitEvent<HTMLFormElement>) => {
       event.preventDefault();
 
       const nextValidationKey = validateNewsletterEmail(email);

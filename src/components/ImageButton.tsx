@@ -1,4 +1,4 @@
-import React, { forwardRef, ReactNode } from 'react';
+import { ReactNode } from 'react';
 import styled, { css } from 'styled-components';
 import { Spacing } from '@/styles/spacings';
 import { DropShadow, Radius } from '@/styles/cards';
@@ -11,6 +11,7 @@ export interface ImageButtonProps {
   text?: ReactNode;
   active?: boolean;
   onClick?: () => void;
+  ref?: React.Ref<HTMLDivElement>;
 }
 
 const activeCss = css`
@@ -38,13 +39,9 @@ const ImageButtonLayout = styled.div<{ $active?: boolean }>`
   ${({ $active }) => $active && activeCss};
 `;
 
-export const ImageButton = forwardRef<HTMLDivElement, ImageButtonProps>(
-  ({ icon, children, active, onClick }: ImageButtonProps, ref) => (
-    <ImageButtonLayout ref={ref} $active={active} onClick={onClick}>
-      <RoundBorderIcon>{icon}</RoundBorderIcon>
-      {children}
-    </ImageButtonLayout>
-  )
+export const ImageButton = ({ icon, children, active, onClick, ref }: ImageButtonProps) => (
+  <ImageButtonLayout ref={ref} $active={active} onClick={onClick}>
+    <RoundBorderIcon>{icon}</RoundBorderIcon>
+    {children}
+  </ImageButtonLayout>
 );
-
-ImageButton.displayName = 'ImageButton';

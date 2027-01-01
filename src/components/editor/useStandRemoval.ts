@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useEffectEvent, useState } from 'react';
 import type { StandProps } from './StandProps';
 import { DefaultStand, useEditor } from './EditorContext';
 import { isEditableElement, isRemoveStandKey } from './utils/editorKeyboardUtils';
@@ -23,32 +23,34 @@ export const useStandRemoval = () => {
     setPendingStand(null);
   };
 
+  const handleKeyDown = useEffectEvent((event: KeyboardEvent) => {
+    if (!isRemoveStandKey(event.key)) {
+      return;
+    }
+
+    const eventTarget = event.target as HTMLElement | null;
+
+    if (isEditableElement(eventTarget?.tagName, eventTarget?.isContentEditable)) {
+      return;
+    }
+
+    const selectedStand = stands.find((stand) => stand.id === currentStand.id);
+
+    if (!selectedStand) {
+      return;
+    }
+
+    event.preventDefault();
+    setPendingStand(selectedStand);
+  });
+
   useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (!isRemoveStandKey(event.key)) {
-        return;
-      }
+    const onWindowKeyDown = (event: KeyboardEvent) => handleKeyDown(event);
 
-      const eventTarget = event.target as HTMLElement | null;
+    window.addEventListener('keydown', onWindowKeyDown);
 
-      if (isEditableElement(eventTarget?.tagName, eventTarget?.isContentEditable)) {
-        return;
-      }
-
-      const selectedStand = stands.find((stand) => stand.id === currentStand.id);
-
-      if (!selectedStand) {
-        return;
-      }
-
-      event.preventDefault();
-      setPendingStand(selectedStand);
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [stands, currentStand]);
+    return () => window.removeEventListener('keydown', onWindowKeyDown);
+  }, []);
 
   return { pendingStand, requestRemove, confirmRemove, cancelRemove };
 };

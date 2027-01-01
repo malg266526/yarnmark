@@ -1,85 +1,11 @@
 import React from 'react';
-import styled from 'styled-components';
-import { Spacing } from '@/styles/spacings';
 import { HallColors } from '@/styles/theme';
 import { Typography } from '@/components/Typography';
-import { ScreenSize } from '@/styles/screeen-size';
 import { usePhone } from '@/hooks/usePhone';
 import { WorkshopsConfig, WorkshopsEntry, WeekDay } from '../workshopsData';
-import { sortByStartTime, filterByWeekDay, WORKSHOPS_ROOMS, getRoomColorKey } from '../scheduleUtils';
+import { sortByStartTime, filterByWeekDay, getRoomColorKey, groupByRoom } from '../scheduleUtils';
 import { useTypedTranslation } from '@/translations/useTypedTranslation';
-
-const Table = styled.div<{ $columns: number }>`
-  display: grid;
-  flex: 1;
-  width: 100%;
-
-  grid-template-columns: repeat(${({ $columns }) => $columns}, 1fr);
-  grid-template-rows: auto;
-  grid-gap: ${Spacing.sm};
-
-  @media (max-width: ${ScreenSize.tablet}) {
-    grid-template-columns: repeat(${({ $columns }) => $columns}, 160px);
-    width: auto;
-    grid-gap: ${Spacing.xxs};
-  }
-`;
-
-const Th = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-`;
-
-const Cell = styled.div<{ $background?: keyof typeof HallColors }>`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: ${Spacing.sm};
-  border-radius: ${Spacing.xxs};
-  min-height: 150px;
-  gap: ${Spacing.xs};
-
-  background-color: ${({ $background }) => ($background ? HallColors[$background] : 'transparent')};
-
-  @media (max-width: ${ScreenSize.phone}) {
-    padding: ${Spacing.xs};
-    min-height: 120px;
-    gap: ${Spacing.xxs};
-  }
-`;
-
-const EmptyCell = styled(Cell)`
-  background-color: transparent;
-  box-shadow: none;
-`;
-
-const TableContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: ${Spacing.md};
-  width: 100%;
-
-  @media (max-width: ${ScreenSize.tablet}) {
-    align-items: flex-start;
-    overflow-x: auto;
-    padding-bottom: ${Spacing.sm};
-  }
-`;
-
-const WorkshopTitle = styled(Typography)`
-  @media (max-width: ${ScreenSize.phone}) {
-    width: 100%;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-`;
+import { Cell, EmptyCell, Table, TableContainer, Th, WorkshopTitle } from './ScheduleTable.styled';
 
 type ScheduleTableProps = {
   weekDay: WeekDay;
@@ -109,22 +35,17 @@ export const ScheduleTable = ({ weekDay }: ScheduleTableProps) => {
   };
 
   const renderTable = (workshops: WorkshopsEntry[]) => {
-    const workshopsByRoom: Record<string, WorkshopsEntry[]> = {};
-    WORKSHOPS_ROOMS.forEach((room) => {
-      workshopsByRoom[room] = workshops.filter((w) => w.room === room);
-    });
+    const roomGroups = groupByRoom(workshops);
 
-    const activeRooms = WORKSHOPS_ROOMS.filter((room) => workshopsByRoom[room].length > 0);
-
-    if (activeRooms.length === 0) {
+    if (roomGroups.length === 0) {
       return null;
     }
 
-    const maxRows = Math.max(...activeRooms.map((room) => workshopsByRoom[room].length));
+    const maxRows = Math.max(...roomGroups.map(({ entries }) => entries.length));
 
     return (
-      <Table $columns={activeRooms.length}>
-        {activeRooms.map((room) => (
+      <Table $columns={roomGroups.length}>
+        {roomGroups.map(({ room }) => (
           <Th key={room}>
             <Typography $size={fontSize} $weight="bold">
               {t(`workshops.room.${room}`)}
@@ -134,8 +55,8 @@ export const ScheduleTable = ({ weekDay }: ScheduleTableProps) => {
 
         {Array.from({ length: maxRows }).map((_, rowIndex) => (
           <React.Fragment key={rowIndex}>
-            {activeRooms.map((room) => {
-              const workshop = workshopsByRoom[room][rowIndex];
+            {roomGroups.map(({ room, entries }) => {
+              const workshop = entries[rowIndex];
               const colorKey = getRoomColorKey(room);
               return renderCell(`empty-${room}-${rowIndex}`, workshop, colorKey);
             })}
