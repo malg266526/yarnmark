@@ -1,13 +1,4 @@
-import React, {
-  createContext,
-  CSSProperties,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useRef,
-  useState
-} from 'react';
+import React, { createContext, CSSProperties, useCallback, use, useEffect, useMemo, useRef, useState } from 'react';
 import styled, { css } from 'styled-components';
 import { Icon } from '@/components/Icon';
 import arrowLeftIcon from '@/assets/iconify/arrow-left.svg';
@@ -297,7 +288,7 @@ const ItemDataContext = createContext<
     }
 >(undefined);
 const useItemDataContext = () => {
-  const getStyle = useContext(ItemDataContext);
+  const getStyle = use(ItemDataContext);
 
   if (!getStyle) {
     throw new Error('Missing ItemDataContext');

@@ -1,4 +1,4 @@
-import { createContext, useContext, ReactNode, useMemo, useState } from 'react';
+import { createContext, ReactNode, use, useMemo, useState } from 'react';
 import { StandColorsMap, StandProps, StandType } from './StandProps';
 import { StandSizes } from './utils/getSizeForOrientation';
 import { useLocalStorage } from '@/hooks/useLocalStorage';
@@ -84,7 +84,7 @@ export const EditorProvider = ({ children }: EditorProviderProps) => {
 };
 
 export function useEditor() {
-  const context = useContext(EditorContext);
+  const context = use(EditorContext);
   if (!context) {
     throw new Error('useEditor must be used within an EditorProvider');
   }

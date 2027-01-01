@@ -68,7 +68,7 @@ Na końcu, po punktach 1 i 2. Wymaga nowej zależności.
 
 ### Do decyzji
 
-- [ ] `useContext` → `use` (`EditorContext.tsx`, `Carouselge.tsx`): zmiana tylko kosmetyczna
+- [x] `useContext` → `use` (`EditorContext.tsx`, `Carouselge.tsx`): zmiana tylko kosmetyczna
 - [ ] `<Activity>` dla widoków zgłoszeń wystawców (`VendorsApplicationsView.tsx`): przełączenie widoku zachowałoby jego stan, np. przewinięcie
 - [ ] `<ViewTransition>` dla animacji, np. rozwijania kart warsztatów: tylko jeśli chcemy zmienić wygląd
 
